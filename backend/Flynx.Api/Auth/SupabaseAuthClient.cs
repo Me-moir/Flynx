@@ -92,9 +92,32 @@ public class SupabaseUser
     [JsonPropertyName("email")] public string? Email { get; set; }
     [JsonPropertyName("email_confirmed_at")] public DateTime? EmailConfirmedAt { get; set; }
     [JsonPropertyName("confirmed_at")] public DateTime? ConfirmedAt { get; set; }
+    [JsonPropertyName("confirmation_sent_at")] public DateTime? ConfirmationSentAt { get; set; }
     [JsonPropertyName("user_metadata")] public Dictionary<string, JsonElement>? UserMetadata { get; set; }
+    [JsonPropertyName("identities")] public List<SupabaseIdentity>? Identities { get; set; }
 
     public bool EmailVerified => EmailConfirmedAt is not null || ConfirmedAt is not null;
+
+    /// <summary>
+    /// True only when the person has shown they control the email address: Google vouched for it, or
+    /// they opened the confirmation link Supabase emailed them. With "Confirm email" turned off, Supabase
+    /// marks every email sign-up as confirmed without sending anything, so EmailVerified alone is no proof:
+    /// anyone could sign up with an invited teammate's address and take over the profile waiting for it.
+    /// </summary>
+    public bool ProvedEmailOwnership
+    {
+        get
+        {
+            if (!EmailVerified || Identities is not { Count: > 0 } identities) return false;
+            var hasEmailSignUp = identities.Any(i => string.Equals(i.Provider, "email", StringComparison.OrdinalIgnoreCase));
+            return !hasEmailSignUp || ConfirmationSentAt is not null;
+        }
+    }
+}
+
+public class SupabaseIdentity
+{
+    [JsonPropertyName("provider")] public string? Provider { get; set; }
 }
 
 public class SupabaseUserList

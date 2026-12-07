@@ -17,7 +17,12 @@ public class SeedOptions
     public bool DemoData { get; set; } = true;
     /// <summary>Create Supabase Auth logins for the demo accounts (needs Supabase:SecretKey).</summary>
     public bool CreateAuthUsers { get; set; } = true;
-    public string DemoPassword { get; set; } = "Flynx@2026!";
+    /// <summary>
+    /// Password for the demo logins the API creates. No default: the repository is public, so a
+    /// password written here would let anyone sign in as the demo admin. Set it in
+    /// appsettings.Local.json, or as Seed__DemoPassword on the server. Empty means no demo logins are created.
+    /// </summary>
+    public string DemoPassword { get; set; } = "";
     /// <summary>On startup, make sure one demo flight is in the air so live tracking can be shown.</summary>
     public bool KeepDemoFlightAirborne { get; set; } = true;
 }
@@ -765,6 +770,12 @@ public class DbSeeder(
         if (!_opt.CreateAuthUsers || !supabase.CanUseAdminApi) return;
         var unlinked = await db.Users.Where(u => u.AuthUserId == null && u.Email.EndsWith("@flynx.test")).ToListAsync(ct);
         if (unlinked.Count == 0) return;
+        if (string.IsNullOrWhiteSpace(_opt.DemoPassword) || _opt.DemoPassword.Length < 8)
+        {
+            logger.LogWarning("Seed:DemoPassword is empty or shorter than 8 characters, so the {Count} demo logins were not created. " +
+                              "Set it in appsettings.Local.json (or Seed__DemoPassword on the server) and restart the API.", unlinked.Count);
+            return;
+        }
         foreach (var user in unlinked)
         {
             try

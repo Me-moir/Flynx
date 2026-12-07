@@ -36,7 +36,7 @@ public class AccountController(
         {
             // A profile created by an admin (or the seed data) waits for its owner's first sign-in.
             var invited = await db.Users.FirstOrDefaultAsync(u => u.AuthUserId == null && u.Email.ToLower() == email, ct);
-            if (invited is not null && await EmailVerifiedAsync(ct))
+            if (invited is not null && await ProvedEmailOwnershipAsync(ct))
             {
                 invited.AuthUserId = authUserId;
                 audit.Log("ACCOUNT_LINKED", nameof(User), invited.Id, new { invited.Email });
@@ -198,17 +198,20 @@ public class AccountController(
         if (await db.Users.AnyAsync(u => u.AuthUserId == authUserId, ct))
             throw new ConflictException("You already have a FLYNX profile.");
         if (await db.Users.AnyAsync(u => u.Email.ToLower() == email, ct))
-            throw new ConflictException("A FLYNX profile already exists for this email. Sign out and sign in again to link it.");
+            throw new ConflictException("A FLYNX profile is already set up for this email. To link it, sign out and sign in with Google using this address, or ask a FLYNX administrator for help.");
         return (authUserId, email);
     }
 
-    /// <summary>Asks Supabase whether the signed-in user's email address is confirmed.</summary>
-    private async Task<bool> EmailVerifiedAsync(CancellationToken ct)
+    /// <summary>
+    /// Asks Supabase whether the signed-in person has proved they own their email address
+    /// (Google sign-in, or a confirmation link they opened). See SupabaseUser.ProvedEmailOwnership.
+    /// </summary>
+    private async Task<bool> ProvedEmailOwnershipAsync(CancellationToken ct)
     {
         var header = Request.Headers.Authorization.ToString();
         if (!header.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase)) return false;
         var user = await supabase.GetUserAsync(header["Bearer ".Length..].Trim(), ct);
-        return user?.EmailVerified == true;
+        return user?.ProvedEmailOwnership == true;
     }
 
     private static string? Clean(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();

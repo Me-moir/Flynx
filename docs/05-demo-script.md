@@ -6,7 +6,7 @@ The project rubric gives 10 points for the live demo ("runs reliably with realis
 
 - [ ] Start the API (`dotnet run` in `backend/Flynx.Api`). Open `http://localhost:5080/`: "Database online" and "Migrations up to date".
 - [ ] Use the frontend's production build, which is faster than `npm run dev`: `npm run build`, then `npm start` in `frontend/`.
-- [ ] Open three browser windows, each signed in to one portal: an ordinary window for the customer (`customer@flynx.test`), a private window for the operator (`owner@flynx.test`) and a second browser for the admin (`admin@flynx.test`). Password `Flynx@2026!`.
+- [ ] Open three browser windows, each signed in to one portal: an ordinary window for the customer (`customer@flynx.test`), a private window for the operator (`owner@flynx.test`) and a second browser for the admin (`admin@flynx.test`). Use the group's demo password (setup guide, 4.5).
 - [ ] In the admin portal, open **Live flights**. If nothing is in the air, press **Start a demo flight**.
 - [ ] Open the code in the editor, with each member's files from 5.3 in tabs.
 - [ ] Record a backup video of the run-through in case the network fails.

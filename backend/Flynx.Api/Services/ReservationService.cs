@@ -42,11 +42,15 @@ public class ReservationService(
         .Include(r => r.Rewards)
         .AsSplitQuery();
 
-    /// <summary>Customers see their own bookings, owners the bookings of their aircraft, admins everything.</summary>
+    /// <summary>
+    /// Customers see their own bookings, owners the bookings of their aircraft, admins and the system
+    /// everything. Anyone else (no FLYNX profile, or a deactivated one) sees nothing.
+    /// </summary>
     public static IQueryable<Reservation> VisibleTo(IQueryable<Reservation> query, Actor actor) =>
         actor.IsAdmin || actor.IsSystem ? query
-        : actor.IsOwner ? query.Where(r => r.Aircraft.OwnerId == actor.OwnerId)
-        : query.Where(r => r.UserId == actor.UserId);
+        : actor.IsOwner && actor.OwnerId is { } ownerId ? query.Where(r => r.Aircraft.OwnerId == ownerId)
+        : actor.IsCustomer && actor.UserId is { } userId ? query.Where(r => r.UserId == userId)
+        : query.Where(r => false);
 
     public async Task<Reservation> GetAsync(Guid id, Actor actor, CancellationToken ct = default) =>
         await VisibleTo(Query(), actor).FirstOrDefaultAsync(r => r.Id == id, ct)

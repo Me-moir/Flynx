@@ -5,11 +5,13 @@ using System.Security.Claims;
 namespace Flynx.Api.Services;
 
 /// <summary>Who is performing an action: a signed-in user, or the system (background jobs).</summary>
-public record Actor(Guid? UserId, UserRole? Role, Guid? OwnerId)
+/// <remarks>
+/// IsSystem is set only on <see cref="System"/>. A signed-in person without a FLYNX profile, or with a
+/// deactivated one, also has no UserId, but must get no access at all, never the system's.
+/// </remarks>
+public record Actor(Guid? UserId, UserRole? Role, Guid? OwnerId, bool IsSystem = false)
 {
-    public static readonly Actor System = new(null, null, null);
-
-    public bool IsSystem => UserId is null;
+    public static readonly Actor System = new(null, null, null, IsSystem: true);
     public bool IsAdmin => Role == UserRole.Admin;
     public bool IsOwner => Role == UserRole.Owner;
     public bool IsCustomer => Role == UserRole.Customer;

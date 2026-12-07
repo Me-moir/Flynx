@@ -43,7 +43,7 @@ npm run dev
 
 ## Demo accounts
 
-Password for all of them: `Flynx@2026!`. The API creates these logins when `Supabase:SecretKey` is set.
+They all share one password, which the group keeps private: the repository is public, so it is never written here. The API creates these logins when `Supabase:SecretKey` and `Seed:DemoPassword` are set (see the [setup guide](docs/04-setup.md#45-sign-in)).
 
 | Role | Email |
 |---|---|
