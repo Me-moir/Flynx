@@ -23,7 +23,7 @@ export function DestinationPhoto({
 }) {
   const photo = placePhoto(code);
   return (
-    <div className={cx("relative aspect-[3/4] overflow-hidden rounded-[43%/32.5%] bg-[linear-gradient(180deg,#86bfe8,#2aa3b8)]", className)}>
+    <div className={cx("relative aspect-3/4 overflow-hidden rounded-[43%/32.5%] bg-[linear-gradient(180deg,#86bfe8,#2aa3b8)]", className)}>
       {photo && (
         <Image
           src={photo.src}

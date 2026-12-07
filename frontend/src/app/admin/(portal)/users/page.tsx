@@ -330,7 +330,7 @@ function UserDialog({
           <TextField label="Address" optional value={v.address} onValue={(x) => form.set("address", x)} error={form.errors.address} />
         </div>
         {customer && (
-          <fieldset className="grid gap-4 rounded-[var(--radius-control)] border border-rule p-4 sm:grid-cols-2">
+          <fieldset className="grid gap-4 rounded-(--radius-control) border border-rule p-4 sm:grid-cols-2">
             <legend className="px-1 text-[0.8125rem] font-semibold">Membership</legend>
             <SelectField
               label="Tier"

@@ -74,7 +74,7 @@ function SearchView() {
         }
       />
 
-      <div className="glass-raised rounded-[30px] p-5 sm:p-6">
+      <div className="glass-raised rounded-sheet p-5 sm:p-6">
         {airports.data ? (
           <FlightSearchForm key={params.toString()} airports={airports.data} initial={values} errors={fieldErrors} onSearch={go} busy={results.loading} />
         ) : airports.error ? (
@@ -88,7 +88,7 @@ function SearchView() {
         <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
           <section aria-labelledby="results-heading" aria-busy={results.loading}>
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 id="results-heading" className="font-semiwide text-[1.15rem] font-[600]">
+              <h2 id="results-heading" className="font-semiwide text-[1.15rem] font-semibold">
                 {results.data ? `${results.data.results.length} aircraft available` : "Available aircraft"}
               </h2>
               <Segmented label="Filter by type" value={values.cat} onChange={(v) => go({ ...values, cat: v })} options={categories} size="sm" />

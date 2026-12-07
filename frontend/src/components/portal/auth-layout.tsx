@@ -28,17 +28,17 @@ export function PortalAuthLayout({ suffix, children, aside }: { suffix: string; 
           <ThemeToggle />
         </div>
         <main id="main" className="flex flex-1 items-center">
-          <div className="w-full max-w-[26rem] py-12">{children}</div>
+          <div className="w-full max-w-104 py-12">{children}</div>
         </main>
         <p className="text-[0.8125rem] text-ink-3">
           Booking a flight?{" "}
-          <Link href="/login" className="font-[600] text-blue hover:underline">
+          <Link href="/login" className="font-semibold text-blue hover:underline">
             Customer sign-in
           </Link>
         </p>
       </div>
       <div className="relative hidden p-3 lg:block">
-        <div className="relative h-full overflow-hidden rounded-[30px] border border-rule bg-sea">
+        <div className="relative h-full overflow-hidden rounded-sheet border border-rule bg-sea">
           <ChartMap
             airports={(airports.data ?? []).filter((a) => a.isActive).map((a) => airportPoint(a))}
             fit={PH_FRAME}
@@ -49,7 +49,7 @@ export function PortalAuthLayout({ suffix, children, aside }: { suffix: string; 
             className="absolute inset-0 h-full w-full"
             label="Chart of the Philippines with every airport and heliport on FLYNX"
           />
-          <div className="glass-raised absolute inset-x-6 bottom-6 max-w-md rounded-[24px] px-6 py-5">{aside}</div>
+          <div className="glass-raised absolute inset-x-6 bottom-6 max-w-md rounded-3xl px-6 py-5">{aside}</div>
         </div>
       </div>
     </div>

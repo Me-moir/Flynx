@@ -71,7 +71,7 @@ export function FlightStrip({ reservation: r, href }: { reservation: Reservation
   return (
     <Link
       href={href}
-      className="glass group relative grid gap-x-8 gap-y-3 overflow-hidden rounded-[24px] py-5 pl-7 pr-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-rule-strong sm:grid-cols-[minmax(16rem,1.4fr)_1fr_auto]"
+      className="glass group relative grid gap-x-8 gap-y-3 overflow-hidden rounded-3xl py-5 pl-7 pr-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-rule-strong sm:grid-cols-[minmax(16rem,1.4fr)_1fr_auto]"
     >
       <span className={cx("absolute inset-y-5 left-0 w-1 rounded-r-full", stripEdge[r.status])} aria-hidden />
       <div>

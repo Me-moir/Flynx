@@ -76,7 +76,7 @@ export default function OwnerOverviewPage() {
                 <ul className="divide-y divide-rule/70">
                   {d.upcoming.map((r) => (
                     <li key={r.id}>
-                      <Link href={`/owner/reservations/${r.id}`} className="grid grid-cols-[1fr_auto] gap-x-4 px-5 py-3 hover:bg-ink/[0.04]">
+                      <Link href={`/owner/reservations/${r.id}`} className="grid grid-cols-[1fr_auto] gap-x-4 px-5 py-3 hover:bg-ink/4">
                         <span className="font-semibold">
                           <span className="code">{r.origin.code}</span> to <span className="code">{r.destination.code}</span>
                           {r.tripType === "ROUND_TRIP" && <span className="font-normal text-ink-3"> and back</span>}

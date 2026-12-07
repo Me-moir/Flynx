@@ -202,7 +202,7 @@ function RuleDialog({ rule, onClose, onSaved }: { rule: RewardRule | "new" | nul
           <TextField label="Most of a fare (%)" inputMode="decimal" value={v.maxRedeemPercent} onValue={(x) => form.set("maxRedeemPercent", x)} error={form.errors.maxRedeemPercent} hint="Paid with points" />
         </div>
         {complete && (
-          <div className="rounded-[var(--radius-control)] bg-blue-tint px-4 py-3">
+          <div className="rounded-(--radius-control) bg-blue-tint px-4 py-3">
             <p className="text-[0.8125rem] font-semibold">What customers get</p>
             <ul className="mt-1 list-disc space-y-1 pl-4 text-[0.8125rem] text-ink-2">
               {explain(preview as Parameters<typeof explain>[0]).map((line) => (

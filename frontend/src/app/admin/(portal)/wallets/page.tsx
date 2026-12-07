@@ -143,20 +143,20 @@ function WalletDialog({ summary, onClose, onAdjusted }: { summary: AdminWallet; 
           <span className="ml-2 align-middle text-sm font-normal text-ink-3">balance</span>
         </p>
 
-        <form onSubmit={submit} noValidate className="space-y-3 rounded-[var(--radius-panel)] border border-rule p-4">
+        <form onSubmit={submit} noValidate className="space-y-3 rounded-panel border border-rule p-4">
           <h3 className="font-semibold">Adjust the balance</h3>
           <p className="text-sm text-ink-2">For goodwill credits and corrections. The customer sees the reason in their wallet activity.</p>
           <FormError message={form.formError} />
           <div className="grid gap-4 sm:grid-cols-[auto_10rem_1fr] sm:items-start">
             <fieldset>
               <legend className="mb-1.5 text-[0.8125rem] font-semibold">Direction</legend>
-              <div className="flex h-10 overflow-hidden rounded-[var(--radius-control)] border border-rule-strong">
+              <div className="flex h-10 overflow-hidden rounded-(--radius-control) border border-rule-strong">
                 {(["credit", "debit"] as const).map((d) => (
                   <label
                     key={d}
                     className={cx(
-                      "flex cursor-pointer items-center px-3.5 text-sm font-semibold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue/30",
-                      v.direction === d ? "bg-ink text-paper" : "text-ink-2 hover:bg-ink/[0.06]",
+                      "flex cursor-pointer items-center px-3.5 text-sm font-semibold has-focus-visible:ring-2 has-focus-visible:ring-blue/30",
+                      v.direction === d ? "bg-ink text-paper" : "text-ink-2 hover:bg-ink/6",
                     )}
                   >
                     <input type="radio" name="direction" value={d} checked={v.direction === d} onChange={() => form.set("direction", d)} className="sr-only" />

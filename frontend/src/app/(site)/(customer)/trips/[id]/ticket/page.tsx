@@ -67,13 +67,13 @@ export default function TicketPage() {
       </div>
 
       {/* The boarding pass: main section and a tear-off stub with the QR code */}
-      <article className="glass print-plain relative grid overflow-hidden rounded-[30px] md:grid-cols-[1fr_15rem]">
+      <article className="glass print-plain relative grid overflow-hidden rounded-sheet md:grid-cols-[1fr_15rem]">
         <span aria-hidden className="absolute inset-x-0 top-0 h-1.5 bg-[linear-gradient(90deg,#8ee6b8,var(--accent)_45%,#58595b)] md:col-span-2" />
         <div className="p-6 pt-8 sm:p-8 sm:pt-10">
           <header className="flex items-center justify-between gap-4 border-b border-rule pb-4">
             <span className="flex items-center gap-2">
               <BrandMark className="size-7 text-ink" />
-              <span className="font-wide text-lg font-[400]">FLYNX</span>
+              <span className="font-wide text-lg font-normal">FLYNX</span>
               <span className="ml-2 text-sm text-ink-3">E-ticket and itinerary</span>
             </span>
             <Badge tone={reservationStatus[r.status].tone}>{reservationStatus[r.status].label}</Badge>
@@ -86,14 +86,14 @@ export default function TicketPage() {
               </p>
               <div className="grid grid-cols-[auto_1fr_auto] items-end gap-4">
                 <div>
-                  <p className="font-wide text-[2.75rem] font-[400] leading-none">{leg.from.code}</p>
+                  <p className="font-wide text-[2.75rem] font-normal leading-none">{leg.from.code}</p>
                   <p className="mt-1 text-sm text-ink-2">{leg.from.city}</p>
                 </div>
                 <svg viewBox="0 0 200 20" preserveAspectRatio="none" className="mb-6 h-5 w-full text-accent" aria-hidden>
                   <path d="M4 16 Q100 -6 196 16" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="5 6" vectorEffect="non-scaling-stroke" />
                 </svg>
                 <div className="text-right">
-                  <p className="font-wide text-[2.75rem] font-[400] leading-none">{leg.to.code}</p>
+                  <p className="font-wide text-[2.75rem] font-normal leading-none">{leg.to.code}</p>
                   <p className="mt-1 text-sm text-ink-2">{leg.to.city}</p>
                 </div>
               </div>
@@ -155,7 +155,7 @@ export default function TicketPage() {
           <span className="absolute -left-3 -top-3 hidden size-6 rounded-full bg-paper md:block" aria-hidden />
           <span className="absolute -bottom-3 -left-3 hidden size-6 rounded-full bg-paper md:block" aria-hidden />
           <p className="text-[0.75rem] text-ink-3">Booking reference</p>
-          <p className="code font-wide text-[2rem] font-[400] leading-none tracking-[0.12em]">{r.bookingRef}</p>
+          <p className="code font-wide text-[2rem] font-normal leading-none tracking-[0.12em]">{r.bookingRef}</p>
           {qr ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={qr} alt={`QR code for booking ${r.bookingRef}`} className="size-44 rounded-[14px] bg-white p-2" />

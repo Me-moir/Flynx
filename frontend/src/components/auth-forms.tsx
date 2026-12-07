@@ -298,14 +298,14 @@ export function AuthCard({
   view?: keyof typeof authViews;
 }) {
   return (
-    <div className="mx-auto grid w-full max-w-[29rem] items-center gap-16 px-4 py-10 sm:py-16 lg:max-w-[62rem] lg:grid-cols-[29rem_minmax(0,1fr)]">
-      <div className="glass rounded-[30px] px-6 py-8 sm:px-9 sm:py-10">
+    <div className="mx-auto grid w-full max-w-116 items-center gap-16 px-4 py-10 sm:py-16 lg:max-w-248 lg:grid-cols-[29rem_minmax(0,1fr)]">
+      <div className="glass rounded-sheet px-6 py-8 sm:px-9 sm:py-10">
         <h1 className="display-m sm:text-[2rem]">{title}</h1>
         {description && <p className="mt-2.5 text-ink-2">{description}</p>}
         <div className="mt-8">{children}</div>
       </div>
       <figure className="hidden lg:block">
-        <div className="mx-auto w-full max-w-[20rem] rounded-[46%/35%] bg-[linear-gradient(160deg,var(--glass-edge),transparent_60%)] p-[9px] shadow-[var(--shadow-float)] ring-1 ring-rule">
+        <div className="mx-auto w-full max-w-[20rem] rounded-[46%/35%] bg-[linear-gradient(160deg,var(--glass-edge),transparent_60%)] p-2.25 shadow-(--shadow-float) ring-1 ring-rule">
           <DestinationPhoto code={view} sizes="320px" priority className="w-full" />
         </div>
         <figcaption className="mt-6 text-center text-sm text-ink-3">

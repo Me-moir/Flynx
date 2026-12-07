@@ -48,7 +48,7 @@ export function ChartFrame({
     <figure className={cx("print-plain glass rounded-[26px]", className)}>
       <figcaption className="flex items-start justify-between gap-3 border-b border-rule px-5 py-4">
         <div className="min-w-0">
-          <h2 className="font-semiwide text-[1.02rem] font-[600]">{title}</h2>
+          <h2 className="font-semiwide text-[1.02rem] font-semibold">{title}</h2>
           {description && <p className="mt-0.5 text-[0.8125rem] text-ink-3">{description}</p>}
         </div>
         <button
@@ -125,7 +125,7 @@ export function MonthlyColumns({
 
   return (
     <ChartFrame title={title} description={description} table={table}>
-      <div className={cx("h-[260px] transition-opacity", loading && "opacity-60")}>
+      <div className={cx("h-65 transition-opacity", loading && "opacity-60")}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 24, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} stroke={GRID} strokeWidth={1} />
@@ -207,7 +207,7 @@ export function HorizontalBars({ rows, max, emptyText = "No data yet." }: { rows
             {r.detail && (
               <span
                 role="tooltip"
-                className="pointer-events-none absolute -top-9 left-[9.5rem] z-10 hidden whitespace-nowrap glass-raised rounded-[12px] px-2.5 py-1 text-[0.75rem] text-ink-2 group-hover:block group-focus-visible:block"
+                className="pointer-events-none absolute -top-9 left-38 z-10 hidden whitespace-nowrap glass-raised rounded-[12px] px-2.5 py-1 text-[0.75rem] text-ink-2 group-hover:block group-focus-visible:block"
               >
                 {r.detail}
               </span>

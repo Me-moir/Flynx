@@ -120,7 +120,7 @@ export function CommandPalette({ open, onClose, commands }: { open: boolean; onC
       onClose={close}
       onClick={(e) => e.target === ref.current && close()}
       aria-label="Go to"
-      className="glass-raised pop-in mx-auto mt-[12vh] w-[calc(100%-2rem)] max-w-xl overflow-hidden rounded-[24px] p-0 text-ink"
+      className="glass-raised pop-in mx-auto mt-[12vh] w-[calc(100%-2rem)] max-w-xl overflow-hidden rounded-3xl p-0 text-ink"
     >
       {open && (
         <div>

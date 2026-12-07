@@ -15,7 +15,7 @@ const columns: Column<WalletTransaction>[] = [
     key: "what",
     header: "Details",
     cell: (t) => (
-      <div className="min-w-[14rem]">
+      <div className="min-w-56">
         <p className="font-semibold">{walletTxType[t.type]}</p>
         <p className="text-ink-2">
           {t.description}
@@ -57,7 +57,7 @@ export default function WalletPage() {
           <div className="flex flex-wrap items-end justify-between gap-4 glass rounded-[26px] px-6 py-5">
             <div>
               <p className="text-[0.8125rem] text-ink-3">Available balance</p>
-              <p className="font-wide text-[2.5rem] font-[400] leading-tight">{w ? peso(w.balance) : "…"}</p>
+              <p className="font-wide text-[2.5rem] font-normal leading-tight">{w ? peso(w.balance) : "…"}</p>
             </div>
             {w && <p className="text-[0.8125rem] text-ink-3">Updated {dateTime(w.updatedAt)}</p>}
           </div>

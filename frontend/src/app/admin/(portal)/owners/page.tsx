@@ -241,7 +241,7 @@ function VerifyDialog({ owner, onClose, onSaved }: { owner: Owner | null; onClos
               <label
                 key={d.value}
                 className={cx(
-                  "flex cursor-pointer gap-3 rounded-[var(--radius-control)] border px-3.5 py-3",
+                  "flex cursor-pointer gap-3 rounded-(--radius-control) border px-3.5 py-3",
                   v.status === d.value ? "border-blue bg-blue-tint" : "border-rule-strong hover:border-ink-3",
                 )}
               >

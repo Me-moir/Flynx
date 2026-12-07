@@ -63,8 +63,8 @@ export default function AircraftPage() {
         actions={a.isBookable ? <Badge tone="ok">Available to book</Badge> : <Badge tone="warn">Not bookable right now</Badge>}
       />
 
-      <div className="glass overflow-hidden rounded-[32px] p-2">
-        <div className="relative aspect-[2/1] overflow-hidden rounded-[26px] sm:aspect-[2.6/1]">
+      <div className="glass overflow-hidden rounded-4xl p-2">
+        <div className="relative aspect-2/1 overflow-hidden rounded-[26px] sm:aspect-[2.6/1]">
           <AircraftVisual aircraft={a} fit="slice" bank={-4} zoom={0.8} className="absolute inset-0 h-full w-full" />
           <span className="glass-on-art absolute left-4 top-4 rounded-full px-3 py-1 text-[0.8125rem] font-[560]">{categoryLabel[a.category]}</span>
         </div>
@@ -110,8 +110,8 @@ export default function AircraftPage() {
           )}
 
           <div className="grid gap-8 md:grid-cols-2">
-            <section className="glass rounded-[24px] px-5 pb-4 pt-5">
-              <h2 className="font-semiwide font-[600]">Crew</h2>
+            <section className="glass rounded-3xl px-5 pb-4 pt-5">
+              <h2 className="font-semiwide font-semibold">Crew</h2>
               {a.crew.length === 0 ? (
                 <p className="mt-3 text-sm text-ink-3">No crew listed yet.</p>
               ) : (
@@ -125,8 +125,8 @@ export default function AircraftPage() {
                 </ul>
               )}
             </section>
-            <section className="glass rounded-[24px] px-5 pb-4 pt-5">
-              <h2 className="font-semiwide font-[600]">Already booked</h2>
+            <section className="glass rounded-3xl px-5 pb-4 pt-5">
+              <h2 className="font-semiwide font-semibold">Already booked</h2>
               {a.blockedWindows.length === 0 ? (
                 <p className="mt-3 text-sm text-ink-3">Nothing booked in the next 90 days.</p>
               ) : (

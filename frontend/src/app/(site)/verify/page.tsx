@@ -28,7 +28,7 @@ export default function VerifyLookupPage() {
         title="Check a booking"
         description="Enter the 6-character reference from an e-ticket to see whether it is valid for boarding. Operators can also scan the QR code on the ticket."
       />
-      <form onSubmit={submit} noValidate className="glass grid max-w-2xl overflow-hidden rounded-[30px] sm:grid-cols-[minmax(0,1fr)_12rem]">
+      <form onSubmit={submit} noValidate className="glass grid max-w-2xl overflow-hidden rounded-sheet sm:grid-cols-[minmax(0,1fr)_12rem]">
         <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-start sm:p-8">
           <TextField
             label="Booking reference"

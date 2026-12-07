@@ -235,7 +235,7 @@ export function LiveManager({ admin, bookingsPath }: { admin?: boolean; bookings
                     </div>
                   </div>
                   {(f.flightStatus === "IN_FLIGHT" || f.flightStatus === "DELAYED") && (
-                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-ink/[0.08]" aria-label={`${Math.round(f.progressPercent)}% of the way`}>
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-ink/8" aria-label={`${Math.round(f.progressPercent)}% of the way`}>
                       <div className="h-full rounded-full bg-accent" style={{ width: `${Math.min(100, Math.max(2, f.progressPercent))}%` }} />
                     </div>
                   )}

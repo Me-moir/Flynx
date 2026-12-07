@@ -16,7 +16,7 @@ const columns: Column<Reward>[] = [
     key: "what",
     header: "Details",
     cell: (r) => (
-      <div className="min-w-[14rem]">
+      <div className="min-w-56">
         <p>
           <RewardDescription reward={r} href={(id) => `/trips/${id}`} fallback={rewardType[r.type].label} />
         </p>

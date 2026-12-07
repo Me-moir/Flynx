@@ -142,7 +142,7 @@ export default function AdminDashboardPage() {
                 <ul className="divide-y divide-rule/70">
                   {d.upcomingDepartures.map((r) => (
                     <li key={r.id}>
-                      <Link href={`/admin/reservations/${r.id}`} className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-0.5 px-5 py-3 hover:bg-ink/[0.04]">
+                      <Link href={`/admin/reservations/${r.id}`} className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-0.5 px-5 py-3 hover:bg-ink/4">
                         <span className="font-semibold">
                           <span className="code">{r.origin.code}</span> to <span className="code">{r.destination.code}</span>
                           {r.tripType === "ROUND_TRIP" && <span className="font-normal text-ink-3"> and back</span>}

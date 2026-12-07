@@ -23,7 +23,7 @@ const CARD_FINISH = [
 /** The membership as a card in your wallet: tier name, the FLYNX mark and a sheen. */
 function MemberCard({ name, level }: { name: string; level: number }) {
   return (
-    <div className={cx("relative aspect-[1.75/1] overflow-hidden rounded-[22px] p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.35)]", CARD_FINISH[Math.min(level, CARD_FINISH.length - 1)])}>
+    <div className={cx("relative aspect-1.75/1 overflow-hidden rounded-panel p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.35)]", CARD_FINISH[Math.min(level, CARD_FINISH.length - 1)])}>
       <span aria-hidden className="absolute -right-10 -top-16 size-48 rounded-full bg-white/15 blur-2xl" />
       <span aria-hidden className="absolute inset-0 bg-[linear-gradient(115deg,transparent_35%,rgb(255_255_255/0.22)_48%,transparent_60%)]" />
       <div className="relative flex h-full flex-col justify-between">
@@ -125,11 +125,11 @@ export default function MembershipPage() {
           {list.map((t, i) => {
             const isCurrent = current?.id === t.id;
             return (
-              <article key={t.id} className={cx("glass flex flex-col rounded-[30px] p-2", isCurrent && "ring-2 ring-accent/70")}>
+              <article key={t.id} className={cx("glass flex flex-col rounded-sheet p-2", isCurrent && "ring-2 ring-accent/70")}>
                 <MemberCard name={t.name} level={i} />
                 <div className="flex flex-1 flex-col px-4 pb-4 pt-5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="font-semiwide text-[1.2rem] font-[600]">{t.name}</h2>
+                    <h2 className="font-semiwide text-[1.2rem] font-semibold">{t.name}</h2>
                     {isCurrent && <Badge tone="accent">Your membership</Badge>}
                   </div>
                   {t.description && <p className="mt-1.5 text-sm text-ink-2">{t.description}</p>}
@@ -140,15 +140,15 @@ export default function MembershipPage() {
                   <dl className="mt-5 space-y-2.5 border-t border-rule pt-4 text-sm">
                     <div className="flex justify-between gap-3">
                       <dt className="text-ink-2">Off every fare</dt>
-                      <dd className="font-[600]">{t.discountPercent > 0 ? `${t.discountPercent}%` : "None"}</dd>
+                      <dd className="font-semibold">{t.discountPercent > 0 ? `${t.discountPercent}%` : "None"}</dd>
                     </div>
                     <div className="flex justify-between gap-3">
                       <dt className="text-ink-2">Points earned</dt>
-                      <dd className="font-[600]">{t.pointsMultiplier === 1 ? "Standard" : `${t.pointsMultiplier}×`}</dd>
+                      <dd className="font-semibold">{t.pointsMultiplier === 1 ? "Standard" : `${t.pointsMultiplier}×`}</dd>
                     </div>
                     <div className="flex justify-between gap-3">
                       <dt className="text-ink-2">Saved on a {peso(EXAMPLE_FARE)} charter</dt>
-                      <dd className="font-[600]">{t.discountPercent > 0 ? peso((EXAMPLE_FARE * t.discountPercent) / 100) : "None"}</dd>
+                      <dd className="font-semibold">{t.discountPercent > 0 ? peso((EXAMPLE_FARE * t.discountPercent) / 100) : "None"}</dd>
                     </div>
                   </dl>
                   <div className="mt-auto pt-6 [&>a]:w-full [&>button]:w-full">{action(t)}</div>

@@ -102,7 +102,7 @@ export default function TripPage() {
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div className="space-y-8">
-          <div className="glass rounded-[var(--radius-panel)] px-6 py-6">
+          <div className="glass rounded-panel px-6 py-6">
             <RouteCodes size="lg" origin={r.origin} destination={r.destination} departAt={r.departAt} arrivalAt={r.arrivalAt} roundTrip={r.tripType === "ROUND_TRIP"} />
             <Facts
               className="mt-6"

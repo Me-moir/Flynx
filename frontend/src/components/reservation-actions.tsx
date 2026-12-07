@@ -76,7 +76,7 @@ export function CancelReservationButton({
           <form onSubmit={submit} noValidate className="space-y-4">
             <FormError message={formError} />
             <p className="text-sm text-ink-2">{preview.message}</p>
-            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-control)] border border-rule bg-rule text-sm">
+            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-(--radius-control) border border-rule bg-rule text-sm">
               <div className="bg-surface-solid px-3 py-2.5">
                 <dt className="text-[0.75rem] text-ink-3">Refund</dt>
                 <dd className="font-semiwide text-lg font-semibold">
@@ -93,7 +93,7 @@ export function CancelReservationButton({
               <Button variant="secondary" onClick={() => setOpen(false)} disabled={busy}>
                 Keep booking
               </Button>
-              <Button type="submit" variant="dark" className="!bg-danger hover:!bg-danger/90" loading={busy}>
+              <Button type="submit" variant="dark" className="bg-danger! hover:bg-danger/90!" loading={busy}>
                 Cancel booking
               </Button>
             </div>

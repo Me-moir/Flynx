@@ -73,7 +73,7 @@ function Payments() {
       header: "Reference",
       cell: (p) => <span className="code whitespace-nowrap text-[0.8125rem]">{p.gatewayRef ?? "None"}</span>,
     },
-    { key: "customer", header: "Customer", cell: (p) => <span className="block min-w-[7.5rem] font-semibold">{p.customerName}</span> },
+    { key: "customer", header: "Customer", cell: (p) => <span className="block min-w-30 font-semibold">{p.customerName}</span> },
     {
       key: "for",
       header: "For",
@@ -274,7 +274,7 @@ function PaymentDialog({ payment, onClose, onChanged }: { payment: Payment | nul
               rows={2}
             />
             <div className="flex justify-end">
-              <Button type="submit" variant="dark" className="!bg-danger hover:!bg-danger/90" loading={form.submitting && action === "refund"} disabled={form.submitting}>
+              <Button type="submit" variant="dark" className="bg-danger! hover:bg-danger/90!" loading={form.submitting && action === "refund"} disabled={form.submitting}>
                 Refund {peso(left)}
               </Button>
             </div>

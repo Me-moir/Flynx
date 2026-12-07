@@ -17,9 +17,9 @@ function Specs({ a, className }: { a: Aircraft; className?: string }) {
           ["Range", `${a.rangeNm.toLocaleString("en-PH")} nm`],
         ] as const
       ).map(([k, v]) => (
-        <div key={k} className="rounded-[14px] bg-ink/[0.045] px-3 py-2">
+        <div key={k} className="rounded-[14px] bg-ink/4.5 px-3 py-2">
           <dt className="text-[0.72rem] text-ink-3">{k}</dt>
-          <dd className="text-[0.9rem] font-[600]">{v}</dd>
+          <dd className="text-[0.9rem] font-semibold">{v}</dd>
         </div>
       ))}
     </dl>
@@ -40,11 +40,11 @@ export function AircraftRow({
 }) {
   return (
     <article className="glass grid overflow-hidden rounded-[26px] p-2 sm:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[16rem_minmax(0,1fr)_auto]">
-      <div className="relative aspect-[2/1] self-center overflow-hidden rounded-[20px]">
+      <div className="relative aspect-2/1 self-center overflow-hidden rounded-[20px]">
         <AircraftVisual aircraft={a} className="absolute inset-0 h-full w-full" />
       </div>
       <div className="min-w-0 px-3 pb-3 pt-4 sm:px-5 sm:py-3">
-        <h3 className="font-semiwide text-[1.1rem] font-[600] leading-snug">
+        <h3 className="font-semiwide text-[1.1rem] font-semibold leading-snug">
           {href ? (
             <Link href={href} className="hover:text-accent">
               {a.model}
@@ -58,19 +58,19 @@ export function AircraftRow({
         </p>
         <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[0.8125rem] text-ink-2">
           <span>
-            <span className="font-[600] text-ink">{a.seatCapacity}</span> seats
+            <span className="font-semibold text-ink">{a.seatCapacity}</span> seats
           </span>
           <span>
-            <span className="font-[600] text-ink">{a.cruiseSpeedKts}</span> kt cruise
+            <span className="font-semibold text-ink">{a.cruiseSpeedKts}</span> kt cruise
           </span>
           <span>
-            <span className="font-[600] text-ink">{a.rangeNm.toLocaleString("en-PH")}</span> nm range
+            <span className="font-semibold text-ink">{a.rangeNm.toLocaleString("en-PH")}</span> nm range
           </span>
           <span>
             Based at <span className="code text-ink">{a.homeAirport.code}</span> {shortCity(a.homeAirport.city)}
           </span>
           <span>
-            <span className="font-[600] text-ink">{peso(a.hourlyRate)}</span> per hour
+            <span className="font-semibold text-ink">{peso(a.hourlyRate)}</span> per hour
           </span>
         </p>
         {children}
@@ -88,12 +88,12 @@ export function AircraftRow({
 export function AircraftCard({ aircraft: a, href }: { aircraft: Aircraft; href: string }) {
   return (
     <article className="glass group relative flex flex-col overflow-hidden rounded-[26px] p-2">
-      <div className="relative aspect-[2/1] overflow-hidden rounded-[20px]">
+      <div className="relative aspect-2/1 overflow-hidden rounded-[20px]">
         <AircraftVisual aircraft={a} className="absolute inset-0 h-full w-full" />
         <span className="glass-on-art absolute left-3 top-3 rounded-full px-2.5 py-1 text-[0.75rem] font-[560]">{categoryLabel[a.category]}</span>
       </div>
       <div className="flex flex-1 flex-col px-3 pb-3 pt-4">
-        <h3 className="font-semiwide text-[1.08rem] font-[600] leading-snug">
+        <h3 className="font-semiwide text-[1.08rem] font-semibold leading-snug">
           <Link href={href} className="outline-none after:absolute after:inset-0 after:rounded-[26px] focus-visible:after:outline-2 focus-visible:after:outline-blue group-hover:text-accent">
             {a.model}
           </Link>

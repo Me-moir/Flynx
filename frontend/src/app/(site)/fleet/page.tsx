@@ -74,7 +74,7 @@ function FleetView() {
         actions={<ButtonLink href="/search">Plan a trip</ButtonLink>}
       />
 
-      <div className="glass flex flex-wrap items-center gap-3 rounded-[24px] p-2.5">
+      <div className="glass flex flex-wrap items-center gap-3 rounded-3xl p-2.5">
         <Segmented label="Aircraft type" value={cat} onChange={(v) => update({ cat: v })} options={categories} size="sm" />
         <FilterSelect
           label="Minimum seats"
@@ -104,7 +104,7 @@ function FleetView() {
       ) : !data ? (
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[0, 1, 2, 3, 4, 5].map((i) => (
-            <Skeleton key={i} className="h-[22rem] rounded-[26px]" />
+            <Skeleton key={i} className="h-88 rounded-[26px]" />
           ))}
         </div>
       ) : data.items.length === 0 ? (

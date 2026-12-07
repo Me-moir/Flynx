@@ -53,7 +53,7 @@ export function Wordmark({
       aria-label={suffix ? `FLYNX ${suffix}` : "FLYNX home"}
     >
       <BrandMark className="size-8 transition-transform duration-500 ease-out group-hover:-rotate-6" />
-      <span className="font-wide text-[1.05rem] font-[800] leading-none tracking-[0.3em] text-brand">FLYNX</span>
+      <span className="font-wide text-[1.05rem] font-extrabold leading-none tracking-[0.3em] text-brand">FLYNX</span>
       {suffix && (
         <span
           className={cx(

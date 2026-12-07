@@ -51,7 +51,7 @@ export function Modal({
         <div className="flex max-h-[calc(100dvh-2rem)] flex-col">
           <div className="flex items-start justify-between gap-4 px-6 pb-3 pt-5">
             <div>
-              <h2 className="font-semiwide text-[1.15rem] font-[600] leading-tight">{title}</h2>
+              <h2 className="font-semiwide text-[1.15rem] font-semibold leading-tight">{title}</h2>
               {description && <p className="mt-1.5 text-sm text-ink-2">{description}</p>}
             </div>
             <button type="button" onClick={onClose} className="-mr-2 -mt-1 grid size-8 shrink-0 place-items-center rounded-full text-ink-3 transition-colors hover:bg-ink/[0.07] hover:text-ink" aria-label="Close">

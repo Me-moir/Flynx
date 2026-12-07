@@ -19,7 +19,7 @@ export default function CreditsPage() {
           <li key={p.source} className="flex items-center gap-5 py-5">
             <Image src={p.src} alt="" sizes="96px" placeholder="blur" className="size-24 shrink-0 rounded-[18px] object-cover" />
             <div className="min-w-0 text-sm">
-              <p className="font-[600] text-ink">{p.place}</p>
+              <p className="font-semibold text-ink">{p.place}</p>
               <p className="mt-1 text-ink-2">
                 Photo by {p.author}, licensed under{" "}
                 <a href={p.licenseUrl} className="text-blue hover:underline" rel="license noreferrer" target="_blank">

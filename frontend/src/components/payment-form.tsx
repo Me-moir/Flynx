@@ -132,7 +132,7 @@ export function PaymentForm({
             <label
               key={m}
               className={cx(
-                "flex cursor-pointer items-center gap-2.5 rounded-[var(--radius-control)] border px-3 py-2.5 text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-blue",
+                "flex cursor-pointer items-center gap-2.5 rounded-(--radius-control) border px-3 py-2.5 text-sm font-semibold transition-colors has-focus-visible:outline has-focus-visible:outline-2 has-focus-visible:outline-blue",
                 method === m ? "border-blue/60 bg-blue-tint text-ink" : "border-rule-strong bg-field text-ink-2 hover:border-ink-3",
               )}
             >
@@ -297,7 +297,7 @@ export function PaymentForm({
       </Button>
 
       {method !== "WALLET" && sandbox.data && (
-        <details className="group rounded-[18px] border border-rule bg-ink/[0.03] px-4 py-3 text-[0.8125rem] text-ink-2">
+        <details className="group rounded-[18px] border border-rule bg-ink/3 px-4 py-3 text-[0.8125rem] text-ink-2">
           <summary className="flex cursor-pointer list-none items-center gap-2 font-semibold text-ink [&::-webkit-details-marker]:hidden">
             <ChevronRight className="size-4 text-ink-3 transition-transform group-open:rotate-90" aria-hidden />
             Sandbox mode: test details you can use

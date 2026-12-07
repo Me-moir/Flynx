@@ -242,7 +242,7 @@ function AirportDialog({ airport, onClose, onSaved }: { airport: Airport | "new"
             hint="East is positive"
             placeholder="121.0194"
           />
-          <div className="overflow-hidden rounded-[var(--radius-control)] border border-rule bg-sea" aria-live="polite">
+          <div className="overflow-hidden rounded-(--radius-control) border border-rule bg-sea" aria-live="polite">
             {placeable ? (
               <ChartMap
                 airports={[{ code: v.code || "NEW", name: v.name, type: (v.type || "AIRPORT") as AirportType, lng, lat, emphasis: true, label: true }]}

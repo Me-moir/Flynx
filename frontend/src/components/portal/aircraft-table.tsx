@@ -33,7 +33,7 @@ export function AircraftTable({ admin, basePath }: { admin?: boolean; basePath: 
       header: "Aircraft",
       cell: (a) => (
         <Link href={`${basePath}/${a.id}`} className="group flex items-center gap-3">
-          <span className="relative block aspect-[2/1] w-[4.75rem] shrink-0 overflow-hidden rounded-[10px] ring-1 ring-rule">
+          <span className="relative block aspect-2/1 w-19 shrink-0 overflow-hidden rounded-[10px] ring-1 ring-rule">
             <AircraftVisual aircraft={a} className="absolute inset-0 h-full w-full" />
           </span>
           <span>
@@ -70,7 +70,7 @@ export function AircraftTable({ admin, basePath }: { admin?: boolean; basePath: 
       key: "status",
       header: "Status",
       cell: (a) => (
-        <div className="min-w-[9rem]">
+        <div className="min-w-36">
           <Badge tone={aircraftStatus[a.status].tone}>{aircraftStatus[a.status].label}</Badge>
           {a.status === "ACTIVE" &&
             (a.isBookable ? (

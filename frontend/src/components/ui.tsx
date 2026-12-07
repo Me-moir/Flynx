@@ -26,7 +26,7 @@ type Size = "sm" | "md" | "lg";
 const variants: Record<Variant, string> = {
   primary:
     "bg-accent text-accent-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_12px_28px_-14px_var(--accent)] hover:bg-accent-strong active:scale-[0.98]",
-  secondary: "border border-rule-strong bg-ink/5 text-ink hover:border-ink-3/60 hover:bg-ink/[0.09] active:scale-[0.98]",
+  secondary: "border border-rule-strong bg-ink/5 text-ink hover:border-ink-3/60 hover:bg-ink/9 active:scale-[0.98]",
   ghost: "text-ink-2 hover:bg-ink/[0.07] hover:text-ink",
   danger: "border border-danger/40 bg-danger-tint text-danger hover:border-danger/70 hover:bg-danger/20 active:scale-[0.98]",
   dark: "bg-ink text-paper hover:bg-ink/90 active:scale-[0.98]",
@@ -100,7 +100,7 @@ export function IconButton({ label, className, children, ...rest }: ButtonHTMLAt
 // ---------------------------------------------------------------- form fields
 
 export const controlClass =
-  "rounded-(--radius-control) border bg-field text-[0.9375rem] text-ink transition-[border-color,box-shadow,background-color] duration-150 placeholder:text-ink-3/80 hover:bg-[var(--field-hover)] focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:opacity-60";
+  "rounded-(--radius-control) border bg-field text-[0.9375rem] text-ink transition-[border-color,box-shadow,background-color] duration-150 placeholder:text-ink-3/80 hover:bg-(--field-hover) focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:opacity-60";
 export const controlState = (invalid?: boolean) =>
   invalid ? "border-danger/70 focus:border-danger focus:ring-danger/15" : "border-rule-strong focus:border-blue/70 focus:ring-blue/15";
 
