@@ -85,14 +85,14 @@ export function LiveManager({ admin, bookingsPath }: { admin?: boolean; bookings
   };
 
   const columns: Column<LiveFlightData>[] = [
-    { key: "time", header: "Reported", cell: (d) => <span className="whitespace-nowrap tnum">{dateTime(d.updatedAt)}</span> },
+    { key: "time", header: "Reported", cell: (d) => <span className="whitespace-nowrap">{dateTime(d.updatedAt)}</span> },
     {
       key: "aircraft",
       header: "Aircraft and booking",
       cell: (d) => (
         <div>
           <p>
-            <span className="code font-bold">{d.registrationNo}</span> <span className="text-ink-2">{d.aircraftModel}</span>
+            <span className="code font-semibold">{d.registrationNo}</span> <span className="text-ink-2">{d.aircraftModel}</span>
           </p>
           {d.bookingRef && d.reservationId && (
             <Link href={`${bookingsPath}/${d.reservationId}`} className="code text-[0.8125rem] text-blue hover:underline">
@@ -108,7 +108,7 @@ export function LiveManager({ admin, bookingsPath }: { admin?: boolean; bookings
       header: "Position",
       cell: (d) =>
         d.latitude != null && d.longitude != null ? (
-          <span className="whitespace-nowrap tnum">
+          <span className="whitespace-nowrap">
             {Number(d.latitude).toFixed(3)}, {Number(d.longitude).toFixed(3)}
           </span>
         ) : (
@@ -119,7 +119,7 @@ export function LiveManager({ admin, bookingsPath }: { admin?: boolean; bookings
       key: "data",
       header: "Altitude, speed, heading",
       cell: (d) => (
-        <span className="whitespace-nowrap tnum text-ink-2">
+        <span className="whitespace-nowrap text-ink-2">
           {[d.altitudeFt != null ? `${d.altitudeFt.toLocaleString("en-PH")} ft` : null, d.groundSpeedKts != null ? `${d.groundSpeedKts} kt` : null, d.headingDeg != null ? `${d.headingDeg}°` : null]
             .filter(Boolean)
             .join(", ") || "None"}
@@ -179,7 +179,7 @@ export function LiveManager({ admin, bookingsPath }: { admin?: boolean; bookings
       />
 
       <div className="mb-8 grid gap-6 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-        <figure className="overflow-hidden rounded-panel border border-rule bg-surface">
+        <figure className="overflow-hidden glass rounded-[26px]">
           <ChartMap
             airports={[...airportMap.values()]}
             routes={routes}
@@ -214,7 +214,7 @@ export function LiveManager({ admin, bookingsPath }: { admin?: boolean; bookings
                 <li key={`${f.reservationId}-${f.leg}`} className="px-5 py-3.5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="font-bold">
+                      <p className="font-semibold">
                         <span className="code">{f.legOrigin.code}</span> to <span className="code">{f.legDestination.code}</span>
                         <span className="ml-2 font-normal text-ink-3">{f.leg === 2 ? "return leg" : ""}</span>
                       </p>
@@ -236,7 +236,7 @@ export function LiveManager({ admin, bookingsPath }: { admin?: boolean; bookings
                   </div>
                   {(f.flightStatus === "IN_FLIGHT" || f.flightStatus === "DELAYED") && (
                     <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-ink/[0.08]" aria-label={`${Math.round(f.progressPercent)}% of the way`}>
-                      <div className="h-full rounded-full bg-magenta" style={{ width: `${Math.min(100, Math.max(2, f.progressPercent))}%` }} />
+                      <div className="h-full rounded-full bg-accent" style={{ width: `${Math.min(100, Math.max(2, f.progressPercent))}%` }} />
                     </div>
                   )}
                 </li>
@@ -441,7 +441,7 @@ function PositionDialog({
           )}
         </div>
         <fieldset className="grid gap-4 sm:grid-cols-5">
-          <legend className="mb-2 text-[0.8125rem] font-bold">
+          <legend className="mb-2 text-[0.8125rem] font-semibold">
             Position {airborne ? "" : <span className="font-normal text-ink-3">(optional on the ground)</span>}
           </legend>
           <TextField label="Latitude" type="number" step="0.0001" inputMode="decimal" value={v.latitude} onValue={(x) => form.set("latitude", x)} error={form.errors.latitude} placeholder="14.5086" />

@@ -66,29 +66,26 @@ function Payments() {
     {
       key: "date",
       header: "Date",
-      cell: (p) => <span className="whitespace-nowrap text-ink-2 tnum">{dateTime(p.createdAt)}</span>,
+      cell: (p) => <span className="whitespace-nowrap text-ink-2">{dateTime(p.createdAt)}</span>,
     },
     {
       key: "ref",
       header: "Reference",
       cell: (p) => <span className="code whitespace-nowrap text-[0.8125rem]">{p.gatewayRef ?? "None"}</span>,
     },
-    { key: "customer", header: "Customer", cell: (p) => <span className="font-bold">{p.customerName}</span> },
+    { key: "customer", header: "Customer", cell: (p) => <span className="block min-w-[7.5rem] font-semibold">{p.customerName}</span> },
     {
       key: "for",
       header: "For",
       cell: (p) => (
-        <span>
-          {paymentPurpose[p.purpose]}
+        <div>
+          <p className="whitespace-nowrap">{paymentPurpose[p.purpose]}</p>
           {p.reservationId && p.bookingRef && (
-            <>
-              {" "}
-              <Link href={`/admin/reservations/${p.reservationId}`} className="code font-bold text-blue hover:underline">
-                {p.bookingRef}
-              </Link>
-            </>
+            <Link href={`/admin/reservations/${p.reservationId}`} className="code text-[0.8125rem] text-blue hover:underline">
+              {p.bookingRef}
+            </Link>
           )}
-        </span>
+        </div>
       ),
     },
     {
@@ -107,8 +104,8 @@ function Payments() {
       align: "right",
       cell: (p) => (
         <div>
-          <p className="font-bold tnum">{peso(p.amount)}</p>
-          {(p.refundAmount ?? 0) > 0 && <p className="text-[0.8125rem] text-ink-3 tnum">{peso(p.refundAmount)} refunded</p>}
+          <p className="font-semibold">{peso(p.amount)}</p>
+          {(p.refundAmount ?? 0) > 0 && <p className="text-[0.8125rem] text-ink-3">{peso(p.refundAmount)} refunded</p>}
         </div>
       ),
     },
@@ -220,7 +217,7 @@ function PaymentDialog({ payment, onClose, onChanged }: { payment: Payment | nul
                 {p.reservationId && p.bookingRef && (
                   <>
                     {" "}
-                    <Link href={`/admin/reservations/${p.reservationId}`} className="code font-bold text-blue hover:underline">
+                    <Link href={`/admin/reservations/${p.reservationId}`} className="code font-semibold text-blue hover:underline">
                       {p.bookingRef}
                     </Link>
                     {booking.data && <span className="text-ink-3"> ({reservationStatus[booking.data.status].label.toLowerCase()})</span>}
@@ -241,7 +238,7 @@ function PaymentDialog({ payment, onClose, onChanged }: { payment: Payment | nul
 
         {p.status === "PENDING" && (
           <form onSubmit={setStatus("PAID")} noValidate className="space-y-3 border-t border-rule pt-5">
-            <h3 className="font-bold">Settle this payment by hand</h3>
+            <h3 className="font-semibold">Settle this payment by hand</h3>
             <p className="text-sm text-ink-2">
               Use this when the gateway&apos;s answer never reached FLYNX.
               {p.purpose === "RESERVATION" && " Marking a booking payment as paid confirms the booking."}
@@ -262,7 +259,7 @@ function PaymentDialog({ payment, onClose, onChanged }: { payment: Payment | nul
 
         {canRefund && (
           <form onSubmit={refund} noValidate className="space-y-3 border-t border-rule pt-5">
-            <h3 className="font-bold">Refund {peso(left, { cents: true })}</h3>
+            <h3 className="font-semibold">Refund {peso(left, { cents: true })}</h3>
             {booking.loading && p.purpose === "RESERVATION" ? (
               <LoadingBlock lines={1} />
             ) : (

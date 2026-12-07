@@ -91,7 +91,7 @@ export default function AdminUsersPage() {
       header: "Name",
       cell: (u) => (
         <div>
-          <p className="font-bold">
+          <p className="font-semibold">
             {u.fullName}
             {u.id === profile?.id && <span className="font-normal text-ink-3"> (you)</span>}
           </p>
@@ -117,9 +117,9 @@ export default function AdminUsersPage() {
       key: "wallet",
       header: "Wallet",
       align: "right",
-      cell: (u) => (u.walletBalance === null || u.walletBalance === undefined ? <span className="text-ink-3">None</span> : <span className="tnum">{peso(u.walletBalance)}</span>),
+      cell: (u) => (u.walletBalance === null || u.walletBalance === undefined ? <span className="text-ink-3">None</span> : <span>{peso(u.walletBalance)}</span>),
     },
-    { key: "bookings", header: "Bookings", align: "right", cell: (u) => <span className="tnum">{u.reservationCount}</span> },
+    { key: "bookings", header: "Bookings", align: "right", cell: (u) => <span>{u.reservationCount}</span> },
     {
       key: "signin",
       header: "Last signed in",
@@ -132,7 +132,7 @@ export default function AdminUsersPage() {
       align: "right",
       cell: (u) =>
         u.role === "OWNER" ? (
-          <Link href={`/admin/owners?search=${encodeURIComponent(u.email)}`} className="whitespace-nowrap text-sm font-bold text-blue hover:underline">
+          <Link href={`/admin/owners?search=${encodeURIComponent(u.email)}`} className="whitespace-nowrap text-sm font-semibold text-blue hover:underline">
             Open in Operators
           </Link>
         ) : (
@@ -331,7 +331,7 @@ function UserDialog({
         </div>
         {customer && (
           <fieldset className="grid gap-4 rounded-[var(--radius-control)] border border-rule p-4 sm:grid-cols-2">
-            <legend className="px-1 text-[0.8125rem] font-bold">Membership</legend>
+            <legend className="px-1 text-[0.8125rem] font-semibold">Membership</legend>
             <SelectField
               label="Tier"
               placeholder="Free tier"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { BrandMark } from "@/components/brand";
 import { ConfirmButton, Modal } from "@/components/modal";
 import { PaymentForm } from "@/components/payment-form";
 import { useToast } from "@/components/toast";
@@ -10,6 +11,31 @@ import { useAuth } from "@/lib/auth";
 import { date, peso } from "@/lib/format";
 import { useApi } from "@/lib/hooks";
 import type { MySubscription, SubscriptionTier, Wallet } from "@/lib/types";
+
+/** Card colours from the free tier up: slate, silver, gold, then a deep night sky. */
+const CARD_FINISH = [
+  "bg-[linear-gradient(135deg,#5e5f62,#2a2b2d)] text-white",
+  "bg-[linear-gradient(135deg,#eef2f8,#aab5cb_55%,#7c88a5)] text-[#141c33]",
+  "bg-[linear-gradient(135deg,#ffe4b8,#e6a95c_50%,#b5742e)] text-[#2a1a06]",
+  "bg-[linear-gradient(135deg,#1f2022,#1d7a4e_55%,#2db674)] text-white",
+];
+
+/** The membership as a card in your wallet: tier name, the FLYNX mark and a sheen. */
+function MemberCard({ name, level }: { name: string; level: number }) {
+  return (
+    <div className={cx("relative aspect-[1.75/1] overflow-hidden rounded-[22px] p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.35)]", CARD_FINISH[Math.min(level, CARD_FINISH.length - 1)])}>
+      <span aria-hidden className="absolute -right-10 -top-16 size-48 rounded-full bg-white/15 blur-2xl" />
+      <span aria-hidden className="absolute inset-0 bg-[linear-gradient(115deg,transparent_35%,rgb(255_255_255/0.22)_48%,transparent_60%)]" />
+      <div className="relative flex h-full flex-col justify-between">
+        <span className="flex items-center gap-1.5 font-wide text-[0.8rem] font-[620] tracking-[0.16em] opacity-85">
+          <BrandMark className="size-5" />
+          FLYNX
+        </span>
+        <span className="font-wide text-[1.45rem] font-[420] leading-none tracking-[-0.01em]">{name}</span>
+      </div>
+    </div>
+  );
+}
 
 /** A typical inter-island jet charter, used to show what each discount is worth. */
 const EXAMPLE_FARE = 250_000;
@@ -95,57 +121,41 @@ export default function MembershipPage() {
       ) : !tiers.data ? (
         <LoadingBlock lines={6} />
       ) : (
-        <div className="overflow-x-auto rounded-panel border border-rule bg-surface">
-          <table className="w-full min-w-[44rem] border-collapse text-sm">
-            <caption className="sr-only">Membership tiers compared</caption>
-            <thead>
-              <tr className="text-left text-[0.75rem] text-ink-3">
-                <th scope="col" className="border-b border-rule px-5 py-3 font-bold">
-                  Membership
-                </th>
-                <th scope="col" className="border-b border-rule px-4 py-3 text-right font-bold">
-                  Monthly fee
-                </th>
-                <th scope="col" className="border-b border-rule px-4 py-3 text-right font-bold">
-                  Off every fare
-                </th>
-                <th scope="col" className="border-b border-rule px-4 py-3 text-right font-bold">
-                  Points earned
-                </th>
-                <th scope="col" className="border-b border-rule px-4 py-3 text-right font-bold">
-                  Saved on a {peso(EXAMPLE_FARE)} charter
-                </th>
-                <th scope="col" className="border-b border-rule px-5 py-3">
-                  <span className="sr-only">Action</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {list.map((t) => {
-                const isCurrent = current?.id === t.id;
-                return (
-                  <tr key={t.id} className={cx("border-l-4", isCurrent ? "border-l-magenta bg-magenta-tint/40" : "border-l-transparent")}>
-                    <th scope="row" className="border-b border-rule/70 px-5 py-5 text-left align-top font-normal">
-                      <span className="flex flex-wrap items-center gap-2">
-                        <span className="font-semiwide text-lg font-extrabold">{t.name}</span>
-                        {isCurrent && <Badge tone="accent">Your membership</Badge>}
-                      </span>
-                      {t.description && <span className="mt-1 block max-w-sm text-ink-2">{t.description}</span>}
-                    </th>
-                    <td className="border-b border-rule/70 px-4 py-5 text-right align-top">
-                      <span className="font-semiwide text-lg font-bold tnum">{t.monthlyFee > 0 ? peso(t.monthlyFee) : "Free"}</span>
-                    </td>
-                    <td className="border-b border-rule/70 px-4 py-5 text-right align-top tnum">{t.discountPercent > 0 ? `${t.discountPercent}%` : "None"}</td>
-                    <td className="border-b border-rule/70 px-4 py-5 text-right align-top tnum">{t.pointsMultiplier === 1 ? "Standard" : `${t.pointsMultiplier}×`}</td>
-                    <td className="border-b border-rule/70 px-4 py-5 text-right align-top tnum">
-                      {t.discountPercent > 0 ? peso((EXAMPLE_FARE * t.discountPercent) / 100) : "None"}
-                    </td>
-                    <td className="border-b border-rule/70 px-5 py-5 text-right align-top">{action(t)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {list.map((t, i) => {
+            const isCurrent = current?.id === t.id;
+            return (
+              <article key={t.id} className={cx("glass flex flex-col rounded-[30px] p-2", isCurrent && "ring-2 ring-accent/70")}>
+                <MemberCard name={t.name} level={i} />
+                <div className="flex flex-1 flex-col px-4 pb-4 pt-5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="font-semiwide text-[1.2rem] font-[600]">{t.name}</h2>
+                    {isCurrent && <Badge tone="accent">Your membership</Badge>}
+                  </div>
+                  {t.description && <p className="mt-1.5 text-sm text-ink-2">{t.description}</p>}
+                  <p className="mt-5">
+                    <span className="font-semiwide text-[1.75rem] font-[480] leading-none">{t.monthlyFee > 0 ? peso(t.monthlyFee) : "Free"}</span>
+                    {t.monthlyFee > 0 && <span className="text-sm text-ink-3"> a month</span>}
+                  </p>
+                  <dl className="mt-5 space-y-2.5 border-t border-rule pt-4 text-sm">
+                    <div className="flex justify-between gap-3">
+                      <dt className="text-ink-2">Off every fare</dt>
+                      <dd className="font-[600]">{t.discountPercent > 0 ? `${t.discountPercent}%` : "None"}</dd>
+                    </div>
+                    <div className="flex justify-between gap-3">
+                      <dt className="text-ink-2">Points earned</dt>
+                      <dd className="font-[600]">{t.pointsMultiplier === 1 ? "Standard" : `${t.pointsMultiplier}×`}</dd>
+                    </div>
+                    <div className="flex justify-between gap-3">
+                      <dt className="text-ink-2">Saved on a {peso(EXAMPLE_FARE)} charter</dt>
+                      <dd className="font-[600]">{t.discountPercent > 0 ? peso((EXAMPLE_FARE * t.discountPercent) / 100) : "None"}</dd>
+                    </div>
+                  </dl>
+                  <div className="mt-auto pt-6 [&>a]:w-full [&>button]:w-full">{action(t)}</div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       )}
 

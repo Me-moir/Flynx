@@ -70,7 +70,7 @@ function Operators() {
       header: "Operator",
       cell: (o) => (
         <div>
-          <p className="font-bold">{operatorName(o)}</p>
+          <p className="font-semibold">{operatorName(o)}</p>
           <p className="text-[0.8125rem] text-ink-3">
             {o.companyName ? `${o.fullName}, ` : ""}
             {o.email}
@@ -78,14 +78,14 @@ function Operators() {
         </div>
       ),
     },
-    { key: "licence", header: "Licence", cell: (o) => <span className="code text-[0.8125rem]">{o.licenseCert}</span> },
+    { key: "licence", header: "Licence", cell: (o) => <span className="code whitespace-nowrap text-[0.8125rem]">{o.licenseCert}</span> },
     {
       key: "aircraft",
       header: "Aircraft",
       align: "right",
       cell: (o) =>
         o.aircraftCount > 0 ? (
-          <Link href={`/admin/aircraft?owner=${o.id}`} className="font-bold text-blue hover:underline tnum">
+          <Link href={`/admin/aircraft?owner=${o.id}`} className="font-semibold text-blue hover:underline">
             {o.aircraftCount}
           </Link>
         ) : (
@@ -156,7 +156,7 @@ function Operators() {
       />
       <Panel flush>
         <Toolbar>
-          <SearchInput value={search} onValue={filter(setSearch)} placeholder="Company, name, email or licence" className="w-full sm:w-72" />
+          <SearchInput value={search} onValue={filter(setSearch)} placeholder="Company, name, email or licence" className="w-full sm:w-80" />
           <FilterSelect label="Verification" allLabel="Any verification" value={status} onValue={filter(setStatus)} options={options(verificationStatus)} />
         </Toolbar>
         {list.error ? (
@@ -227,7 +227,7 @@ function VerifyDialog({ owner, onClose, onSaved }: { owner: Owner | null; onClos
           items={[
             ["Company", o.companyName ?? "None given"],
             ["Contact", `${o.fullName}, ${o.email}${o.phoneNo ? `, ${o.phoneNo}` : ""}`],
-            ["Licence or AOC", <span key="l" className="code font-bold">{o.licenseCert}</span>],
+            ["Licence or AOC", <span key="l" className="code font-semibold">{o.licenseCert}</span>],
             ["Address", o.address ?? "None given"],
             ["Aircraft listed", String(o.aircraftCount)],
             ["Now", <Badge key="s" tone={verificationStatus[o.verificationStatus].tone}>{verificationStatus[o.verificationStatus].label}</Badge>],
@@ -235,7 +235,7 @@ function VerifyDialog({ owner, onClose, onSaved }: { owner: Owner | null; onClos
         />
         <FormError message={form.formError} />
         <fieldset>
-          <legend className="text-[0.8125rem] font-bold">Decision</legend>
+          <legend className="text-[0.8125rem] font-semibold">Decision</legend>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
             {decisions.map((d) => (
               <label
@@ -251,10 +251,10 @@ function VerifyDialog({ owner, onClose, onSaved }: { owner: Owner | null; onClos
                   value={d.value}
                   checked={v.status === d.value}
                   onChange={() => form.set("status", d.value)}
-                  className="mt-1 size-4 shrink-0 accent-magenta"
+                  className="mt-1 size-4 shrink-0 accent-accent"
                 />
                 <span className="text-sm">
-                  <span className="font-bold">{d.label}</span>
+                  <span className="font-semibold">{d.label}</span>
                   <span className="mt-0.5 block text-[0.8125rem] text-ink-2">{d.description}</span>
                 </span>
               </label>

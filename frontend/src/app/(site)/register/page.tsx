@@ -17,7 +17,7 @@ export default function RegisterPage() {
 function Register() {
   const next = safeNext(useSearchParams().get("next"), "/account");
   return (
-    <AuthCard title="Create your account" description="Sign up, then add your name and birthday. You need to be 18 or older to book a charter.">
+    <AuthCard view="MPH" title="Create your account" description="Sign up, then add your name and birthday. You need to be 18 or older to book a charter.">
       <PageTitle title="Create an account" />
       <SignUpForm portal="CUSTOMER" next={next} signInHref={`/login?next=${encodeURIComponent(next)}`} />
     </AuthCard>

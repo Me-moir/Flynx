@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, CircleAlert, CircleCheck, Info, LoaderCircle, TriangleAlert } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, CircleAlert, CircleCheck, Info, LoaderCircle, Minus, Plus, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import {
   useEffect,
@@ -20,25 +20,27 @@ export { cx };
 
 // ---------------------------------------------------------------- buttons
 
-type Variant = "primary" | "secondary" | "ghost" | "danger" | "dark";
+type Variant = "primary" | "secondary" | "ghost" | "danger" | "dark" | "glass";
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-magenta text-white hover:bg-magenta-dark",
-  secondary: "border border-rule-strong bg-surface text-ink hover:border-ink-3 hover:bg-paper",
-  ghost: "text-ink-2 hover:bg-ink/5 hover:text-ink",
-  danger: "border border-danger/40 bg-surface text-danger hover:bg-danger-tint",
-  dark: "bg-ink text-white hover:bg-ink/90",
+  primary:
+    "bg-accent text-accent-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_12px_28px_-14px_var(--accent)] hover:bg-accent-strong active:scale-[0.98]",
+  secondary: "border border-rule-strong bg-ink/5 text-ink hover:border-ink-3/60 hover:bg-ink/[0.09] active:scale-[0.98]",
+  ghost: "text-ink-2 hover:bg-ink/[0.07] hover:text-ink",
+  danger: "border border-danger/40 bg-danger-tint text-danger hover:border-danger/70 hover:bg-danger/20 active:scale-[0.98]",
+  dark: "bg-ink text-paper hover:bg-ink/90 active:scale-[0.98]",
+  glass: "glass-on-art hover:bg-[rgb(10_19_41/0.6)] active:scale-[0.98]",
 };
 const sizes: Record<Size, string> = {
-  sm: "h-8 gap-1.5 px-3 text-[0.8125rem]",
-  md: "h-10 gap-2 px-4 text-sm",
+  sm: "h-8 gap-1.5 px-3.5 text-[0.8125rem]",
+  md: "h-10 gap-2 px-5 text-sm",
   lg: "h-12 gap-2 px-6 text-[0.9375rem]",
 };
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", extra?: string) {
   return cx(
-    "inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-[var(--radius-control)] font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-55",
+    "inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-full font-[560] transition-[background-color,border-color,color,transform,box-shadow] duration-200 disabled:pointer-events-none disabled:opacity-50",
     variants[variant],
     sizes[size],
     extra,
@@ -80,12 +82,27 @@ export function ButtonLink({
   );
 }
 
+/** A round, icon-only button. Always give it a label. */
+export function IconButton({ label, className, children, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      className={cx("grid size-9 shrink-0 place-items-center rounded-full text-ink-2 transition-colors hover:bg-ink/[0.07] hover:text-ink disabled:opacity-40", className)}
+      {...rest}
+    >
+      {children}
+    </button>
+  );
+}
+
 // ---------------------------------------------------------------- form fields
 
-const control =
-  "rounded-[var(--radius-control)] border bg-surface text-[0.9375rem] text-ink placeholder:text-ink-3/75 hover:border-ink-3 focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-paper disabled:text-ink-3";
-const controlState = (invalid?: boolean) =>
-  invalid ? "border-danger focus:border-danger focus:ring-danger/20" : "border-rule-strong focus:border-blue focus:ring-blue/25";
+export const controlClass =
+  "rounded-(--radius-control) border bg-field text-[0.9375rem] text-ink transition-[border-color,box-shadow,background-color] duration-150 placeholder:text-ink-3/80 hover:bg-[var(--field-hover)] focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:opacity-60";
+export const controlState = (invalid?: boolean) =>
+  invalid ? "border-danger/70 focus:border-danger focus:ring-danger/15" : "border-rule-strong focus:border-blue/70 focus:ring-blue/15";
 
 interface FieldShellProps {
   label: ReactNode;
@@ -104,7 +121,7 @@ export function FieldShell({ label, error, hint, optional, className, children }
   const describedBy = [errorId, hintId].filter(Boolean).join(" ") || undefined;
   return (
     <div className={cx("flex flex-col gap-1.5", className)}>
-      <label htmlFor={id} className="text-[0.8125rem] font-bold text-ink">
+      <label htmlFor={id} className="text-[0.8125rem] font-medium text-ink-2">
         {label}
         {optional && <span className="font-normal text-ink-3"> (optional)</span>}
       </label>
@@ -147,12 +164,24 @@ export function TextField({
           id={id}
           aria-describedby={describedBy}
           aria-invalid={invalid || undefined}
-          className={cx(control, controlState(invalid), "h-10 w-full px-3")}
+          className={cx(controlClass, controlState(invalid), "h-11 w-full px-3.5")}
           {...input}
           onChange={onValue ? (e) => onValue(e.target.value) : input.onChange}
         />
       )}
     </FieldShell>
+  );
+}
+
+/** A native select with the FLYNX chevron (native keeps keyboard, screen reader and mobile pickers working). */
+export function SelectBox({ className, invalid, children, ...select }: SelectHTMLAttributes<HTMLSelectElement> & { invalid?: boolean }) {
+  return (
+    <div className={cx("relative", className)}>
+      <select {...select} className={cx(controlClass, controlState(invalid), "h-11 w-full cursor-pointer appearance-none pl-3.5 pr-10")}>
+        {children}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-3" aria-hidden />
+    </div>
   );
 }
 
@@ -175,15 +204,11 @@ export function SelectField({
   return (
     <FieldShell label={label} error={error} hint={hint} optional={optional} className={className}>
       {({ id, describedBy, invalid }) => (
-        <select
+        <SelectBox
           id={id}
           aria-describedby={describedBy}
           aria-invalid={invalid || undefined}
-          className={cx(control, controlState(invalid), "h-10 w-full appearance-none bg-[length:16px] bg-[right_0.6rem_center] bg-no-repeat pl-3 pr-9")}
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f7089' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
-          }}
+          invalid={invalid}
           {...select}
           onChange={onValue ? (e) => onValue(e.target.value) : select.onChange}
         >
@@ -193,7 +218,7 @@ export function SelectField({
               {o.label}
             </option>
           ))}
-        </select>
+        </SelectBox>
       )}
     </FieldShell>
   );
@@ -215,7 +240,7 @@ export function TextAreaField({
           id={id}
           aria-describedby={describedBy}
           aria-invalid={invalid || undefined}
-          className={cx(control, controlState(invalid), "min-h-24 w-full px-3 py-2 leading-relaxed")}
+          className={cx(controlClass, controlState(invalid), "min-h-24 w-full px-3.5 py-2.5 leading-relaxed")}
           {...area}
           onChange={onValue ? (e) => onValue(e.target.value) : area.onChange}
         />
@@ -242,17 +267,22 @@ export function CheckboxField({
   const id = useId();
   return (
     <div>
-      <label htmlFor={id} className={cx("flex cursor-pointer items-start gap-3", disabled && "cursor-not-allowed opacity-60")}>
-        <input
-          id={id}
-          type="checkbox"
-          className="mt-0.5 size-4 shrink-0 cursor-pointer accent-magenta"
-          checked={checked}
-          disabled={disabled}
-          onChange={(e) => onChange(e.target.checked)}
-        />
+      <label htmlFor={id} className={cx("group flex cursor-pointer items-start gap-3", disabled && "cursor-not-allowed opacity-60")}>
+        <span className="relative mt-0.5 grid size-4.5 shrink-0 place-items-center">
+          <input
+            id={id}
+            type="checkbox"
+            className="peer size-full cursor-pointer appearance-none rounded-md border border-rule-strong bg-field transition-colors checked:border-accent checked:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+            checked={checked}
+            disabled={disabled}
+            onChange={(e) => onChange(e.target.checked)}
+          />
+          <svg viewBox="0 0 16 16" className="pointer-events-none absolute size-3 text-accent-ink opacity-0 peer-checked:opacity-100" aria-hidden>
+            <path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
         <span className="text-sm">
-          <span className="font-bold">{label}</span>
+          <span className="font-medium text-ink">{label}</span>
           {description && <span className="mt-0.5 block text-[0.8125rem] text-ink-3">{description}</span>}
         </span>
       </label>
@@ -276,14 +306,20 @@ export function SearchInput({
   className?: string;
 }) {
   return (
-    <input
-      type="search"
-      aria-label={label}
-      value={value}
-      placeholder={placeholder}
-      onChange={(e) => onValue(e.target.value)}
-      className={cx(control, controlState(false), "h-9 px-3 text-sm", className ?? "w-full sm:w-64")}
-    />
+    <div className={cx("relative", className ?? "w-full sm:w-64")}>
+      <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-3" aria-hidden>
+        <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="m16 16 4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+      <input
+        type="search"
+        aria-label={label}
+        value={value}
+        placeholder={placeholder}
+        onChange={(e) => onValue(e.target.value)}
+        className={cx(controlClass, controlState(false), "h-9 w-full rounded-full pl-9 pr-3 text-sm")}
+      />
+    </div>
   );
 }
 
@@ -303,23 +339,31 @@ export function FilterSelect({
   className?: string;
 }) {
   return (
-    <select
-      aria-label={label}
-      value={value}
-      onChange={(e) => onValue(e.target.value)}
-      className={cx(control, controlState(false), "h-9 max-w-full pl-3 pr-8 text-sm", className)}
-    >
-      <option value="">{allLabel}</option>
-      {options.map((o) => (
-        <option key={o.value} value={o.value}>
-          {o.label}
-        </option>
-      ))}
-    </select>
+    <div className={cx("relative max-w-full", className)}>
+      <select
+        aria-label={label}
+        value={value}
+        onChange={(e) => onValue(e.target.value)}
+        className={cx(
+          controlClass,
+          controlState(false),
+          "h-9 max-w-full cursor-pointer appearance-none rounded-full pl-3.5 pr-8 text-sm",
+          value && "border-blue/50 bg-blue-tint",
+        )}
+      >
+        <option value="">{allLabel}</option>
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 size-3.5 -translate-y-1/2 text-ink-3" aria-hidden />
+    </div>
   );
 }
 
-const dateInput = "h-9 rounded-[var(--radius-control)] border border-rule-strong bg-surface px-2 text-sm text-ink hover:border-ink-3 focus:border-blue focus:outline-none focus:ring-2 focus:ring-blue/25";
+const dateInput = cx(controlClass, controlState(false), "h-9 rounded-full px-3 text-sm");
 
 /** "Paid from [date] to [date]" for list toolbars. Either end can be left empty. */
 export function DateRange({
@@ -353,10 +397,135 @@ export function DateRange({
 export function FormError({ message }: { message?: string | null }) {
   if (!message) return null;
   return (
-    <div role="alert" className="flex items-start gap-2.5 rounded-[var(--radius-control)] border border-danger/30 bg-danger-tint px-3.5 py-3 text-sm text-danger">
-      <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+    <div role="alert" className="pop-in flex items-start gap-2.5 rounded-(--radius-control) border border-danger/30 bg-danger-tint px-3.5 py-3 text-sm text-ink">
+      <CircleAlert className="mt-0.5 size-4 shrink-0 text-danger" aria-hidden />
       <p>{message}</p>
     </div>
+  );
+}
+
+/** Choose one of a few options, shown side by side (trip type, aircraft type, report period). */
+export function Segmented<T extends string>({
+  value,
+  onChange,
+  options,
+  label,
+  name,
+  className,
+  size = "md",
+  onArt,
+}: {
+  value: T;
+  onChange: (v: T) => void;
+  options: { value: T; label: ReactNode }[];
+  label: string;
+  name?: string;
+  className?: string;
+  size?: "sm" | "md";
+  onArt?: boolean;
+}) {
+  const generated = useId();
+  const group = name ?? generated;
+  return (
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className={cx(
+        "inline-flex rounded-full p-1",
+        onArt ? "border border-white/15 bg-white/[0.07]" : "glass-soft",
+        size === "sm" ? "h-9" : "h-11",
+        className,
+      )}
+    >
+      {options.map((o) => {
+        const active = o.value === value;
+        return (
+          <label
+            key={o.value}
+            className={cx(
+              "relative flex flex-1 cursor-pointer items-center justify-center whitespace-nowrap rounded-full font-[560] transition-[background-color,color,box-shadow] duration-200 has-focus-visible:outline-2 has-focus-visible:outline-offset-1 has-focus-visible:outline-blue",
+              size === "sm" ? "px-3 text-[0.8125rem]" : "px-4 text-sm",
+              active
+                ? onArt
+                  ? "bg-white text-[#1f2022] shadow-[0_6px_16px_-8px_rgb(0_0_0/0.6)]"
+                  : "bg-surface-solid text-ink shadow-[inset_0_1px_0_var(--glass-edge),0_6px_16px_-8px_rgb(0_0_0/0.45)]"
+                : onArt
+                  ? "text-white/75 hover:text-white"
+                  : "text-ink-2 hover:text-ink",
+            )}
+          >
+            <input type="radio" name={group} value={o.value} checked={active} onChange={() => onChange(o.value)} className="sr-only" />
+            {o.label}
+          </label>
+        );
+      })}
+    </div>
+  );
+}
+
+/** A whole-number field with minus and plus buttons (passengers, seats). */
+export function Stepper({
+  label,
+  value,
+  onValue,
+  min = 1,
+  max = 99,
+  error,
+  hint,
+  className,
+  unit,
+}: {
+  label: ReactNode;
+  value: string;
+  onValue: (v: string) => void;
+  min?: number;
+  max?: number;
+  error?: string;
+  hint?: ReactNode;
+  className?: string;
+  unit?: [string, string];
+}) {
+  const n = Number(value);
+  const valid = Number.isFinite(n) && value !== "";
+  const step = (d: number) => onValue(String(Math.min(max, Math.max(min, (valid ? n : min) + d))));
+  return (
+    <FieldShell label={label} error={error} hint={hint} className={className}>
+      {({ id, describedBy, invalid }) => (
+        <div className={cx(controlClass, controlState(invalid), "flex h-11 w-full items-center gap-1 px-1.5 focus-within:ring-4", invalid ? "focus-within:ring-danger/15" : "focus-within:border-blue/70 focus-within:ring-blue/15")}>
+          <button
+            type="button"
+            onClick={() => step(-1)}
+            disabled={valid && n <= min}
+            className="grid size-8 shrink-0 place-items-center rounded-full text-ink-2 transition-colors hover:bg-ink/8 hover:text-ink disabled:opacity-35"
+            aria-label="One fewer"
+          >
+            <Minus className="size-4" aria-hidden />
+          </button>
+          <input
+            id={id}
+            type="number"
+            inputMode="numeric"
+            min={min}
+            max={max}
+            value={value}
+            onChange={(e) => onValue(e.target.value)}
+            aria-describedby={describedBy}
+            aria-invalid={invalid || undefined}
+            className="w-full min-w-0 appearance-none bg-transparent text-center text-[0.9375rem] font-medium focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
+          />
+          {unit && valid && <span className="pointer-events-none -ml-1 hidden text-[0.8125rem] text-ink-3 sm:inline">{n === 1 ? unit[0] : unit[1]}</span>}
+          <button
+            type="button"
+            onClick={() => step(1)}
+            disabled={valid && n >= max}
+            className="grid size-8 shrink-0 place-items-center rounded-full text-ink-2 transition-colors hover:bg-ink/8 hover:text-ink disabled:opacity-35"
+            aria-label="One more"
+          >
+            <Plus className="size-4" aria-hidden />
+          </button>
+        </div>
+      )}
+    </FieldShell>
   );
 }
 
@@ -367,13 +536,20 @@ const toneClasses: Record<Tone, string> = {
   warn: "bg-warn-tint text-warn",
   danger: "bg-danger-tint text-danger",
   info: "bg-blue-tint text-blue",
-  neutral: "bg-ink/[0.07] text-ink-2",
-  accent: "bg-magenta-tint text-magenta",
+  neutral: "bg-ink/8 text-ink-2",
+  accent: "bg-accent-tint text-accent",
 };
 
 export function Badge({ tone = "neutral", children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
   return (
-    <span className={cx("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[0.75rem] font-bold", toneClasses[tone], className)}>
+    <span
+      className={cx(
+        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-[0.2rem] text-[0.75rem] font-[560] leading-tight ring-1 ring-inset ring-current/15",
+        toneClasses[tone],
+        className,
+      )}
+    >
+      <span className="size-1.5 shrink-0 rounded-full bg-current" aria-hidden />
       {children}
     </span>
   );
@@ -388,21 +564,26 @@ export function Spinner({ label = "Loading" }: { label?: string }) {
   );
 }
 
+/** A shimmering placeholder block. */
+export function Skeleton({ className }: { className?: string }) {
+  return <div className={cx("skeleton rounded-[10px]", className)} aria-hidden />;
+}
+
 export function LoadingBlock({ lines = 4, className }: { lines?: number; className?: string }) {
   return (
-    <div className={cx("animate-pulse space-y-3 py-2", className)} aria-busy="true" aria-label="Loading">
+    <div className={cx("space-y-3 py-2", className)} aria-busy="true" aria-label="Loading" role="status">
       {Array.from({ length: lines }, (_, i) => (
-        <div key={i} className="h-4 rounded bg-ink/[0.07]" style={{ width: `${92 - ((i * 17) % 40)}%` }} />
+        <div key={i} className="skeleton h-3.5 rounded-full" style={{ width: `${92 - ((i * 17) % 40)}%` }} />
       ))}
     </div>
   );
 }
 
 const noticeTone = {
-  info: { box: "border-blue/25 bg-blue-tint text-ink", icon: Info, iconClass: "text-blue" },
-  warn: { box: "border-warn/30 bg-warn-tint text-ink", icon: TriangleAlert, iconClass: "text-warn" },
-  danger: { box: "border-danger/30 bg-danger-tint text-ink", icon: CircleAlert, iconClass: "text-danger" },
-  ok: { box: "border-ok/30 bg-ok-tint text-ink", icon: CircleCheck, iconClass: "text-ok" },
+  info: { box: "border-blue/25 bg-blue-tint", icon: Info, iconClass: "text-blue" },
+  warn: { box: "border-warn/30 bg-warn-tint", icon: TriangleAlert, iconClass: "text-warn" },
+  danger: { box: "border-danger/30 bg-danger-tint", icon: CircleAlert, iconClass: "text-danger" },
+  ok: { box: "border-ok/30 bg-ok-tint", icon: CircleCheck, iconClass: "text-ok" },
 };
 
 export function Notice({
@@ -421,13 +602,13 @@ export function Notice({
   const t = noticeTone[tone];
   const Icon = t.icon;
   return (
-    <div className={cx("flex items-start gap-3 rounded-[var(--radius-control)] border px-4 py-3 text-sm", t.box, className)}>
-      <Icon className={cx("mt-0.5 size-4 shrink-0", t.iconClass)} aria-hidden />
+    <div className={cx("flex items-start gap-3 rounded-2xl border px-4 py-3.5 text-sm text-ink", t.box, className)}>
+      <Icon className={cx("mt-0.5 size-[1.05rem] shrink-0", t.iconClass)} aria-hidden />
       <div className="min-w-0 flex-1">
-        {title && <p className="font-bold">{title}</p>}
+        {title && <p className="font-semibold">{title}</p>}
         {children && <div className={cx("text-ink-2", title ? "mt-0.5" : null)}>{children}</div>}
       </div>
-      {action && <div className="shrink-0">{action}</div>}
+      {action && <div className="shrink-0 self-center">{action}</div>}
     </div>
   );
 }
@@ -450,12 +631,13 @@ export function ErrorBlock({ message, onRetry }: { message: string; onRetry?: ()
   );
 }
 
-export function EmptyState({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
+export function EmptyState({ title, children, action, icon }: { title: string; children?: ReactNode; action?: ReactNode; icon?: ReactNode }) {
   return (
-    <div className="flex flex-col items-start gap-2 rounded-[var(--radius-panel)] border border-dashed border-rule-strong px-6 py-10">
-      <p className="font-bold">{title}</p>
+    <div className="flex flex-col items-start gap-2 rounded-panel border border-dashed border-rule-strong bg-ink/2 px-6 py-10">
+      {icon && <div className="mb-2 grid size-11 place-items-center rounded-full bg-ink/6 text-ink-2">{icon}</div>}
+      <p className="font-semibold">{title}</p>
       {children && <div className="max-w-prose text-sm text-ink-2">{children}</div>}
-      {action && <div className="mt-2">{action}</div>}
+      {action && <div className="mt-3">{action}</div>}
     </div>
   );
 }
@@ -474,16 +656,19 @@ export function PageHeader({
   back?: { href: string; label: string };
 }) {
   return (
-    <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pb-6">
+    <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pb-7">
       <div className="min-w-0">
         {back && (
-          <Link href={back.href} className="no-print mb-2 inline-flex items-center gap-1 text-sm font-bold text-blue hover:underline">
-            <ChevronLeft className="size-4" aria-hidden />
+          <Link
+            href={back.href}
+            className="no-print group mb-3 inline-flex items-center gap-1 rounded-full py-1 pr-2 text-[0.8125rem] font-medium text-ink-2 transition-colors hover:text-ink"
+          >
+            <ChevronLeft className="size-4 transition-transform group-hover:-translate-x-0.5" aria-hidden />
             {back.label}
           </Link>
         )}
-        <h1 className="font-semiwide text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.01em] sm:text-[2rem]">{title}</h1>
-        {description && <div className="mt-2 max-w-2xl text-ink-2">{description}</div>}
+        <h1 className="display-m sm:text-[2.1rem]">{title}</h1>
+        {description && <div className="mt-2.5 max-w-2xl text-ink-2">{description}</div>}
       </div>
       {actions && <div className="no-print flex flex-wrap items-center gap-2">{actions}</div>}
     </header>
@@ -506,17 +691,17 @@ export function Panel({
   flush?: boolean;
 }) {
   return (
-    <section className={cx("print-plain rounded-[var(--radius-panel)] border border-rule bg-surface", className)}>
+    <section className={cx("glass print-plain rounded-panel", className)}>
       {(title || actions) && (
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-rule px-5 py-4">
-          <div>
-            {title && <h2 className="text-base font-bold">{title}</h2>}
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-rule px-5 py-4 sm:px-6">
+          <div className="min-w-0">
+            {title && <h2 className="font-semiwide text-[0.98rem] font-[620] tracking-[-0.005em]">{title}</h2>}
             {description && <p className="mt-0.5 text-[0.8125rem] text-ink-3">{description}</p>}
           </div>
           {actions && <div className="no-print flex flex-wrap gap-2">{actions}</div>}
         </div>
       )}
-      <div className={flush ? "" : "px-5 py-4"}>{children}</div>
+      <div className={flush ? "" : "px-5 py-5 sm:px-6"}>{children}</div>
     </section>
   );
 }
@@ -524,11 +709,11 @@ export function Panel({
 /** Two-column label/value list. */
 export function Facts({ items, className }: { items: [ReactNode, ReactNode][]; className?: string }) {
   return (
-    <dl className={cx("grid grid-cols-[minmax(7rem,auto)_1fr] gap-x-6 gap-y-2 text-sm", className)}>
+    <dl className={cx("grid grid-cols-[minmax(7rem,auto)_1fr] gap-x-6 gap-y-2.5 text-sm", className)}>
       {items.map(([k, v], i) => (
         <div key={i} className="contents">
           <dt className="text-ink-3">{k}</dt>
-          <dd className="min-w-0 break-words">{v}</dd>
+          <dd className="min-w-0 wrap-break-word">{v}</dd>
         </div>
       ))}
     </dl>
@@ -536,26 +721,28 @@ export function Facts({ items, className }: { items: [ReactNode, ReactNode][]; c
 }
 
 /**
- * The instrument strip: key figures side by side, divided by hairlines like a panel of gauges.
+ * The instrument cluster: key figures side by side on one sheet of glass, divided by hairlines.
  */
 export function StatStrip({ items, className }: { items: { label: string; value: ReactNode; sub?: ReactNode }[]; className?: string }) {
+  // Each cell draws its left and top hairline; the grid is shifted 1px so the outer edges are clipped away.
   return (
-    <dl
-      className={cx(
-        "grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-panel)] border border-rule bg-rule sm:grid-cols-3",
-        items.length >= 4 && "lg:grid-cols-4",
-        items.length >= 6 && "xl:grid-cols-6",
-        className,
-      )}
-    >
-      {items.map((item) => (
-        <div key={item.label} className="flex flex-col gap-1 bg-surface px-4 py-3.5">
-          <dt className="text-[0.75rem] leading-tight text-ink-3">{item.label}</dt>
-          <dd className="font-semiwide text-[1.5rem] font-bold leading-none">{item.value}</dd>
-          {item.sub && <dd className="text-[0.75rem] leading-tight text-ink-3">{item.sub}</dd>}
-        </div>
-      ))}
-    </dl>
+    <div className={cx("glass overflow-hidden rounded-panel", className)}>
+      <dl
+        className={cx(
+          "-ml-px -mt-px grid grid-cols-2 sm:grid-cols-3",
+          items.length >= 4 && "lg:grid-cols-4",
+          items.length >= 6 && "xl:grid-cols-6",
+        )}
+      >
+        {items.map((item) => (
+          <div key={item.label} className="flex flex-col gap-1.5 border-l border-t border-rule px-5 py-4">
+            <dt className="text-[0.78rem] leading-tight text-ink-3">{item.label}</dt>
+            <dd className="font-semiwide text-[1.55rem] font-[480] leading-none tracking-[-0.02em]">{item.value}</dd>
+            {item.sub && <dd className="text-[0.75rem] leading-tight text-ink-3">{item.sub}</dd>}
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }
 
@@ -571,7 +758,7 @@ export function Tabs<T extends string>({
   label: string;
 }) {
   return (
-    <div role="tablist" aria-label={label} className="flex gap-1 overflow-x-auto border-b border-rule">
+    <div role="tablist" aria-label={label} className="glass-soft scrollbar-none inline-flex max-w-full gap-1 overflow-x-auto rounded-full p-1">
       {tabs.map((t) => {
         const active = t.value === value;
         return (
@@ -582,12 +769,12 @@ export function Tabs<T extends string>({
             aria-selected={active}
             onClick={() => onChange(t.value)}
             className={cx(
-              "-mb-px whitespace-nowrap border-b-2 px-3 pb-2.5 pt-1 text-sm font-bold transition-colors",
-              active ? "border-magenta text-ink" : "border-transparent text-ink-3 hover:text-ink",
+              "flex h-8 items-center whitespace-nowrap rounded-full px-3.5 text-[0.8125rem] font-[560] transition-[background-color,color] duration-200",
+              active ? "bg-surface-solid text-ink shadow-[inset_0_1px_0_var(--glass-edge),0_6px_14px_-8px_rgb(0_0_0/0.45)]" : "text-ink-2 hover:text-ink",
             )}
           >
             {t.label}
-            {t.count !== undefined && <span className="ml-1.5 font-normal text-ink-3">{t.count}</span>}
+            {t.count !== undefined && <span className={cx("ml-1.5", active ? "text-ink-3" : "text-ink-3/80")}>{t.count}</span>}
           </button>
         );
       })}
@@ -622,7 +809,7 @@ export function DataTable<T>({
 }) {
   const align = (a?: Column<T>["align"]) => (a === "right" ? "text-right" : a === "center" ? "text-center" : "text-left");
   return (
-    <div className={cx("relative overflow-x-auto", loading && rows && "opacity-60")}>
+    <div className={cx("relative overflow-x-auto transition-opacity", loading && rows && "opacity-55")}>
       <table className="w-full border-collapse text-sm">
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>
@@ -631,7 +818,11 @@ export function DataTable<T>({
               <th
                 key={c.key}
                 scope="col"
-                className={cx("whitespace-nowrap border-b border-rule px-3 py-2.5 text-[0.75rem] font-bold text-ink-3", align(c.align), c.className)}
+                className={cx(
+                  "whitespace-nowrap border-b border-rule px-4 py-3 text-[0.75rem] font-medium text-ink-3 first:pl-5 last:pr-5 sm:first:pl-6 sm:last:pr-6",
+                  align(c.align),
+                  c.className,
+                )}
               >
                 {c.header}
               </th>
@@ -640,9 +831,12 @@ export function DataTable<T>({
         </thead>
         <tbody>
           {rows?.map((row) => (
-            <tr key={rowKey(row)} className="hover:bg-paper/70">
+            <tr key={rowKey(row)} className="transition-colors hover:bg-ink/[0.035]">
               {columns.map((c) => (
-                <td key={c.key} className={cx("border-b border-rule/70 px-3 py-3 align-middle", align(c.align), c.className)}>
+                <td
+                  key={c.key}
+                  className={cx("border-b border-rule px-4 py-3.5 align-middle first:pl-5 last:pr-5 sm:first:pl-6 sm:last:pr-6", align(c.align), c.className)}
+                >
                   {c.cell(row)}
                 </td>
               ))}
@@ -650,8 +844,8 @@ export function DataTable<T>({
           ))}
         </tbody>
       </table>
-      {!rows && loading && <LoadingBlock lines={5} className="px-3" />}
-      {rows && rows.length === 0 && <div className="px-3 py-8 text-sm text-ink-3">{empty ?? "Nothing to show yet."}</div>}
+      {!rows && loading && <LoadingBlock lines={5} className="px-6 py-4" />}
+      {rows && rows.length === 0 && <div className="px-6 py-10 text-sm text-ink-3">{empty ?? "Nothing to show yet."}</div>}
     </div>
   );
 }
@@ -672,21 +866,21 @@ export function Pager({
   const from = (page - 1) * pageSize + 1;
   const to = Math.min(total, page * pageSize);
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 px-3 py-3 text-sm text-ink-3">
-      <p className="tnum">
+    <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-[0.8125rem] text-ink-3 sm:px-6">
+      <p>
         {from}–{to} of {total}
       </p>
       {pages > 1 && (
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="sm" onClick={() => onPage(page - 1)} disabled={page <= 1} aria-label="Previous page">
+          <IconButton label="Previous page" onClick={() => onPage(page - 1)} disabled={page <= 1} className="size-8">
             <ChevronLeft className="size-4" aria-hidden />
-          </Button>
-          <span className="tnum px-1">
+          </IconButton>
+          <span className="px-1">
             Page {page} of {pages}
           </span>
-          <Button variant="ghost" size="sm" onClick={() => onPage(page + 1)} disabled={page >= pages} aria-label="Next page">
+          <IconButton label="Next page" onClick={() => onPage(page + 1)} disabled={page >= pages} className="size-8">
             <ChevronRight className="size-4" aria-hidden />
-          </Button>
+          </IconButton>
         </div>
       )}
     </div>
@@ -694,12 +888,12 @@ export function Pager({
 }
 
 export function Toolbar({ children }: { children: ReactNode }) {
-  return <div className="flex flex-wrap items-center gap-2 border-b border-rule px-3 py-3">{children}</div>;
+  return <div className="flex flex-wrap items-center gap-2 border-b border-rule px-5 py-3.5 sm:px-6">{children}</div>;
 }
 
 /** Standard page width and padding for the public site and the customer pages. */
 export function Container({ children, className, narrow }: { children: ReactNode; className?: string; narrow?: boolean }) {
-  return <div className={cx("mx-auto px-5 py-10 sm:px-8 sm:py-12", narrow ? "max-w-3xl" : "max-w-[1240px]", className)}>{children}</div>;
+  return <div className={cx("mx-auto px-5 py-10 sm:px-8 sm:py-14", narrow ? "max-w-3xl" : "max-w-310", className)}>{children}</div>;
 }
 
 /** Sets the browser tab title for a client-rendered page ("My trips | FLYNX"). */
@@ -708,4 +902,34 @@ export function PageTitle({ title }: { title: string }) {
     document.title = `${title} | FLYNX`;
   }, [title]);
   return null;
+}
+
+/** A keyboard key, for shortcut hints. */
+export function Kbd({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <kbd className={cx("inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-rule-strong bg-ink/5 px-1.5 font-sans text-[0.6875rem] font-medium text-ink-3", className)}>
+      {children}
+    </kbd>
+  );
+}
+
+/** Initials in a circle, for people and operators. */
+export function Avatar({ name, className }: { name: string; className?: string }) {
+  const initials = name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase())
+    .join("");
+  return (
+    <span
+      className={cx(
+        "grid size-9 shrink-0 place-items-center rounded-full bg-[linear-gradient(140deg,#8ee6b8,#2db674_50%,#1f8a56)] text-[0.78rem] font-[640] text-[#04170d] ring-1 ring-white/30",
+        className,
+      )}
+      aria-hidden
+    >
+      {initials}
+    </span>
+  );
 }

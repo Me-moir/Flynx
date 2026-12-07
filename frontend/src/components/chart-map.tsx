@@ -64,7 +64,7 @@ const fmtLng = (v: number) => `${Math.abs(v)}°${v >= 0 ? "E" : "W"}`;
 
 /**
  * FLYNX's chart-style map: Natural Earth coastlines drawn like an aeronautical chart,
- * with airports and heliports at their real coordinates and great-circle routes in magenta.
+ * with airports and heliports at their real coordinates and great-circle routes in the accent colour.
  */
 export function ChartMap({
   airports = [],
@@ -195,7 +195,7 @@ export function ChartMap({
             <path key={c.key} d={c.d} />
           ))}
         </g>
-        <path d={base.graticule} fill="none" stroke="#8fa9bb" strokeWidth={0.7} strokeOpacity={0.55} vectorEffect="non-scaling-stroke" />
+        <path d={base.graticule} fill="none" stroke="var(--grid)" strokeWidth={0.8} vectorEffect="non-scaling-stroke" />
         <g strokeLinejoin="round">
           {base.coast.map((c) => (
             <path
@@ -212,20 +212,22 @@ export function ChartMap({
         {routes.map((r, i) => {
           const d = path({ type: "LineString", coordinates: [r.from, r.to] }) ?? "";
           const faint = r.style === "faint";
+          const draw = animate ? { pathLength: 1, className: "route-draw", style: { animationDelay: `${0.35 + i * 0.16}s` } } : {};
           return (
-            <path
-              key={r.id}
-              id={`${uid}-${r.id}`}
-              d={d}
-              fill="none"
-              stroke="var(--color-magenta)"
-              strokeWidth={faint ? 1.6 : 2.6}
-              strokeOpacity={faint ? 0.55 : 1}
-              strokeLinecap="round"
-              pathLength={animate ? 1 : undefined}
-              className={animate ? "route-draw" : undefined}
-              style={animate ? { animationDelay: `${0.35 + i * 0.16}s` } : undefined}
-            />
+            <g key={r.id}>
+              {!faint && <path d={d} fill="none" stroke="var(--color-accent)" strokeWidth={8} strokeOpacity={0.16} strokeLinecap="round" {...draw} />}
+              <path
+                id={`${uid}-${r.id}`}
+                d={d}
+                fill="none"
+                stroke="var(--color-accent)"
+                strokeWidth={faint ? 1.5 : 2.4}
+                strokeOpacity={faint ? 0.55 : 1}
+                strokeDasharray={faint && !animate ? "5 5" : undefined}
+                strokeLinecap="round"
+                {...draw}
+              />
+            </g>
           );
         })}
 
@@ -233,7 +235,7 @@ export function ChartMap({
           <path
             d={path({ type: "LineString", coordinates: remaining }) ?? ""}
             fill="none"
-            stroke="var(--color-magenta)"
+            stroke="var(--color-accent)"
             strokeWidth={2}
             strokeDasharray="6 6"
             strokeOpacity={0.7}
@@ -243,7 +245,7 @@ export function ChartMap({
           <path
             d={path({ type: "LineString", coordinates: track }) ?? ""}
             fill="none"
-            stroke="var(--color-magenta)"
+            stroke="var(--color-accent)"
             strokeWidth={3}
             strokeLinecap="round"
           />
@@ -254,14 +256,14 @@ export function ChartMap({
           const opacity = a.dim ? 0.5 : 1;
           return a.type === "HELIPORT" ? (
             <g key={a.code} transform={`translate(${x} ${y})`} opacity={opacity}>
-              <circle r={a.emphasis ? 7 : 5.5} fill="var(--color-surface)" stroke="var(--color-magenta)" strokeWidth={1.6} />
-              <text textAnchor="middle" y={a.emphasis ? 3.2 : 2.6} fontSize={a.emphasis ? 9 : 7.5} fontWeight={700} fill="var(--color-magenta)">
+              <circle r={a.emphasis ? 7 : 5.5} fill="var(--color-surface-solid)" stroke="var(--color-accent)" strokeWidth={1.6} />
+              <text textAnchor="middle" y={a.emphasis ? 3.2 : 2.6} fontSize={a.emphasis ? 9 : 7.5} fontWeight={700} fill="var(--color-accent)">
                 H
               </text>
             </g>
           ) : (
             <g key={a.code} transform={`translate(${x} ${y})`} opacity={opacity} stroke="var(--color-blue)" strokeWidth={1.7}>
-              <circle r={a.emphasis ? 5.5 : 4.2} fill="var(--color-surface)" />
+              <circle r={a.emphasis ? 5.5 : 4.2} fill="var(--color-surface-solid)" />
               {[0, 90, 180, 270].map((deg) => (
                 <line key={deg} y1={-(a.emphasis ? 5.5 : 4.2)} y2={-(a.emphasis ? 8.5 : 6.8)} transform={`rotate(${deg})`} strokeLinecap="round" />
               ))}
@@ -282,7 +284,7 @@ export function ChartMap({
               fontWeight={700}
               letterSpacing="0.06em"
               fill={a.dim ? "var(--color-ink-2)" : "var(--color-ink)"}
-              stroke="var(--color-land)"
+              stroke="var(--color-paper)"
               strokeWidth={3.5}
               paintOrder="stroke"
               strokeLinejoin="round"
@@ -294,7 +296,7 @@ export function ChartMap({
 
         {planePos && plane && (
           <g transform={`translate(${planePos[0]} ${planePos[1]}) rotate(${plane.heading ?? 0}) translate(-13 -13) scale(${26 / 64})`}>
-            <path d={JET_PATH} fill="var(--color-ink)" stroke="var(--color-surface)" strokeWidth={5} paintOrder="stroke" />
+            <path d={JET_PATH} fill="var(--color-ink)" stroke="var(--color-paper)" strokeWidth={5} paintOrder="stroke" />
           </g>
         )}
 
@@ -303,7 +305,7 @@ export function ChartMap({
           return (
             <g key={p.id}>
               <g transform={`translate(${x} ${y}) rotate(${p.heading ?? 0}) translate(-11 -11) scale(${22 / 64})`}>
-                <path d={JET_PATH} fill="var(--color-ink)" stroke="var(--color-surface)" strokeWidth={5} paintOrder="stroke" />
+                <path d={JET_PATH} fill="var(--color-ink)" stroke="var(--color-paper)" strokeWidth={5} paintOrder="stroke" />
               </g>
               {p.label && (
                 <text
@@ -312,7 +314,7 @@ export function ChartMap({
                   fontSize={11.5}
                   fontWeight={700}
                   fill="var(--color-ink)"
-                  stroke="var(--color-land)"
+                  stroke="var(--color-paper)"
                   strokeWidth={3.5}
                   paintOrder="stroke"
                   strokeLinejoin="round"
@@ -330,7 +332,7 @@ export function ChartMap({
               <mpath href={`#${uid}-${flyAlong}`} />
             </animateMotion>
             <g transform={`rotate(90) translate(-12 -12) scale(${24 / 64})`}>
-              <path d={JET_PATH} fill="var(--color-ink)" stroke="var(--color-surface)" strokeWidth={5} paintOrder="stroke" />
+              <path d={JET_PATH} fill="var(--color-ink)" stroke="var(--color-paper)" strokeWidth={5} paintOrder="stroke" />
             </g>
           </g>
         )}

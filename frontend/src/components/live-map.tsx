@@ -30,7 +30,7 @@ export function LiveFlightPanel({ reservationId, live, origin, destination }: { 
     flying && s ? [[s.longitude!, s.latitude!], [Number(legDest.longitude), Number(legDest.latitude)]] : undefined;
 
   return (
-    <figure className="overflow-hidden rounded-[var(--radius-panel)] border border-rule bg-surface">
+    <figure className="overflow-hidden glass rounded-panel">
       <ChartMap
         airports={[airportPoint(legOrigin, { emphasis: true }), airportPoint(legDest, { emphasis: true })]}
         routes={flying ? [] : [{ id: "leg", from: [Number(legOrigin.longitude), Number(legOrigin.latitude)], to: [Number(legDest.longitude), Number(legDest.latitude)] }]}
@@ -47,11 +47,11 @@ export function LiveFlightPanel({ reservationId, live, origin, destination }: { 
         {s ? (
           <>
             <div>
-              <p className="flex items-center gap-2 font-bold">
+              <p className="flex items-center gap-2 font-semibold">
                 {live && (
                   <span className="relative flex size-2.5" aria-hidden>
-                    <span className={cx("absolute inline-flex size-full rounded-full opacity-60", flying && "animate-ping bg-magenta")} />
-                    <span className={cx("relative inline-flex size-2.5 rounded-full", flying ? "bg-magenta" : "bg-ink-3")} />
+                    <span className={cx("absolute inline-flex size-full rounded-full opacity-60", flying && "animate-ping bg-accent")} />
+                    <span className={cx("relative inline-flex size-2.5 rounded-full", flying ? "bg-accent" : "bg-ink-3")} />
                   </span>
                 )}
                 {s.message}
@@ -63,9 +63,9 @@ export function LiveFlightPanel({ reservationId, live, origin, destination }: { 
             </div>
             <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm sm:justify-end">
               <Badge tone={flightStatus[s.flightStatus].tone}>{flightStatus[s.flightStatus].label}</Badge>
-              {s.altitudeFt != null && s.altitudeFt > 0 && <span className="tnum">{s.altitudeFt.toLocaleString("en-PH")} ft</span>}
-              {s.groundSpeedKts != null && s.groundSpeedKts > 0 && <span className="tnum">{s.groundSpeedKts} kt</span>}
-              {flying && <span className="tnum">{Math.round(s.progressPercent)}% there</span>}
+              {s.altitudeFt != null && s.altitudeFt > 0 && <span>{s.altitudeFt.toLocaleString("en-PH")} ft</span>}
+              {s.groundSpeedKts != null && s.groundSpeedKts > 0 && <span>{s.groundSpeedKts} kt</span>}
+              {flying && <span>{Math.round(s.progressPercent)}% there</span>}
             </div>
           </>
         ) : live && status.error ? (

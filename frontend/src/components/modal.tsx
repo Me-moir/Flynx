@@ -43,23 +43,23 @@ export function Modal({
       }}
       className={cx(
         // The dialog sits in the DOM wherever it is opened (often a right-aligned table cell), so reset inherited text styles.
-        "m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-visible rounded-panel border border-rule bg-surface p-0 text-left font-normal whitespace-normal text-ink shadow-[0_24px_64px_rgb(19_40_75/0.28)]",
+        "glass-raised pop-in m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-visible rounded-[26px] p-0 text-left font-normal whitespace-normal text-ink",
         size === "sm" ? "max-w-md" : size === "lg" ? "max-w-3xl" : "max-w-xl",
       )}
     >
       {open && (
         <div className="flex max-h-[calc(100dvh-2rem)] flex-col">
-          <div className="flex items-start justify-between gap-4 border-b border-rule px-5 py-4">
+          <div className="flex items-start justify-between gap-4 px-6 pb-3 pt-5">
             <div>
-              <h2 className="font-semiwide text-lg font-extrabold leading-tight">{title}</h2>
-              {description && <p className="mt-1 text-sm text-ink-2">{description}</p>}
+              <h2 className="font-semiwide text-[1.15rem] font-[600] leading-tight">{title}</h2>
+              {description && <p className="mt-1.5 text-sm text-ink-2">{description}</p>}
             </div>
-            <button type="button" onClick={onClose} className="-mr-1 rounded p-1 text-ink-3 hover:bg-ink/5 hover:text-ink" aria-label="Close">
-              <X className="size-5" aria-hidden />
+            <button type="button" onClick={onClose} className="-mr-2 -mt-1 grid size-8 shrink-0 place-items-center rounded-full text-ink-3 transition-colors hover:bg-ink/[0.07] hover:text-ink" aria-label="Close">
+              <X className="size-[1.1rem]" aria-hidden />
             </button>
           </div>
-          <div className="overflow-y-auto px-5 py-4">{children}</div>
-          {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-rule px-5 py-3">{footer}</div>}
+          <div className="overflow-y-auto px-6 pb-5 pt-2">{children}</div>
+          {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-rule px-6 py-4">{footer}</div>}
         </div>
       )}
     </dialog>
@@ -134,7 +134,7 @@ export function ConfirmButton({
             <Button variant="secondary" onClick={() => setOpen(false)} disabled={busy}>
               Keep it
             </Button>
-            <Button variant={tone === "danger" ? "dark" : "primary"} onClick={run} loading={busy} className={tone === "danger" ? "bg-danger! hover:bg-danger/90!" : undefined}>
+            <Button variant={tone === "danger" ? "dark" : "primary"} onClick={run} loading={busy} className={tone === "danger" ? "bg-danger! text-white! hover:bg-danger/90!" : undefined}>
               {confirmLabel}
             </Button>
           </>

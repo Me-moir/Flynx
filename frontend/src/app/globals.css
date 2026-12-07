@@ -1,49 +1,169 @@
 @import "tailwindcss";
 
 /*
-  FLYNX design tokens — taken from aeronautical charts:
-  pale chart paper, navy ink, chart blue for airports and links,
-  and airspace magenta for routes and the main action on each screen.
+  FLYNX design system, in the colours of the brand logo: FLYNX green (#2db674) with charcoal greys
+  (#58595b, #414143) on white.
+  Two themes share one set of token names:
+    day (default): white and pale grey with frosted glass panels, green for the main action.
+    night: charcoal, with the same green.
+  Token names stay semantic: ink = text, rule = hairlines, surface = glass fill, paper = page canvas,
+  accent = the main action on each screen, blue = links and information (a deep green here),
+  brand = the logo green itself.
 */
-@theme {
-  --color-paper: #f4f7f8;
-  --color-surface: #ffffff;
-  --color-ink: #13284b;
-  --color-ink-2: #4a5d7a;
-  --color-ink-3: #5f7089;
-  --color-rule: #d5dee5;
-  --color-rule-strong: #b7c5d1;
-  --color-blue: #1f5fa8;
-  --color-blue-tint: #e4eef8;
-  --color-magenta: #b0186e;
-  --color-magenta-dark: #8e0f57;
-  --color-magenta-tint: #f9e8f1;
-  --color-sea: #d3e5ec;
-  --color-sea-deep: #a9cada;
-  --color-land: #e6ebdd;
-  --color-land-far: #eef1e8;
-  --color-coast: #6f98ae;
-  --color-ok: #1e7a4c;
-  --color-ok-tint: #e2f1e8;
-  --color-warn: #9a5b00;
-  --color-warn-tint: #fbf0dc;
-  --color-danger: #b42318;
-  --color-danger-tint: #fce8e6;
 
-  --radius-control: 6px;
-  --radius-panel: 10px;
+@custom-variant day (&:where([data-theme="day"], [data-theme="day"] *));
+@custom-variant night (&:where([data-theme="night"], [data-theme="night"] *));
+
+:root,
+[data-theme="day"] {
+  color-scheme: light;
+  --brand: #2db674;
+  --paper: #eef1ef;
+  --paper-2: #f8f9f8;
+  --ink: #1f2022;
+  --ink-2: #47484b;
+  --ink-3: #626467;
+  --rule: rgb(65 65 67 / 0.1);
+  --rule-strong: rgb(65 65 67 / 0.19);
+  --surface: rgb(255 255 255 / 0.66);
+  --surface-2: rgb(255 255 255 / 0.92);
+  --surface-solid: #ffffff;
+  --field: rgb(255 255 255 / 0.76);
+  --field-hover: rgb(255 255 255 / 0.95);
+  --glass-edge: rgb(255 255 255 / 0.9);
+  --accent: #2db674;
+  --accent-strong: #26a467;
+  --accent-ink: #04170d;
+  --blue: #137447;
+  --ok: #0f7d4c;
+  --warn: #8f5a00;
+  --warn-tint: color-mix(in oklab, #f7b23b 20%, transparent);
+  --danger: #c22a3c;
+  --shadow-panel: 0 24px 50px -30px rgb(31 32 34 / 0.28);
+  --shadow-float: 0 30px 70px -26px rgb(31 32 34 / 0.36);
+  /* Charts and maps */
+  --sea: #dde8e3;
+  --sea-deep: #c6d9d0;
+  --land: #fbfcfb;
+  --land-far: #f0f3f1;
+  --coast: #9fb6ab;
+  --grid: rgb(65 65 67 / 0.09);
+  --series: #2db674;
+  --series-hover: #48c98a;
+  /* Aircraft portraits (components/art/aircraft-art.tsx) and their sky stage */
+  --ac-hi: #ffffff;
+  --ac-mid: #e9ecea;
+  --ac-lo: #a3a8a6;
+  --ac-dark: #2a2b2d;
+  --ac-glass-hi: #5e6466;
+  --ac-stripe: #2db674;
+  --ac-pin: #2db674;
+  --ac-rim: #ffffff;
+  --ac-rotor: #414143;
+  --stage-1: #8fc0de;
+  --stage-2: #c3ddec;
+  --stage-3: #eef4f0;
+  --stage-sun: #ffffff;
+  --stage-cloud: #ffffff;
+}
+
+[data-theme="night"] {
+  color-scheme: dark;
+  --brand: #2db674;
+  --paper: #18191b;
+  --paper-2: #1e1f21;
+  --ink: #f1f2f1;
+  --ink-2: #bdbfc0;
+  --ink-3: #909395;
+  --rule: rgb(255 255 255 / 0.09);
+  --rule-strong: rgb(255 255 255 / 0.18);
+  --surface: rgb(46 47 50 / 0.58);
+  --surface-2: rgb(50 51 54 / 0.9);
+  --surface-solid: #2a2b2e;
+  --field: rgb(255 255 255 / 0.045);
+  --field-hover: rgb(255 255 255 / 0.07);
+  --glass-edge: rgb(255 255 255 / 0.1);
+  --accent: #2db674;
+  --accent-strong: #3cc985;
+  --accent-ink: #04170d;
+  --blue: #72d9a5;
+  --ok: #5fdca0;
+  --warn: #f5cd69;
+  --warn-tint: color-mix(in oklab, #f5cd69 15%, transparent);
+  --danger: #ff7d89;
+  --shadow-panel: 0 30px 60px -34px rgb(0 0 0 / 0.75);
+  --shadow-float: 0 34px 80px -28px rgb(0 0 0 / 0.85);
+  --sea: #1c1e20;
+  --sea-deep: #23292a;
+  --land: #2c2e31;
+  --land-far: #26282a;
+  --coast: #55625c;
+  --grid: rgb(255 255 255 / 0.1);
+  --series: #2db674;
+  --series-hover: #5fdca0;
+  --ac-hi: #f4f5f4;
+  --ac-mid: #d3d6d5;
+  --ac-lo: #858a89;
+  --ac-dark: #1a1b1d;
+  --ac-glass-hi: #5a6062;
+  --ac-stripe: #2db674;
+  --ac-pin: #2db674;
+  --ac-rim: rgb(220 245 232 / 0.9);
+  --ac-rotor: #c9cccb;
+  --stage-1: #1a1c1f;
+  --stage-2: #2a2f2e;
+  --stage-3: #2e443b;
+  --stage-sun: #9be3bd;
+  --stage-cloud: #9fb8ab;
 }
 
 @theme inline {
-  --font-sans: var(--font-b612), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --color-brand: var(--brand);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-solid: var(--surface-solid);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-tint: color-mix(in oklab, var(--accent) 16%, transparent);
+  --color-blue: var(--blue);
+  --color-blue-tint: color-mix(in oklab, var(--blue) 14%, transparent);
+  --color-ok: var(--ok);
+  --color-ok-tint: color-mix(in oklab, var(--ok) 14%, transparent);
+  --color-warn: var(--warn);
+  --color-warn-tint: var(--warn-tint);
+  --color-danger: var(--danger);
+  --color-danger-tint: color-mix(in oklab, var(--danger) 14%, transparent);
+  --color-sea: var(--sea);
+  --color-sea-deep: var(--sea-deep);
+  --color-land: var(--land);
+  --color-land-far: var(--land-far);
+  --color-coast: var(--coast);
+
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --radius-control: 12px;
+  --radius-panel: 22px;
+  --radius-sheet: 30px;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background: var(--paper);
+    color: var(--ink);
     -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--rule-strong) transparent;
   }
   body {
     font-family: var(--font-sans);
@@ -51,6 +171,8 @@
     line-height: 1.6;
     min-height: 100dvh;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01" 0;
   }
   h1,
   h2,
@@ -61,39 +183,191 @@
     text-wrap: pretty;
   }
   :focus-visible {
-    outline: 2px solid var(--color-blue);
+    outline: 2px solid var(--blue);
     outline-offset: 2px;
   }
   ::selection {
-    background: var(--color-magenta-tint);
+    background: color-mix(in oklab, var(--accent) 35%, transparent);
   }
   input[type="number"]::-webkit-inner-spin-button {
-    opacity: 0.4;
+    opacity: 0.35;
   }
   dialog::backdrop {
-    background: rgb(19 40 75 / 0.45);
+    background: rgb(10 10 12 / 0.55);
+    backdrop-filter: blur(6px);
+  }
+  [data-theme="day"] dialog::backdrop {
+    background: rgb(31 32 34 / 0.3);
+  }
+  option,
+  optgroup {
+    background: var(--surface-solid);
+    color: var(--ink);
   }
 }
 
-/* Archivo at full width reads like livery lettering on a fuselage. */
+/* ------------------------------------------------------------------ glass */
+
+/* Panels and cards: frosted glass with a lit top edge. */
+@utility glass {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-edge),
+    var(--shadow-panel);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+/* Menus, dialogs, toasts and the search console: denser glass that floats above everything. */
+@utility glass-raised {
+  background: var(--surface-2);
+  border: 1px solid var(--rule-strong);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-edge),
+    var(--shadow-float);
+  -webkit-backdrop-filter: blur(30px) saturate(170%);
+  backdrop-filter: blur(30px) saturate(170%);
+}
+/* Chips, segmented controls and small tiles. */
+@utility glass-soft {
+  background: color-mix(in oklab, var(--ink) 5%, transparent);
+  border: 1px solid var(--rule);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+/* Glass laid directly on artwork (hero, cards over illustrations): always dark and legible. */
+@utility glass-on-art {
+  color: #f1f2f1;
+  background: rgb(20 21 23 / 0.45);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.18),
+    0 30px 70px -30px rgb(0 0 0 / 0.8);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+}
+
+@utility glass-dock {
+  background-color: color-mix(in srgb, var(--surface-solid) 38%, transparent);
+  border: 1px solid var(--rule-strong);
+  box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow-panel);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+
+  &[data-over-art] {
+    color: #f1f2f1;
+    background-color: rgb(20 21 23 / 0.3);
+    border-color: rgb(255 255 255 / 0.2);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.24), var(--shadow-panel);
+  }
+}
+
+.site-header-dock {
+  translate: 0 calc((-100% - 2rem) * var(--dock-slide, 0));
+  opacity: calc(1 - var(--dock-slide, 0));
+}
+
+.site-header-dock[data-hidden] {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header-dock {
+    translate: none;
+    opacity: 1;
+  }
+  .site-header-dock[data-hidden] {
+    opacity: 0;
+  }
+}
+
+.glass-dock .dock-control {
+  transition:
+    background-color 220ms var(--ease-out-soft),
+    border-color 220ms var(--ease-out-soft),
+    color 220ms var(--ease-out-soft),
+    box-shadow 220ms var(--ease-out-soft),
+    scale 220ms var(--ease-out-soft);
+}
+
+.dock-tab-highlight {
+  opacity: 0;
+  transition:
+    translate 280ms var(--ease-out-soft),
+    width 280ms var(--ease-out-soft),
+    height 280ms var(--ease-out-soft),
+    opacity 160ms ease-out;
+}
+
+@media (hover: hover) {
+  .dock-tabs:hover .dock-tab-highlight {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .glass-dock .dock-control:hover:not(:active) {
+    scale: 1.035;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .glass-raised {
+    background: var(--surface-solid);
+  }
+  .glass-dock {
+    background-color: var(--surface-solid);
+  }
+  .glass-on-art,
+  .glass-dock[data-over-art] {
+    background: rgb(20 21 23 / 0.9);
+  }
+}
+
+/* ------------------------------------------------------------------ type */
+
+/* Mona Sans has a width axis: expanded for display and identifiers, normal for reading. */
 @utility font-wide {
-  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   font-variation-settings: "wdth" 125;
 }
 @utility font-semiwide {
-  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  font-variation-settings: "wdth" 110;
+  font-variation-settings: "wdth" 112;
 }
-@utility tnum {
-  font-variant-numeric: tabular-nums;
+@utility font-narrow {
+  font-variation-settings: "wdth" 88;
 }
-/* Airport codes, tail numbers and booking references. */
+/* No tabular figures: Mona Sans draws them with a slashed zero and a slab 1, which reads as code. */
+/* Airport codes, tail numbers and booking references: wide and firm, never monospace. */
 @utility code {
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-variation-settings: "wdth" 118;
+  font-weight: 640;
+  letter-spacing: 0.035em;
+}
+@utility display-xl {
+  font-variation-settings: "wdth" 125;
+  font-weight: 290;
+  font-size: clamp(2.7rem, 6.4vw, 5.9rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+@utility display-l {
+  font-variation-settings: "wdth" 122;
+  font-weight: 340;
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+}
+@utility display-m {
+  font-variation-settings: "wdth" 118;
+  font-weight: 380;
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  line-height: 1.12;
+  letter-spacing: -0.018em;
 }
 
-/* The one orchestrated motion on the site: routes drawing out of Manila on the landing chart. */
+/* ------------------------------------------------------------------ motion */
+
 @keyframes route-draw {
   from {
     stroke-dashoffset: 1;
@@ -110,6 +384,55 @@
     opacity: 1;
   }
 }
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+@keyframes glide {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+@keyframes ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  80%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
 .route-draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -118,6 +441,33 @@
 .fade-in {
   opacity: 0;
   animation: fade-in 0.6s ease-out forwards;
+}
+/* The landing page's one orchestrated entrance. */
+.rise-in {
+  opacity: 0;
+  animation: rise-in 0.9s var(--ease-out-soft) forwards;
+}
+.pop-in {
+  animation: pop-in 0.22s var(--ease-out-soft);
+}
+.skeleton {
+  background: linear-gradient(
+      100deg,
+      color-mix(in oklab, var(--ink) 6%, transparent) 30%,
+      color-mix(in oklab, var(--ink) 13%, transparent) 50%,
+      color-mix(in oklab, var(--ink) 6%, transparent) 70%
+    )
+    0 0 / 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+.ping-soft {
+  animation: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Switching between night and day crossfades the whole page (components/theme.tsx). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -130,9 +480,60 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
+/* ------------------------------------------------------------------ utilities */
+
+/* The sky behind every page: a faint wash of horizon light that the glass panels pick up. */
+.sky-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(52rem 34rem at 100% 108%, color-mix(in oklab, var(--accent) 15%, transparent), transparent 70%),
+    radial-gradient(48rem 32rem at -6% -8%, color-mix(in oklab, var(--blue) 13%, transparent), transparent 70%),
+    radial-gradient(40rem 26rem at 72% 8%, color-mix(in oklab, #58595b 9%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+/* Horizontal rails fade out at their edges. */
+.fade-edges {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 2.5rem, #000 calc(100% - 2.5rem), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 2.5rem, #000 calc(100% - 2.5rem), transparent 100%);
+}
+
+/* ------------------------------------------------------------------ print (e-tickets, reports) */
+
 @media print {
+  :root,
+  [data-theme] {
+    color-scheme: light;
+    --paper: #ffffff;
+    --ink: #1f2022;
+    --ink-2: #47484b;
+    --ink-3: #626467;
+    --rule: #d3d6d4;
+    --rule-strong: #a7aba9;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --accent: #1f9a5e;
+    --blue: #137447;
+    --ok: #0f7d4c;
+    --warn: #965c00;
+    --danger: #c22a3c;
+  }
   .no-print {
     display: none !important;
   }
@@ -140,8 +541,13 @@
   body {
     background: #fff !important;
   }
+  .glass,
+  .glass-raised,
+  .glass-soft,
   .print-plain {
+    background: #fff !important;
     box-shadow: none !important;
-    border-color: #999 !important;
+    backdrop-filter: none !important;
+    border-color: #d3d6d4 !important;
   }
 }

@@ -56,13 +56,13 @@ function Callback() {
       {message ? (
         <Notice tone="danger" title="We couldn't sign you in">
           {message}{" "}
-          <Link href={portal === "OWNER" ? "/owner/login" : portal === "ADMIN" ? "/admin/login" : "/login"} className="font-bold text-blue hover:underline">
+          <Link href={portal === "OWNER" ? "/owner/login" : portal === "ADMIN" ? "/admin/login" : "/login"} className="font-semibold text-blue hover:underline">
             Back to sign in
           </Link>
         </Notice>
       ) : (
         <div className="space-y-3">
-          <p className="font-bold">Signing you in…</p>
+          <p className="font-semibold">Signing you in…</p>
           <LoadingBlock lines={2} />
         </div>
       )}

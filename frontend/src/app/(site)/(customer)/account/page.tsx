@@ -47,7 +47,7 @@ export default function AccountPage() {
             label: "Wallet balance",
             value: wallet.data ? peso(wallet.data.balance) : "…",
             sub: (
-              <Link href="/wallet" className="font-bold text-blue hover:underline">
+              <Link href="/wallet" className="font-semibold text-blue hover:underline">
                 Top up
               </Link>
             ),
@@ -82,7 +82,7 @@ export default function AccountPage() {
         <div className="space-y-10">
           {unpaid.length > 0 && (
             <section aria-labelledby="unpaid-heading" className="space-y-3">
-              <h2 id="unpaid-heading" className="text-base font-bold">
+              <h2 id="unpaid-heading" className="text-base font-semibold">
                 Waiting for payment
               </h2>
               {unpaid.map((r) => {
@@ -104,7 +104,7 @@ export default function AccountPage() {
           )}
 
           <section aria-labelledby="next-heading">
-            <h2 id="next-heading" className="mb-3 text-base font-bold">
+            <h2 id="next-heading" className="mb-3 text-base font-semibold">
               Next flight
             </h2>
             {next ? (
@@ -119,10 +119,10 @@ export default function AccountPage() {
           {others.length > 0 && (
             <section aria-labelledby="later-heading" className="space-y-3">
               <div className="flex items-baseline justify-between gap-4">
-                <h2 id="later-heading" className="text-base font-bold">
+                <h2 id="later-heading" className="text-base font-semibold">
                   Also booked
                 </h2>
-                <Link href="/trips" className="text-sm font-bold text-blue hover:underline">
+                <Link href="/trips" className="text-sm font-semibold text-blue hover:underline">
                   All trips
                 </Link>
               </div>
@@ -142,7 +142,7 @@ function NextFlight({ r, now }: { r: Reservation; now: number }) {
   const status = reservationStatus[r.status];
   const live = isTrackingWindow(r.departAt, r.returnArrivalAt ?? r.arrivalAt, now);
   return (
-    <div className="grid gap-6 rounded-panel border border-rule bg-surface px-6 py-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-center">
+    <div className="grid gap-6 glass rounded-[26px] px-6 py-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-center">
       <div>
         <p className="mb-3 flex flex-wrap items-center gap-2 text-sm text-ink-2">
           {date(r.departAt)}
@@ -152,7 +152,7 @@ function NextFlight({ r, now }: { r: Reservation; now: number }) {
       </div>
       <div className="flex flex-col gap-4 md:border-l md:border-rule md:pl-6">
         <p className="text-sm text-ink-2">
-          <span className="font-bold text-ink">{r.aircraft.model}</span>, <span className="code">{r.aircraft.registrationNo}</span>, flown by {r.aircraft.operatorName}.{" "}
+          <span className="font-semibold text-ink">{r.aircraft.model}</span>, <span className="code">{r.aircraft.registrationNo}</span>, flown by {r.aircraft.operatorName}.{" "}
           {r.paxCount} {r.paxCount === 1 ? "passenger" : "passengers"}. Booking <span className="code text-ink">{r.bookingRef}</span>.
         </p>
         <div className="flex flex-wrap gap-2">

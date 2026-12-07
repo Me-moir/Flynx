@@ -58,7 +58,7 @@ export function CrewManager({ admin }: { admin?: boolean }) {
       header: "Name",
       cell: (c) => (
         <div>
-          <p className="font-bold">{c.name}</p>
+          <p className="font-semibold">{c.name}</p>
           {c.phoneNo && <p className="text-[0.8125rem] text-ink-3">{c.phoneNo}</p>}
         </div>
       ),
@@ -69,7 +69,7 @@ export function CrewManager({ admin }: { admin?: boolean }) {
       header: "Aircraft",
       cell: (c) => (
         <span>
-          <span className="code font-bold">{c.aircraftRegistration}</span> <span className="text-ink-2">{c.aircraftModel}</span>
+          <span className="code font-semibold">{c.aircraftRegistration}</span> <span className="text-ink-2">{c.aircraftModel}</span>
         </span>
       ),
     },
@@ -81,7 +81,7 @@ export function CrewManager({ admin }: { admin?: boolean }) {
         const days = c.licenseExpiry ? daysUntil(c.licenseExpiry) : null;
         return (
           <div>
-            {c.licenseNo && <p className="code">{c.licenseNo}</p>}
+            {c.licenseNo && <p className="code whitespace-nowrap">{c.licenseNo}</p>}
             {c.licenseExpiry && (
               <p className={days !== null && days < 0 ? "text-danger" : days !== null && days <= 30 ? "text-warn" : "text-ink-3"}>
                 {days !== null && days < 0 ? "Expired" : "Valid to"} {plainDate(c.licenseExpiry)}
@@ -137,7 +137,7 @@ export function CrewManager({ admin }: { admin?: boolean }) {
       />
       <Panel flush>
         <Toolbar>
-          <SearchInput value={search} onValue={filter(setSearch)} placeholder="Name, licence or tail number" className="w-64" />
+          <SearchInput value={search} onValue={filter(setSearch)} placeholder="Name, licence or tail number" className="w-full sm:w-72" />
           <FilterSelect label="Aircraft" allLabel="All aircraft" value={aircraftId} onValue={filter(setAircraftId)} options={aircraftOptions} />
           <FilterSelect label="Role" allLabel="All roles" value={role} onValue={filter(setRole)} options={options(crewRole)} />
           <FilterSelect

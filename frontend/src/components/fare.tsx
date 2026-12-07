@@ -62,15 +62,15 @@ export function FareBreakdown({ fare, className, totalLabel = "Total" }: { fare:
             {r.label}
             {r.detail && <span className="block text-[0.75rem] text-ink-3">{r.detail}</span>}
           </dt>
-          <dd className={cx("tnum whitespace-nowrap", r.minus && "text-ok")}>
+          <dd className={cx("whitespace-nowrap", r.minus && "text-ok")}>
             {r.minus ? "−" : ""}
             {peso(r.value)}
           </dd>
         </div>
       ))}
       <div className="flex items-baseline justify-between gap-4 pt-3">
-        <dt className="font-bold">{totalLabel}</dt>
-        <dd className="font-semiwide text-[1.5rem] font-bold leading-none tnum">{peso(fare.total)}</dd>
+        <dt className="font-semibold">{totalLabel}</dt>
+        <dd className="font-semiwide text-[1.5rem] font-semibold leading-none">{peso(fare.total)}</dd>
       </div>
     </dl>
   );

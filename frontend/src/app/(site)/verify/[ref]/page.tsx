@@ -19,7 +19,7 @@ export default function VerifyPage() {
   return (
     <Container narrow>
       <PageTitle title={`Booking ${ref}`} />
-      <Link href="/verify" className="text-sm font-bold text-blue hover:underline">
+      <Link href="/verify" className="text-sm font-semibold text-blue hover:underline">
         Check another booking
       </Link>
       {result.error ? (
@@ -43,7 +43,7 @@ export default function VerifyPage() {
                 : `This booking is ${reservationStatus[v.status].label.toLowerCase()}.`
             }
           />
-          <div className="rounded-[var(--radius-panel)] border border-rule bg-surface p-6">
+          <div className="glass rounded-[var(--radius-panel)] p-6">
             <p className="mb-4 text-sm text-ink-3">
               Booking <span className="code text-ink">{v.bookingRef}</span>
             </p>
@@ -77,7 +77,7 @@ function Verdict({ ok, title, body }: { ok: boolean; title: string; body: string
     <div className={cx("flex items-start gap-4 rounded-[var(--radius-panel)] border px-5 py-5", ok ? "border-ok/30 bg-ok-tint" : "border-danger/30 bg-danger-tint")}>
       <Icon className={cx("size-9 shrink-0", ok ? "text-ok" : "text-danger")} aria-hidden />
       <div>
-        <h1 className="font-semiwide text-[1.6rem] font-extrabold leading-tight">{title}</h1>
+        <h1 className="display-m">{title}</h1>
         <p className="mt-1 text-ink-2">{body}</p>
       </div>
     </div>

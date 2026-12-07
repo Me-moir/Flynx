@@ -40,20 +40,16 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {items.map((t) => (
           <div
             key={t.id}
-            className={`pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-[var(--radius-panel)] border px-4 py-3 text-sm shadow-[0_8px_24px_rgb(19_40_75/0.18)] ${
-              t.tone === "error" ? "border-danger/30 bg-danger-tint text-danger" : "border-ink/10 bg-ink text-white"
-            }`}
+            className="glass-raised pop-in pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-[20px] py-3 pl-3.5 pr-3 text-sm text-ink"
           >
-            {t.tone === "error" ? (
-              <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
-            ) : (
-              <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden />
-            )}
-            <p className="flex-1">{t.message}</p>
+            <span className={`grid size-6 shrink-0 place-items-center rounded-full ${t.tone === "error" ? "bg-danger-tint text-danger" : "bg-ok-tint text-ok"}`}>
+              {t.tone === "error" ? <CircleAlert className="size-3.5" aria-hidden /> : <CheckCircle2 className="size-3.5" aria-hidden />}
+            </span>
+            <p className="flex-1 pt-0.5">{t.message}</p>
             <button
               type="button"
               onClick={() => dismiss(t.id)}
-              className="-mr-1 rounded p-0.5 opacity-70 hover:opacity-100"
+              className="grid size-6 shrink-0 place-items-center rounded-full text-ink-3 transition-colors hover:bg-ink/[0.07] hover:text-ink"
               aria-label="Dismiss"
             >
               <X className="size-4" aria-hidden />

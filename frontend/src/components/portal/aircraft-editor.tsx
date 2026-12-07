@@ -94,7 +94,7 @@ export function AircraftEditor({ id, admin, basePath, crewPath }: { id: string; 
                 {crew.data.items.map((c) => (
                   <li key={c.id} className="flex items-start justify-between gap-3 px-5 py-3">
                     <span>
-                      <span className="font-bold">{c.name}</span>
+                      <span className="font-semibold">{c.name}</span>
                       <span className="block text-ink-3">
                         {crewRole[c.role]}
                         {c.licenseExpiry && `, licence to ${plainDate(c.licenseExpiry)}`}
@@ -116,14 +116,14 @@ export function AircraftEditor({ id, admin, basePath, crewPath }: { id: string; 
             ) : (
               <ul className="divide-y divide-rule/70 text-sm">
                 {a.blockedWindows.map((w) => (
-                  <li key={w.from} className="px-5 py-2.5 tnum">
+                  <li key={w.from} className="px-5 py-2.5">
                     {dateTime(w.from)} to {dateTime(w.to)}
                   </li>
                 ))}
               </ul>
             )}
             <p className="border-t border-rule px-5 py-3 text-[0.8125rem]">
-              <Link href={`${basePath.replace(/\/aircraft$/, "")}/reservations?aircraft=${a.id}`} className="font-bold text-blue hover:underline">
+              <Link href={`${basePath.replace(/\/aircraft$/, "")}/reservations?aircraft=${a.id}`} className="font-semibold text-blue hover:underline">
                 Bookings for this aircraft
               </Link>
             </p>

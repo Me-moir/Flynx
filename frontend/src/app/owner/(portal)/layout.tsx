@@ -40,9 +40,9 @@ function VerificationBanner() {
       ? "FLYNX is checking your operator licence. Customers can book your aircraft once you're verified."
       : `Your operator account is ${status.toLowerCase()}, so customers can't book your aircraft.${profile?.owner?.verificationNotes ? ` ${profile.owner.verificationNotes}` : ""}`;
   return (
-    <div className={`no-print border-b px-5 py-2.5 text-sm sm:px-8 lg:px-10 ${status === "PENDING" ? "border-warn/30 bg-warn-tint" : "border-danger/30 bg-danger-tint"}`}>
+    <div className={`no-print rounded-[18px] border px-5 py-3 text-sm ${status === "PENDING" ? "border-warn/30 bg-warn-tint" : "border-danger/30 bg-danger-tint"}`}>
       {text}{" "}
-      <Link href="/owner/profile" className="font-bold text-blue hover:underline">
+      <Link href="/owner/profile" className="font-semibold text-blue hover:underline">
         Check your details
       </Link>
     </div>

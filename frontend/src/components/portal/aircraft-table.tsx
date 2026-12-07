@@ -7,7 +7,7 @@ import { useApi, useDebounced } from "@/lib/hooks";
 import { aircraftStatus, categoryLabel, options } from "@/lib/labels";
 import { peso } from "@/lib/format";
 import type { Aircraft, Owner, Paged } from "@/lib/types";
-import { AircraftGlyph } from "../aircraft-glyph";
+import { AircraftVisual } from "../aircraft-visual";
 import { Badge, ButtonLink, DataTable, ErrorBlock, FilterSelect, PageHeader, Pager, Panel, SearchInput, Toolbar, type Column } from "../ui";
 
 /** The fleet list in the operator portal (their own aircraft) and the admin portal (every aircraft). */
@@ -33,9 +33,11 @@ export function AircraftTable({ admin, basePath }: { admin?: boolean; basePath: 
       header: "Aircraft",
       cell: (a) => (
         <Link href={`${basePath}/${a.id}`} className="group flex items-center gap-3">
-          <AircraftGlyph category={a.category} className="size-8 shrink-0 text-ink-2" />
+          <span className="relative block aspect-[2/1] w-[4.75rem] shrink-0 overflow-hidden rounded-[10px] ring-1 ring-rule">
+            <AircraftVisual aircraft={a} className="absolute inset-0 h-full w-full" />
+          </span>
           <span>
-            <span className="block font-bold group-hover:text-blue group-hover:underline">{a.model}</span>
+            <span className="block font-semibold group-hover:text-blue group-hover:underline">{a.model}</span>
             <span className="code text-[0.8125rem] text-ink-3">{a.registrationNo}</span>
           </span>
         </Link>
@@ -48,18 +50,18 @@ export function AircraftTable({ admin, basePath }: { admin?: boolean; basePath: 
       header: "Home base",
       cell: (a) => (
         <span>
-          <span className="code font-bold">{a.homeAirport.code}</span> <span className="text-ink-2">{a.homeAirport.city}</span>
+          <span className="code font-semibold">{a.homeAirport.code}</span> <span className="text-ink-2">{a.homeAirport.city}</span>
         </span>
       ),
     },
-    { key: "seats", header: "Seats", align: "right", cell: (a) => <span className="tnum">{a.seatCapacity}</span> },
-    { key: "rate", header: "Per hour", align: "right", cell: (a) => <span className="whitespace-nowrap tnum">{peso(a.hourlyRate)}</span> },
+    { key: "seats", header: "Seats", align: "right", cell: (a) => <span>{a.seatCapacity}</span> },
+    { key: "rate", header: "Per hour", align: "right", cell: (a) => <span className="whitespace-nowrap">{peso(a.hourlyRate)}</span> },
     {
       key: "crew",
       header: "Pilots / crew",
       align: "right",
       cell: (a) => (
-        <span className={a.pilotCount === 0 ? "font-bold text-danger tnum" : "tnum"}>
+        <span className={a.pilotCount === 0 ? "font-semibold text-danger " : ""}>
           {a.pilotCount} / {a.crewCount}
         </span>
       ),
@@ -97,7 +99,7 @@ export function AircraftTable({ admin, basePath }: { admin?: boolean; basePath: 
               setPage(1);
             }}
             placeholder={admin ? "Model, tail number or operator" : "Model or tail number"}
-            className="w-64"
+            className={admin ? "w-full sm:w-80" : "w-full sm:w-64"}
           />
           <FilterSelect label="Type" allLabel="All types" value={category} onValue={filter(setCategory)} options={options(categoryLabel)} />
           <FilterSelect label="Status" allLabel="Any status" value={status} onValue={filter(setStatus)} options={options(aircraftStatus)} />

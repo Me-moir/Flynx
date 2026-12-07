@@ -1,6 +1,6 @@
 "use client";
 
-import { Bitcoin, CreditCard, Landmark, Smartphone, Wallet as WalletIcon } from "lucide-react";
+import { Bitcoin, ChevronRight, CreditCard, Landmark, Smartphone, Wallet as WalletIcon } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { api, toApiError } from "@/lib/api";
 import { peso } from "@/lib/format";
@@ -114,8 +114,8 @@ export function PaymentForm({
                 type="button"
                 onClick={() => setTopUp(String(v))}
                 className={cx(
-                  "rounded-full border px-3 py-1 text-[0.8125rem] font-bold",
-                  topUp === String(v) ? "border-ink bg-ink text-white" : "border-rule-strong bg-surface text-ink-2 hover:border-ink-3",
+                  "rounded-full border px-3 py-1 text-[0.8125rem] font-semibold",
+                  topUp === String(v) ? "border-transparent bg-ink text-paper" : "border-rule-strong bg-field text-ink-2 hover:border-ink-3",
                 )}
               >
                 {peso(v)}
@@ -126,20 +126,20 @@ export function PaymentForm({
       )}
 
       <fieldset>
-        <legend className="mb-2 text-[0.8125rem] font-bold">Pay with</legend>
+        <legend className="mb-2 text-[0.8125rem] font-semibold">Pay with</legend>
         <div className="grid gap-2 sm:grid-cols-2">
           {methods.map((m) => (
             <label
               key={m}
               className={cx(
-                "flex cursor-pointer items-center gap-2.5 rounded-[var(--radius-control)] border px-3 py-2.5 text-sm font-bold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-blue",
-                method === m ? "border-ink bg-ink/[0.04] text-ink" : "border-rule-strong bg-surface text-ink-2 hover:border-ink-3",
+                "flex cursor-pointer items-center gap-2.5 rounded-[var(--radius-control)] border px-3 py-2.5 text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-blue",
+                method === m ? "border-blue/60 bg-blue-tint text-ink" : "border-rule-strong bg-field text-ink-2 hover:border-ink-3",
               )}
             >
-              <input type="radio" name="method" value={m} checked={method === m} onChange={() => setMethod(m)} className="accent-magenta" />
+              <input type="radio" name="method" value={m} checked={method === m} onChange={() => setMethod(m)} className="accent-accent" />
               {methodMeta[m].icon}
               {methodMeta[m].label}
-              {m === "WALLET" && walletBalance !== undefined && <span className="ml-auto font-normal text-ink-3 tnum">{peso(walletBalance)}</span>}
+              {m === "WALLET" && walletBalance !== undefined && <span className="ml-auto font-normal text-ink-3">{peso(walletBalance)}</span>}
             </label>
           ))}
         </div>
@@ -297,8 +297,11 @@ export function PaymentForm({
       </Button>
 
       {method !== "WALLET" && sandbox.data && (
-        <details className="rounded-[var(--radius-control)] border border-rule bg-paper px-4 py-3 text-[0.8125rem] text-ink-2">
-          <summary className="cursor-pointer font-bold text-ink">Sandbox mode: test details you can use</summary>
+        <details className="group rounded-[18px] border border-rule bg-ink/[0.03] px-4 py-3 text-[0.8125rem] text-ink-2">
+          <summary className="flex cursor-pointer list-none items-center gap-2 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+            <ChevronRight className="size-4 text-ink-3 transition-transform group-open:rotate-90" aria-hidden />
+            Sandbox mode: test details you can use
+          </summary>
           <ul className="mt-2 space-y-1">
             {sandbox.data.cards.map((c) => (
               <li key={c.number} className="flex flex-wrap justify-between gap-x-4">

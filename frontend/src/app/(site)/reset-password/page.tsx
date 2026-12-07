@@ -52,7 +52,7 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <AuthCard title="Choose a new password">
+    <AuthCard view="BAG" title="Choose a new password">
       <PageTitle title="Choose a new password" />
       {!auth.configured ? (
         <SupabaseNotConfigured />
@@ -61,7 +61,7 @@ export default function ResetPasswordPage() {
       ) : linkState === "invalid" ? (
         <Notice tone="warn" title="This link has expired or was opened in another browser">
           Reset links work once, in the browser where you asked for them.{" "}
-          <Link href="/forgot-password" className="font-bold text-blue hover:underline">
+          <Link href="/forgot-password" className="font-semibold text-blue hover:underline">
             Request a new link
           </Link>
           .

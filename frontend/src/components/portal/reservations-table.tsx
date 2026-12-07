@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -7,7 +8,7 @@ import { dateTime, peso, shortDate, todayPh } from "@/lib/format";
 import { useApi, useDebounced } from "@/lib/hooks";
 import { options, reservationStatus } from "@/lib/labels";
 import type { Aircraft, Paged, Reservation } from "@/lib/types";
-import { Badge, DataTable, DateRange, ErrorBlock, FilterSelect, PageHeader, Pager, Panel, SearchInput, Toolbar, type Column } from "../ui";
+import { Badge, controlClass, controlState, cx, DataTable, DateRange, ErrorBlock, FilterSelect, PageHeader, Pager, Panel, SearchInput, Toolbar, type Column } from "../ui";
 
 const sorts = [
   { value: "depart_asc", label: "Departure, soonest first" },
@@ -42,7 +43,7 @@ export function ReservationsTable({ admin, basePath }: { admin?: boolean; basePa
       header: "Booking",
       cell: (r) => (
         <div>
-          <Link href={`${basePath}/${r.id}`} className="code font-bold text-blue hover:underline">
+          <Link href={`${basePath}/${r.id}`} className="code font-semibold text-blue hover:underline">
             {r.bookingRef}
           </Link>
           <p className="text-[0.75rem] text-ink-3">Booked {shortDate(r.createdAt)}</p>
@@ -53,12 +54,12 @@ export function ReservationsTable({ admin, basePath }: { admin?: boolean; basePa
       key: "route",
       header: "Route and departure",
       cell: (r) => (
-        <div className="min-w-[12rem]">
-          <p className="font-bold">
+        <div className="min-w-48">
+          <p className="font-semibold">
             <span className="code">{r.origin.code}</span> to <span className="code">{r.destination.code}</span>
             {r.tripType === "ROUND_TRIP" && <span className="font-normal text-ink-3"> and back</span>}
           </p>
-          <p className="whitespace-nowrap text-[0.8125rem] text-ink-2 tnum">{dateTime(r.departAt)}</p>
+          <p className="whitespace-nowrap text-[0.8125rem] text-ink-2">{dateTime(r.departAt)}</p>
         </div>
       ),
     },
@@ -67,7 +68,7 @@ export function ReservationsTable({ admin, basePath }: { admin?: boolean; basePa
       header: "Aircraft",
       cell: (r) => (
         <div>
-          <p className="code font-bold">{r.aircraft.registrationNo}</p>
+          <p className="code font-semibold">{r.aircraft.registrationNo}</p>
           <p className="text-[0.8125rem] text-ink-3">{admin ? r.aircraft.operatorName : r.aircraft.model}</p>
         </div>
       ),
@@ -84,7 +85,7 @@ export function ReservationsTable({ admin, basePath }: { admin?: boolean; basePa
         </div>
       ),
     },
-    { key: "total", header: "Total", align: "right", cell: (r) => <span className="whitespace-nowrap font-bold tnum">{peso(r.totalAmount)}</span> },
+    { key: "total", header: "Total", align: "right", cell: (r) => <span className="whitespace-nowrap font-semibold">{peso(r.totalAmount)}</span> },
     { key: "status", header: "Status", cell: (r) => <Badge tone={reservationStatus[r.status].tone}>{reservationStatus[r.status].label}</Badge> },
   ];
 
@@ -108,18 +109,21 @@ export function ReservationsTable({ admin, basePath }: { admin?: boolean; basePa
             options={(fleet.data?.items ?? []).map((a) => ({ value: a.id, label: `${a.registrationNo} ${a.model}` }))}
           />
           <DateRange label="Departing from" from={from} to={to} onFrom={filter(setFrom)} onTo={filter(setTo)} />
-          <select
-            aria-label="Sort"
-            value={sort}
-            onChange={(e) => filter(setSort)(e.target.value)}
-            className="ml-auto h-9 rounded-[var(--radius-control)] border border-rule-strong bg-surface pl-3 pr-8 text-sm"
-          >
-            {sorts.map((s) => (
-              <option key={s.value} value={s.value}>
-                {s.label}
-              </option>
-            ))}
-          </select>
+          <div className="relative ml-auto max-w-full">
+            <select
+              aria-label="Sort"
+              value={sort}
+              onChange={(e) => filter(setSort)(e.target.value)}
+              className={cx(controlClass, controlState(false), "h-9 max-w-full cursor-pointer appearance-none rounded-full pl-3.5 pr-8 text-sm")}
+            >
+              {sorts.map((s) => (
+                <option key={s.value} value={s.value}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 size-3.5 -translate-y-1/2 text-ink-3" aria-hidden />
+          </div>
         </Toolbar>
         {list.error ? (
           <div className="p-5">

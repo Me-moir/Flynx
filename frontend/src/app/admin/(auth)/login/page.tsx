@@ -18,7 +18,7 @@ function AdminLogin() {
   return (
     <>
       <PageTitle title="Staff sign-in" />
-      <h1 className="font-semiwide text-[1.85rem] font-extrabold leading-tight">Sign in to FLYNX admin</h1>
+      <h1 className="display-m sm:text-[2rem]">Sign in to FLYNX admin</h1>
       <p className="mt-2 text-ink-2">Bookings, payments, operators and reports for the FLYNX team.</p>
       <div className="mt-8">
         <SignInForm portal="ADMIN" next={next} />

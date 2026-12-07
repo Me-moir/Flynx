@@ -6,12 +6,12 @@ import { num, peso } from "@/lib/format";
 import type { MonthValue } from "@/lib/types";
 import { cx } from "./ui";
 
-// Chart colours. Every chart in FLYNX is a single series, drawn in the brand blue
-// (validated: OKLCH lightness band, chroma floor and 3:1 contrast on white).
-const SERIES = "#1f5fa8";
-const SERIES_HOVER = "#2f72c1";
-const GRID = "#e3e9ee";
-const AXIS_TEXT = "#5f7089";
+// Chart colours come from the theme tokens, so charts follow the night and day themes.
+// Every chart in FLYNX is a single series, drawn in the series blue (3:1 or better against both panel colours).
+const SERIES = "var(--series)";
+const SERIES_HOVER = "var(--series-hover)";
+const GRID = "var(--grid)";
+const AXIS_TEXT = "var(--ink-3)";
 
 /** "₱1.2M", "₱450K", "₱800": compact peso amounts for axis ticks. */
 export function compactPeso(value: number): string {
@@ -45,17 +45,17 @@ export function ChartFrame({
 }) {
   const [asTable, setAsTable] = useState(false);
   return (
-    <figure className={cx("print-plain rounded-[var(--radius-panel)] border border-rule bg-surface", className)}>
+    <figure className={cx("print-plain glass rounded-[26px]", className)}>
       <figcaption className="flex items-start justify-between gap-3 border-b border-rule px-5 py-4">
         <div className="min-w-0">
-          <h2 className="text-base font-bold">{title}</h2>
+          <h2 className="font-semiwide text-[1.02rem] font-[600]">{title}</h2>
           {description && <p className="mt-0.5 text-[0.8125rem] text-ink-3">{description}</p>}
         </div>
         <button
           type="button"
           aria-pressed={asTable}
           onClick={() => setAsTable((t) => !t)}
-          className="no-print shrink-0 rounded-[var(--radius-control)] border border-rule-strong px-2.5 py-1 text-[0.75rem] font-bold text-ink-2 hover:border-ink-3 hover:text-ink"
+          className="no-print shrink-0 rounded-full border border-rule-strong px-3 py-1 text-[0.75rem] font-[560] text-ink-2 transition-colors hover:border-ink-3 hover:text-ink"
         >
           {asTable ? "Show chart" : "Show table"}
         </button>
@@ -69,8 +69,8 @@ function MonthTooltip({ active, payload, unit }: { active?: boolean; payload?: {
   if (!active || !payload?.length) return null;
   const d = payload[0].payload;
   return (
-    <div className="rounded-[var(--radius-control)] border border-rule bg-surface px-3 py-2 text-sm shadow-[0_8px_24px_rgb(19_40_75/0.14)]">
-      <p className="font-bold">{peso(d.value)}</p>
+    <div className="glass-raised rounded-[14px] px-3 py-2 text-sm">
+      <p className="font-semibold">{peso(d.value)}</p>
       <p className="text-[0.75rem] text-ink-3">
         {monthName(d.month, "long")}, {num(d.count)} {d.count === 1 ? unit[0] : unit[1]}
       </p>
@@ -98,13 +98,13 @@ export function MonthlyColumns({
     <table className="w-full text-sm">
       <thead>
         <tr className="text-left text-[0.75rem] text-ink-3">
-          <th scope="col" className="border-b border-rule py-2 font-bold">
+          <th scope="col" className="border-b border-rule py-2 font-semibold">
             Month
           </th>
-          <th scope="col" className="border-b border-rule py-2 text-right font-bold">
+          <th scope="col" className="border-b border-rule py-2 text-right font-semibold">
             Amount
           </th>
-          <th scope="col" className="border-b border-rule py-2 text-right font-bold">
+          <th scope="col" className="border-b border-rule py-2 text-right font-semibold">
             {unit[1][0].toUpperCase() + unit[1].slice(1)}
           </th>
         </tr>
@@ -115,8 +115,8 @@ export function MonthlyColumns({
             <th scope="row" className="border-b border-rule/70 py-2 text-left font-normal">
               {monthName(d.month, "long")}
             </th>
-            <td className="border-b border-rule/70 py-2 text-right tnum">{peso(d.value)}</td>
-            <td className="border-b border-rule/70 py-2 text-right tnum">{num(d.count)}</td>
+            <td className="border-b border-rule/70 py-2 text-right">{peso(d.value)}</td>
+            <td className="border-b border-rule/70 py-2 text-right">{num(d.count)}</td>
           </tr>
         ))}
       </tbody>
@@ -133,7 +133,7 @@ export function MonthlyColumns({
               dataKey="month"
               tickFormatter={(m: string) => monthName(m)}
               tickLine={false}
-              axisLine={{ stroke: "#b7c5d1" }}
+              axisLine={{ stroke: "var(--rule-strong)" }}
               tick={{ fill: AXIS_TEXT, fontSize: 12 }}
               interval={0}
             />
@@ -145,8 +145,8 @@ export function MonthlyColumns({
               width={64}
               allowDecimals={false}
             />
-            <Tooltip content={<MonthTooltip unit={unit} />} cursor={{ fill: "rgb(19 40 75 / 0.05)" }} isAnimationActive={false} />
-            <Bar dataKey="value" name={title} fill={SERIES} radius={[4, 4, 0, 0]} maxBarSize={24} activeBar={{ fill: SERIES_HOVER }} isAnimationActive={false}>
+            <Tooltip content={<MonthTooltip unit={unit} />} cursor={{ fill: "color-mix(in oklab, var(--ink) 5%, transparent)" }} isAnimationActive={false} />
+            <Bar dataKey="value" name={title} fill={SERIES} radius={[6, 6, 0, 0]} maxBarSize={24} activeBar={{ fill: SERIES_HOVER }} isAnimationActive={false}>
               <LabelList
                 dataKey="value"
                 position="top"
@@ -154,7 +154,7 @@ export function MonthlyColumns({
                   const { x, y, width, index, value } = props as { x?: number | string; y?: number | string; width?: number | string; index?: number; value?: number | string };
                   if (index !== last || value === undefined) return null;
                   return (
-                    <text x={Number(x) + Number(width) / 2} y={Number(y) - 8} textAnchor="middle" fontSize={12} fontWeight={700} fill="#13284b">
+                    <text x={Number(x) + Number(width) / 2} y={Number(y) - 8} textAnchor="middle" fontSize={12} fontWeight={640} fill="var(--ink)">
                       {compactPeso(Number(value))}
                     </text>
                   );
@@ -198,16 +198,16 @@ export function HorizontalBars({ rows, max, emptyText = "No data yet." }: { rows
             <span className="truncate text-sm text-ink-2">{r.label}</span>
             <span className="flex min-w-0 items-center gap-2">
               <span
-                className="h-3.5 rounded-r-[4px] transition-colors group-hover:brightness-125"
+                className="h-3.5 rounded-r-full transition-colors group-hover:brightness-125"
                 style={{ width: `calc(${pct}% * 0.8)`, minWidth: r.value > 0 ? 3 : 0, background: SERIES }}
                 aria-hidden
               />
-              <span className="shrink-0 text-sm font-bold tnum">{r.display}</span>
+              <span className="shrink-0 text-sm font-semibold">{r.display}</span>
             </span>
             {r.detail && (
               <span
                 role="tooltip"
-                className="pointer-events-none absolute -top-9 left-[9.5rem] z-10 hidden whitespace-nowrap rounded-[var(--radius-control)] border border-rule bg-surface px-2.5 py-1 text-[0.75rem] text-ink-2 shadow-[0_8px_24px_rgb(19_40_75/0.14)] group-hover:block group-focus-visible:block"
+                className="pointer-events-none absolute -top-9 left-[9.5rem] z-10 hidden whitespace-nowrap glass-raised rounded-[12px] px-2.5 py-1 text-[0.75rem] text-ink-2 group-hover:block group-focus-visible:block"
               >
                 {r.detail}
               </span>

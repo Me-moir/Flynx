@@ -104,7 +104,7 @@ export function ReservationConsole({ id, admin, basePath }: { id: string; admin?
 
       <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-8">
-          <div className="rounded-panel border border-rule bg-surface px-6 py-6">
+          <div className="glass rounded-[26px] px-6 py-6">
             <RouteCodes size="lg" origin={r.origin} destination={r.destination} departAt={r.departAt} arrivalAt={r.arrivalAt} roundTrip={r.tripType === "ROUND_TRIP"} />
             <Facts
               className="mt-6"
@@ -127,9 +127,9 @@ export function ReservationConsole({ id, admin, basePath }: { id: string; admin?
             <ol className="divide-y divide-rule/70">
               {r.passengers.map((p, i) => (
                 <li key={p.id} className="grid gap-1 px-5 py-3 text-sm sm:grid-cols-[2rem_1fr_auto]">
-                  <span className="font-bold text-ink-3">{i + 1}</span>
+                  <span className="font-semibold text-ink-3">{i + 1}</span>
                   <span>
-                    <span className="font-bold">{p.fullName}</span>
+                    <span className="font-semibold">{p.fullName}</span>
                     {p.isLead && <span className="ml-2 text-ink-3">lead passenger</span>}
                   </span>
                   <span className="text-ink-3">
@@ -163,7 +163,7 @@ export function ReservationConsole({ id, admin, basePath }: { id: string; admin?
                 {r.payments.map((p) => (
                   <li key={p.id} className="px-5 py-3">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="font-bold tnum">{peso(p.amount)}</span>
+                      <span className="font-semibold">{peso(p.amount)}</span>
                       <Badge tone={paymentStatus[p.status].tone}>{paymentStatus[p.status].label}</Badge>
                     </div>
                     <p className="text-ink-2">{p.methodDetail ?? paymentMethod[p.method]}</p>

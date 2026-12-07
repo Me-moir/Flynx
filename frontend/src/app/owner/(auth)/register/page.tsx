@@ -41,7 +41,7 @@ export default function OwnerRegisterPage() {
       <>
         <PageTitle title="Operator details" />
         <p className="text-sm text-ink-3">Step 2 of 2</p>
-        <h1 className="mt-1 font-semiwide text-[1.85rem] font-extrabold leading-tight">Tell us about your operation</h1>
+        <h1 className="display-m mt-1 sm:text-[2rem]">Tell us about your operation</h1>
         <p className="mt-2 text-ink-2">
           Signed in as {auth.me?.email ?? auth.session?.user.email}. FLYNX checks your licence before customers can book your aircraft.
         </p>
@@ -87,7 +87,7 @@ export default function OwnerRegisterPage() {
     <>
       <PageTitle title="List your aircraft" />
       <p className="text-sm text-ink-3">Step 1 of 2</p>
-      <h1 className="mt-1 font-semiwide text-[1.85rem] font-extrabold leading-tight">List your aircraft on FLYNX</h1>
+      <h1 className="display-m mt-1 sm:text-[2rem]">List your aircraft on FLYNX</h1>
       <p className="mt-2 text-ink-2">Create your sign-in first. Next, you&apos;ll add your operator licence and contact details.</p>
       <div className="mt-8">
         <SignUpForm portal="OWNER" next="/owner/register" signInHref="/owner/login" />

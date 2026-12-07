@@ -32,7 +32,7 @@ export function RoleGate({ role, children }: { role: UserRole; children: ReactNo
     return (
       <Centered>
         <Notice tone="warn" title="Sign-in isn't set up yet">
-          Add your Supabase URL and publishable key to <code className="font-bold">frontend/.env.local</code>, then restart the dev server.
+          Add your Supabase URL and publishable key to <code className="font-semibold">frontend/.env.local</code>, then restart the dev server.
         </Notice>
       </Centered>
     );
@@ -75,7 +75,7 @@ export function RoleGate({ role, children }: { role: UserRole; children: ReactNo
   if (profile.role !== role)
     return (
       <Centered>
-        <h1 className="font-semiwide text-2xl font-extrabold">This area is for {userRole[role].toLowerCase()}s</h1>
+        <h1 className="display-m">This area is for {userRole[role].toLowerCase()}s</h1>
         <p className="mt-2 text-ink-2">
           You&apos;re signed in as {profile.fullName}, a {userRole[profile.role].toLowerCase()}.
         </p>
@@ -92,7 +92,7 @@ export function RoleGate({ role, children }: { role: UserRole; children: ReactNo
           </Button>
         </div>
         <p className="mt-6 text-sm text-ink-3">
-          <Link href="/" className="font-bold text-blue hover:underline">
+          <Link href="/" className="font-semibold text-blue hover:underline">
             FLYNX home
           </Link>
         </p>

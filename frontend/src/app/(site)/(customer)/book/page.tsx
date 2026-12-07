@@ -4,7 +4,7 @@ import { Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState, type FormEvent } from "react";
-import { AircraftGlyph } from "@/components/aircraft-glyph";
+import { AircraftVisual } from "@/components/aircraft-visual";
 import { fareFromQuote, FareBreakdown } from "@/components/fare";
 import { AirportSelect, readSearchParams, TripTypeToggle, type SearchValues } from "@/components/flight-search";
 import { RouteCodes } from "@/components/route";
@@ -63,7 +63,7 @@ function Book() {
       <Container narrow>
         <Notice tone="info" title="Choose an aircraft first">
           Search for a route to see which aircraft are free, then pick one to book.{" "}
-          <Link href="/search" className="font-bold text-blue hover:underline">
+          <Link href="/search" className="font-semibold text-blue hover:underline">
             Find an aircraft
           </Link>
         </Notice>
@@ -275,8 +275,10 @@ function BookingForm({
             {errors.paxCount && <p className="mb-3 text-[0.8125rem] text-danger">{errors.paxCount}</p>}
             <ol className="space-y-6">
               {passengers.map((p, i) => (
-                <li key={i} className="grid gap-4 border-b border-rule pb-6 last:border-0 last:pb-0 sm:grid-cols-[2rem_1fr]">
-                  <span className="font-wide text-xl font-black text-ink-3">{i + 1}</span>
+                <li key={i} className="grid gap-4 border-b border-rule pb-6 last:border-0 last:pb-0 sm:grid-cols-[2.25rem_1fr]">
+                  <span aria-hidden className="grid size-8 place-items-center rounded-full bg-ink/[0.07] font-semiwide text-[0.875rem] font-semibold text-ink-2 sm:mt-6">
+                    {i + 1}
+                  </span>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <TextField
                       className="sm:col-span-2"
@@ -337,15 +339,17 @@ function BookingForm({
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="rounded-[var(--radius-panel)] border border-rule bg-surface">
-            <div className="flex items-center gap-4 border-b border-rule px-5 py-4">
-              <AircraftGlyph category={aircraft.category} className="size-12 shrink-0 text-ink" />
-              <div>
-                <p className="font-bold">{aircraft.model}</p>
-                <p className="text-[0.8125rem] text-ink-2">
-                  <span className="code text-ink">{aircraft.registrationNo}</span>, {aircraft.operatorName}
-                </p>
+          <div className="glass overflow-hidden rounded-[28px]">
+            <div className="p-2">
+              <div className="relative aspect-[2.3/1] overflow-hidden rounded-[20px]">
+                <AircraftVisual aircraft={aircraft} fit="slice" bank={-4} zoom={0.86} className="absolute inset-0 h-full w-full" />
               </div>
+            </div>
+            <div className="border-b border-rule px-5 pb-4 pt-2">
+              <p className="font-semiwide font-semibold">{aircraft.model}</p>
+              <p className="text-[0.8125rem] text-ink-2">
+                <span className="code text-ink">{aircraft.registrationNo}</span>, {aircraft.operatorName}
+              </p>
             </div>
             <div className="space-y-5 px-5 py-5">
               {origin && dest ? (
@@ -370,10 +374,10 @@ function BookingForm({
               {!quote && quoting && <LoadingBlock lines={4} />}
 
               {quote && canUsePoints && (
-                <div className="rounded-[var(--radius-control)] border border-rule bg-paper px-4 py-3">
-                  <label htmlFor="points" className="flex items-baseline justify-between gap-3 text-sm font-bold">
+                <div className="rounded-[18px] border border-rule bg-ink/3 px-4 py-3">
+                  <label htmlFor="points" className="flex items-baseline justify-between gap-3 text-sm font-semibold">
                     Use points
-                    <span className="font-normal text-ink-3 tnum">
+                    <span className="font-normal text-ink-3">
                       {pointsBalance.toLocaleString("en-PH")} available
                     </span>
                   </label>
@@ -389,10 +393,10 @@ function BookingForm({
                       const value = Number(e.target.value);
                       setPoints(value === 0 ? 0 : Math.min(maxPoints, Math.max(value, minRedeem)));
                     }}
-                    className="mt-3 w-full accent-magenta"
+                    className="mt-3 w-full accent-accent"
                     aria-describedby="points-help"
                   />
-                  <p id="points-help" className="mt-1 text-[0.8125rem] text-ink-2 tnum">
+                  <p id="points-help" className="mt-1 text-[0.8125rem] text-ink-2">
                     {points > 0 ? `${points.toLocaleString("en-PH")} points take ${peso(points * quote.pesoValuePerPoint)} off.` : `Up to ${maxPoints.toLocaleString("en-PH")} points can be used on this fare.`}
                   </p>
                   {errors.pointsToRedeem && <p className="mt-1 text-[0.8125rem] text-danger">{errors.pointsToRedeem}</p>}

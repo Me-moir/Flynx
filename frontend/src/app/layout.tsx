@@ -1,22 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, B612 } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import { Providers } from "./providers";
 import "./globals.css";
 
-// B612 was designed for Airbus cockpit displays: every character is unambiguous,
-// which suits tail numbers, airport codes and booking references.
-const b612 = B612({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  variable: "--font-b612",
-  display: "swap",
-});
-
-// Archivo's width axis lets headlines run wide, like livery lettering.
-const archivo = Archivo({
+// Mona Sans is a variable grotesk with a width axis: expanded and light for headlines,
+// normal width for reading, expanded semibold for airport codes and tail numbers.
+const mona = Mona_Sans({
   subsets: ["latin", "latin-ext"],
   axes: ["wdth"],
-  variable: "--font-archivo",
+  variable: "--font-mona",
   display: "swap",
 });
 
@@ -31,12 +23,21 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#13284b",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eef1ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#18191b" },
+  ],
 };
+
+// Applies the saved theme before the first paint so the page never flashes the wrong one.
+const themeScript = `(function(){try{var t=localStorage.getItem("flynx-theme");if(t==="system"||!t){t=t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"}document.documentElement.dataset.theme=t==="night"?"night":"day"}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-PH" className={`${b612.variable} ${archivo.variable}`}>
+    <html lang="en-PH" data-theme="day" className={mona.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <Providers>{children}</Providers>
       </body>

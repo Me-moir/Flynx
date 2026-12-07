@@ -188,14 +188,14 @@ const salesColumns: Column<SalesReportRow>[] = [
     ),
   },
   { key: "status", header: "Status", cell: (r) => <Badge tone={paymentStatus[r.status].tone}>{paymentStatus[r.status].label}</Badge> },
-  { key: "amount", header: "Amount", align: "right", cell: (r) => <span className="whitespace-nowrap tnum">{peso(r.amount)}</span> },
+  { key: "amount", header: "Amount", align: "right", cell: (r) => <span className="whitespace-nowrap">{peso(r.amount)}</span> },
   {
     key: "refunded",
     header: "Refunded",
     align: "right",
-    cell: (r) => <span className={r.refunded > 0 ? "whitespace-nowrap tnum" : "text-ink-3 tnum"}>{peso(r.refunded)}</span>,
+    cell: (r) => <span className={r.refunded > 0 ? "whitespace-nowrap " : "text-ink-3 "}>{peso(r.refunded)}</span>,
   },
-  { key: "net", header: "Kept", align: "right", cell: (r) => <span className="whitespace-nowrap font-bold tnum">{peso(r.net)}</span> },
+  { key: "net", header: "Kept", align: "right", cell: (r) => <span className="whitespace-nowrap font-semibold">{peso(r.net)}</span> },
 ];
 
 function SalesReport({ query }: { query: Query }) {
@@ -229,15 +229,15 @@ const routeColumns: Column<RouteReportRow>[] = [
     key: "route",
     header: "Route",
     cell: (r) => (
-      <span className="font-bold">
+      <span className="font-semibold">
         <span className="code">{r.origin}</span> to <span className="code">{r.destination}</span>
       </span>
     ),
   },
-  { key: "bookings", header: "Bookings", align: "right", cell: (r) => <span className="tnum">{num(r.bookings)}</span> },
-  { key: "pax", header: "Passengers", align: "right", cell: (r) => <span className="tnum">{num(r.passengers)}</span> },
-  { key: "load", header: "Seats filled", align: "right", cell: (r) => <span className="tnum">{r.avgLoadFactorPercent}%</span> },
-  { key: "revenue", header: "Revenue", align: "right", cell: (r) => <span className="font-bold tnum">{peso(r.revenue)}</span> },
+  { key: "bookings", header: "Bookings", align: "right", cell: (r) => <span>{num(r.bookings)}</span> },
+  { key: "pax", header: "Passengers", align: "right", cell: (r) => <span>{num(r.passengers)}</span> },
+  { key: "load", header: "Seats filled", align: "right", cell: (r) => <span>{r.avgLoadFactorPercent}%</span> },
+  { key: "revenue", header: "Revenue", align: "right", cell: (r) => <span className="font-semibold">{peso(r.revenue)}</span> },
 ];
 
 function RoutesReport({ query }: { query: Query }) {
@@ -292,7 +292,7 @@ const utilColumns: Column<UtilizationReportRow>[] = [
     cell: (r) => (
       <div className="whitespace-nowrap">
         <p>
-          <Link href={`/admin/aircraft/${r.aircraftId}`} className="code font-bold text-blue hover:underline">
+          <Link href={`/admin/aircraft/${r.aircraftId}`} className="code font-semibold text-blue hover:underline">
             {r.registrationNo}
           </Link>{" "}
           {r.aircraft}
@@ -303,11 +303,11 @@ const utilColumns: Column<UtilizationReportRow>[] = [
       </div>
     ),
   },
-  { key: "flights", header: "Flights", align: "right", cell: (r) => <span className="tnum">{num(r.flights)}</span> },
-  { key: "hours", header: "Flight hours", align: "right", cell: (r) => <span className="tnum">{r.flightHours}</span> },
-  { key: "use", header: "Committed", align: "right", cell: (r) => <span className="tnum">{r.utilizationPercent}%</span> },
-  { key: "load", header: "Seats filled", align: "right", cell: (r) => <span className="tnum">{r.flights > 0 ? `${r.avgLoadFactorPercent}%` : "None"}</span> },
-  { key: "revenue", header: "Revenue", align: "right", cell: (r) => <span className="font-bold tnum">{peso(r.revenue)}</span> },
+  { key: "flights", header: "Flights", align: "right", cell: (r) => <span>{num(r.flights)}</span> },
+  { key: "hours", header: "Flight hours", align: "right", cell: (r) => <span>{r.flightHours}</span> },
+  { key: "use", header: "Committed", align: "right", cell: (r) => <span>{r.utilizationPercent}%</span> },
+  { key: "load", header: "Seats filled", align: "right", cell: (r) => <span>{r.flights > 0 ? `${r.avgLoadFactorPercent}%` : "None"}</span> },
+  { key: "revenue", header: "Revenue", align: "right", cell: (r) => <span className="font-semibold">{peso(r.revenue)}</span> },
 ];
 
 function UtilizationReport({ query }: { query: Query }) {
@@ -333,7 +333,7 @@ function UtilizationReport({ query }: { query: Query }) {
           emptyText="No flights in this period."
           rows={flown.map((x) => ({
             key: x.aircraftId,
-            label: <span className="code font-bold">{x.registrationNo}</span>,
+            label: <span className="code font-semibold">{x.registrationNo}</span>,
             value: x.flightHours,
             display: `${x.flightHours} h`,
             detail: `${x.aircraft}: ${num(x.flights)} ${x.flights === 1 ? "flight" : "flights"}, booked ${x.utilizationPercent}% of the period`,

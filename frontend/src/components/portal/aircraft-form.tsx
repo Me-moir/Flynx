@@ -107,7 +107,7 @@ export function AircraftForm({
       <FormError message={form.formError} />
 
       <fieldset className="grid gap-4 sm:grid-cols-2">
-        <legend className="mb-3 text-base font-bold">Identification</legend>
+        <legend className="mb-3 text-base font-semibold">Identification</legend>
         {admin && (
           <SelectField
             className="sm:col-span-2"
@@ -157,7 +157,7 @@ export function AircraftForm({
       </fieldset>
 
       <fieldset className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <legend className="mb-3 text-base font-bold">Performance and price</legend>
+        <legend className="mb-3 text-base font-semibold">Performance and price</legend>
         <TextField label="Passenger seats" type="number" inputMode="numeric" min={1} max={50} value={v.seatCapacity} onValue={(x) => form.set("seatCapacity", x)} error={form.errors.seatCapacity} />
         <TextField
           label="Cruise speed (knots)"
@@ -180,7 +180,7 @@ export function AircraftForm({
       </fieldset>
 
       <fieldset className="grid gap-4 sm:grid-cols-2">
-        <legend className="mb-3 text-base font-bold">Insurance and listing</legend>
+        <legend className="mb-3 text-base font-semibold">Insurance and listing</legend>
         <TextField
           label="Insurance policy number"
           value={v.insurancePolicy}

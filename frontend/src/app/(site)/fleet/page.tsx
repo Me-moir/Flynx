@@ -2,8 +2,8 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { AircraftRow } from "@/components/aircraft-row";
-import { ButtonLink, Container, EmptyState, ErrorBlock, FilterSelect, LoadingBlock, PageHeader, PageTitle, Pager, SearchInput, cx } from "@/components/ui";
+import { AircraftCard } from "@/components/aircraft-row";
+import { ButtonLink, Container, EmptyState, ErrorBlock, FilterSelect, LoadingBlock, PageHeader, PageTitle, Pager, SearchInput, Segmented, Skeleton, cx } from "@/components/ui";
 import { useApi } from "@/lib/hooks";
 import type { Aircraft, Paged } from "@/lib/types";
 
@@ -74,23 +74,8 @@ function FleetView() {
         actions={<ButtonLink href="/search">Plan a trip</ButtonLink>}
       />
 
-      <div className="flex flex-wrap items-center gap-3 border-y border-rule py-3">
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Aircraft type">
-          {categories.map((c) => (
-            <button
-              key={c.value}
-              type="button"
-              aria-pressed={cat === c.value}
-              onClick={() => update({ cat: c.value })}
-              className={cx(
-                "rounded-full border px-3 py-1 text-[0.8125rem] font-bold transition-colors",
-                cat === c.value ? "border-ink bg-ink text-white" : "border-rule-strong bg-surface text-ink-2 hover:border-ink-3",
-              )}
-            >
-              {c.label}
-            </button>
-          ))}
-        </div>
+      <div className="glass flex flex-wrap items-center gap-3 rounded-[24px] p-2.5">
+        <Segmented label="Aircraft type" value={cat} onChange={(v) => update({ cat: v })} options={categories} size="sm" />
         <FilterSelect
           label="Minimum seats"
           value={seats}
@@ -109,7 +94,7 @@ function FleetView() {
             { value: "speed", label: "Fastest" },
           ]}
         />
-        <SearchInput value={search} onValue={setSearch} placeholder="Model, tail number, operator or city" className="min-w-[16rem] flex-1 sm:max-w-sm" />
+        <SearchInput value={search} onValue={setSearch} placeholder="Model, tail number, operator or city" className="min-w-[16rem] flex-1 sm:ml-auto sm:max-w-sm" />
       </div>
 
       {list.error && !data ? (
@@ -117,25 +102,22 @@ function FleetView() {
           <ErrorBlock message={list.error.message} onRetry={list.reload} />
         </div>
       ) : !data ? (
-        <LoadingBlock lines={10} className="mt-6" />
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <Skeleton key={i} className="h-[22rem] rounded-[26px]" />
+          ))}
+        </div>
       ) : data.items.length === 0 ? (
         <div className="mt-6">
           <EmptyState title="No aircraft match these filters">Try another type, fewer seats, or clear the search box.</EmptyState>
         </div>
       ) : (
-        <div className={cx(list.loading && "opacity-60")}>
-          {data.items.map((a) => (
-            <AircraftRow
-              key={a.id}
-              aircraft={a}
-              href={`/fleet/${a.id}`}
-              aside={
-                <ButtonLink href={`/fleet/${a.id}`} variant="secondary" size="sm">
-                  Details and price
-                </ButtonLink>
-              }
-            />
-          ))}
+        <div className={cx("mt-6 transition-opacity", list.loading && "opacity-60")}>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {data.items.map((a) => (
+              <AircraftCard key={a.id} aircraft={a} href={`/fleet/${a.id}`} />
+            ))}
+          </div>
           <Pager page={data.page} pageSize={data.pageSize} total={data.totalCount} onPage={(p) => update({ page: String(p) })} />
         </div>
       )}

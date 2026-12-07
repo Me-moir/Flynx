@@ -40,13 +40,13 @@ export default function AdminWalletsPage() {
       header: "Customer",
       cell: (w) => (
         <div>
-          <p className="font-bold">{w.customerName}</p>
+          <p className="font-semibold">{w.customerName}</p>
           <p className="text-[0.8125rem] text-ink-3">{w.email}</p>
         </div>
       ),
     },
-    { key: "balance", header: "Balance", align: "right", cell: (w) => <span className="font-bold tnum">{peso(w.balance, { cents: true })}</span> },
-    { key: "count", header: "Transactions", align: "right", cell: (w) => <span className="tnum">{w.transactionCount}</span> },
+    { key: "balance", header: "Balance", align: "right", cell: (w) => <span className="font-semibold">{peso(w.balance, { cents: true })}</span> },
+    { key: "count", header: "Transactions", align: "right", cell: (w) => <span>{w.transactionCount}</span> },
     { key: "updated", header: "Last change", cell: (w) => <span className="whitespace-nowrap text-ink-2">{dateTime(w.updatedAt)}</span> },
     {
       key: "actions",
@@ -101,7 +101,7 @@ const txColumns: Column<WalletTransaction>[] = [
     header: "What",
     cell: (t) => (
       <div>
-        <p className="font-bold">{walletTxType[t.type]}</p>
+        <p className="font-semibold">{walletTxType[t.type]}</p>
         <p className="text-[0.8125rem] text-ink-3">{t.description}</p>
       </div>
     ),
@@ -110,9 +110,9 @@ const txColumns: Column<WalletTransaction>[] = [
     key: "amount",
     header: "Amount",
     align: "right",
-    cell: (t) => <span className={cx("font-bold tnum", t.amount > 0 && "text-ok")}>{signedPeso(t.amount)}</span>,
+    cell: (t) => <span className={cx("font-semibold", t.amount > 0 && "text-ok")}>{signedPeso(t.amount)}</span>,
   },
-  { key: "after", header: "Balance after", align: "right", cell: (t) => <span className="text-ink-2 tnum">{peso(t.balanceAfter, { cents: true })}</span> },
+  { key: "after", header: "Balance after", align: "right", cell: (t) => <span className="text-ink-2">{peso(t.balanceAfter, { cents: true })}</span> },
 ];
 
 function WalletDialog({ summary, onClose, onAdjusted }: { summary: AdminWallet; onClose: () => void; onAdjusted: () => void }) {
@@ -138,25 +138,25 @@ function WalletDialog({ summary, onClose, onAdjusted }: { summary: AdminWallet; 
   return (
     <Modal open onClose={() => !form.submitting && onClose()} title={`${summary.customerName}'s wallet`} description={summary.email} size="lg">
       <div className="space-y-6">
-        <p className="font-semiwide text-[2rem] font-bold leading-none">
+        <p className="font-semiwide text-[2rem] font-semibold leading-none">
           {peso(balance, { cents: true })}
           <span className="ml-2 align-middle text-sm font-normal text-ink-3">balance</span>
         </p>
 
         <form onSubmit={submit} noValidate className="space-y-3 rounded-[var(--radius-panel)] border border-rule p-4">
-          <h3 className="font-bold">Adjust the balance</h3>
+          <h3 className="font-semibold">Adjust the balance</h3>
           <p className="text-sm text-ink-2">For goodwill credits and corrections. The customer sees the reason in their wallet activity.</p>
           <FormError message={form.formError} />
           <div className="grid gap-4 sm:grid-cols-[auto_10rem_1fr] sm:items-start">
             <fieldset>
-              <legend className="mb-1.5 text-[0.8125rem] font-bold">Direction</legend>
+              <legend className="mb-1.5 text-[0.8125rem] font-semibold">Direction</legend>
               <div className="flex h-10 overflow-hidden rounded-[var(--radius-control)] border border-rule-strong">
                 {(["credit", "debit"] as const).map((d) => (
                   <label
                     key={d}
                     className={cx(
-                      "flex cursor-pointer items-center px-3.5 text-sm font-bold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue/30",
-                      v.direction === d ? "bg-ink text-white" : "bg-surface text-ink-2 hover:bg-paper",
+                      "flex cursor-pointer items-center px-3.5 text-sm font-semibold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue/30",
+                      v.direction === d ? "bg-ink text-paper" : "text-ink-2 hover:bg-ink/[0.06]",
                     )}
                   >
                     <input type="radio" name="direction" value={d} checked={v.direction === d} onChange={() => form.set("direction", d)} className="sr-only" />
@@ -176,7 +176,7 @@ function WalletDialog({ summary, onClose, onAdjusted }: { summary: AdminWallet; 
         </form>
 
         <section>
-          <h3 className="mb-2 font-bold">Activity</h3>
+          <h3 className="mb-2 font-semibold">Activity</h3>
           {wallet.error ? (
             <ErrorBlock message={wallet.error.message} onRetry={wallet.reload} />
           ) : !wallet.data ? (

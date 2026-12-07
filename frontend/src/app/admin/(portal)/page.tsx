@@ -61,7 +61,7 @@ export default function AdminDashboardPage() {
                 {attention.map((a) => (
                   <li key={a.href}>
                     {a.text}{" "}
-                    <Link href={a.href} className="font-bold text-blue hover:underline">
+                    <Link href={a.href} className="font-semibold text-blue hover:underline">
                       {a.link}
                     </Link>
                   </li>
@@ -142,13 +142,13 @@ export default function AdminDashboardPage() {
                 <ul className="divide-y divide-rule/70">
                   {d.upcomingDepartures.map((r) => (
                     <li key={r.id}>
-                      <Link href={`/admin/reservations/${r.id}`} className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-0.5 px-5 py-3 hover:bg-paper/70">
-                        <span className="font-bold">
+                      <Link href={`/admin/reservations/${r.id}`} className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-0.5 px-5 py-3 hover:bg-ink/[0.04]">
+                        <span className="font-semibold">
                           <span className="code">{r.origin.code}</span> to <span className="code">{r.destination.code}</span>
                           {r.tripType === "ROUND_TRIP" && <span className="font-normal text-ink-3"> and back</span>}
                         </span>
-                        <span className="code text-[0.8125rem] font-bold">{r.bookingRef}</span>
-                        <span className="text-[0.8125rem] text-ink-2 tnum">{dateTime(r.departAt)}</span>
+                        <span className="code text-[0.8125rem] font-semibold">{r.bookingRef}</span>
+                        <span className="text-[0.8125rem] text-ink-2">{dateTime(r.departAt)}</span>
                         <span className="text-right text-[0.8125rem] text-ink-3">
                           {r.aircraft.operatorName}, {r.paxCount} pax
                         </span>
@@ -195,29 +195,29 @@ const routeColumns: Column<RouteReportRow>[] = [
     key: "route",
     header: "Route",
     cell: (r) => (
-      <span className="font-bold">
+      <span className="font-semibold">
         <span className="code">{r.origin}</span> to <span className="code">{r.destination}</span>
       </span>
     ),
   },
-  { key: "bookings", header: "Bookings", align: "right", cell: (r) => <span className="tnum">{num(r.bookings)}</span> },
-  { key: "pax", header: "Passengers", align: "right", cell: (r) => <span className="tnum">{num(r.passengers)}</span> },
-  { key: "load", header: "Seats filled", align: "right", cell: (r) => <span className="tnum">{r.avgLoadFactorPercent}%</span> },
-  { key: "revenue", header: "Revenue", align: "right", cell: (r) => <span className="font-bold tnum">{peso(r.revenue)}</span> },
+  { key: "bookings", header: "Bookings", align: "right", cell: (r) => <span>{num(r.bookings)}</span> },
+  { key: "pax", header: "Passengers", align: "right", cell: (r) => <span>{num(r.passengers)}</span> },
+  { key: "load", header: "Seats filled", align: "right", cell: (r) => <span>{r.avgLoadFactorPercent}%</span> },
+  { key: "revenue", header: "Revenue", align: "right", cell: (r) => <span className="font-semibold">{peso(r.revenue)}</span> },
 ];
 
 const paymentColumns: Column<Payment>[] = [
   {
     key: "when",
     header: "When",
-    cell: (p) => <span className="whitespace-nowrap text-ink-2 tnum">{dateTime(p.paidAt ?? p.createdAt)}</span>,
+    cell: (p) => <span className="whitespace-nowrap text-ink-2">{dateTime(p.paidAt ?? p.createdAt)}</span>,
   },
   {
     key: "who",
     header: "Customer and purpose",
     cell: (p) => (
       <div>
-        <p className="font-bold">{p.customerName}</p>
+        <p className="font-semibold">{p.customerName}</p>
         <p className="text-[0.8125rem] text-ink-3">
           {paymentPurpose[p.purpose]}
           {p.bookingRef && (
@@ -231,6 +231,6 @@ const paymentColumns: Column<Payment>[] = [
       </div>
     ),
   },
-  { key: "amount", header: "Amount", align: "right", cell: (p) => <span className="font-bold tnum">{peso(p.amount)}</span> },
+  { key: "amount", header: "Amount", align: "right", cell: (p) => <span className="font-semibold">{peso(p.amount)}</span> },
   { key: "status", header: "Status", cell: (p) => <Badge tone={paymentStatus[p.status].tone}>{paymentStatus[p.status].label}</Badge> },
 ];

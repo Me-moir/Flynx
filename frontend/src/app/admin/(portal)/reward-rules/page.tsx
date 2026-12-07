@@ -35,11 +35,11 @@ export default function AdminRewardRulesPage() {
   };
 
   const columns: Column<RewardRule>[] = [
-    { key: "name", header: "Rule", cell: (r) => <span className="font-bold">{r.name}</span> },
-    { key: "earn", header: "Points per ₱100", align: "right", cell: (r) => <span className="tnum">{num(r.pointsPer100Php)}</span> },
-    { key: "value", header: "Point value", align: "right", cell: (r) => <span className="tnum">{peso(r.pesoValuePerPoint, { cents: true })}</span> },
-    { key: "min", header: "Smallest redemption", align: "right", cell: (r) => <span className="tnum">{num(r.minRedeemPoints)}</span> },
-    { key: "max", header: "Most of a fare", align: "right", cell: (r) => <span className="tnum">{r.maxRedeemPercent}%</span> },
+    { key: "name", header: "Rule", cell: (r) => <span className="font-semibold">{r.name}</span> },
+    { key: "earn", header: "Points per ₱100", align: "right", cell: (r) => <span>{num(r.pointsPer100Php)}</span> },
+    { key: "value", header: "Point value", align: "right", cell: (r) => <span>{peso(r.pesoValuePerPoint, { cents: true })}</span> },
+    { key: "min", header: "Smallest redemption", align: "right", cell: (r) => <span>{num(r.minRedeemPoints)}</span> },
+    { key: "max", header: "Most of a fare", align: "right", cell: (r) => <span>{r.maxRedeemPercent}%</span> },
     { key: "expiry", header: "Expiry", cell: (r) => (r.expiryMonths > 0 ? `${r.expiryMonths} months` : "Never") },
     { key: "status", header: "Status", cell: (r) => (r.isActive ? <Badge tone="ok">Active</Badge> : <Badge>Inactive</Badge>) },
     {
@@ -203,7 +203,7 @@ function RuleDialog({ rule, onClose, onSaved }: { rule: RewardRule | "new" | nul
         </div>
         {complete && (
           <div className="rounded-[var(--radius-control)] bg-blue-tint px-4 py-3">
-            <p className="text-[0.8125rem] font-bold">What customers get</p>
+            <p className="text-[0.8125rem] font-semibold">What customers get</p>
             <ul className="mt-1 list-disc space-y-1 pl-4 text-[0.8125rem] text-ink-2">
               {explain(preview as Parameters<typeof explain>[0]).map((line) => (
                 <li key={line}>{line}</li>

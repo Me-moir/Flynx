@@ -97,12 +97,12 @@ export default function AdminAuditLogsPage() {
       header: "Who",
       cell: (l) => (
         <div>
-          <p className={l.userId ? "font-bold" : "text-ink-3"}>{l.userName ?? "System"}</p>
+          <p className={l.userId ? "font-semibold" : "text-ink-3"}>{l.userName ?? "System"}</p>
           {l.ipAddress && <p className="text-[0.75rem] text-ink-3">{l.ipAddress}</p>}
         </div>
       ),
     },
-    { key: "action", header: "What happened", cell: (l) => <span className="font-bold">{humanAction(l.action)}</span> },
+    { key: "action", header: "What happened", cell: (l) => <span className="font-semibold">{humanAction(l.action)}</span> },
     {
       key: "record",
       header: "Record",

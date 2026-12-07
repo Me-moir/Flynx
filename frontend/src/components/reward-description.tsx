@@ -10,7 +10,7 @@ export function RewardDescription({ reward: r, href, fallback }: { reward: Rewar
   const text = r.description ?? fallback ?? "";
   if (!r.reservationId || !r.bookingRef) return <>{text}</>;
   const link = (key: string) => (
-    <Link key={key} href={href(r.reservationId!)} className="code font-bold text-blue hover:underline">
+    <Link key={key} href={href(r.reservationId!)} className="code font-semibold text-blue hover:underline">
       {r.bookingRef}
     </Link>
   );

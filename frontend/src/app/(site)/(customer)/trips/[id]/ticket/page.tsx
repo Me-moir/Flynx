@@ -20,7 +20,7 @@ export default function TicketPage() {
   useEffect(() => {
     if (!ref) return;
     let active = true;
-    QRCode.toDataURL(`${window.location.origin}/verify/${ref}`, { margin: 1, width: 320, color: { dark: "#13284b", light: "#ffffff" } }).then((url) => {
+    QRCode.toDataURL(`${window.location.origin}/verify/${ref}`, { margin: 1, width: 320, color: { dark: "#1f2022", light: "#ffffff" } }).then((url) => {
       if (active) setQr(url);
     });
     return () => {
@@ -67,12 +67,13 @@ export default function TicketPage() {
       </div>
 
       {/* The boarding pass: main section and a tear-off stub with the QR code */}
-      <article className="print-plain grid overflow-hidden rounded-panel border border-rule bg-surface md:grid-cols-[1fr_15rem]">
-        <div className="p-6 sm:p-8">
+      <article className="glass print-plain relative grid overflow-hidden rounded-[30px] md:grid-cols-[1fr_15rem]">
+        <span aria-hidden className="absolute inset-x-0 top-0 h-1.5 bg-[linear-gradient(90deg,#8ee6b8,var(--accent)_45%,#58595b)] md:col-span-2" />
+        <div className="p-6 pt-8 sm:p-8 sm:pt-10">
           <header className="flex items-center justify-between gap-4 border-b border-rule pb-4">
             <span className="flex items-center gap-2">
               <BrandMark className="size-7 text-ink" />
-              <span className="font-wide text-lg font-black">FLYNX</span>
+              <span className="font-wide text-lg font-[400]">FLYNX</span>
               <span className="ml-2 text-sm text-ink-3">E-ticket and itinerary</span>
             </span>
             <Badge tone={reservationStatus[r.status].tone}>{reservationStatus[r.status].label}</Badge>
@@ -85,33 +86,33 @@ export default function TicketPage() {
               </p>
               <div className="grid grid-cols-[auto_1fr_auto] items-end gap-4">
                 <div>
-                  <p className="font-wide text-[2.75rem] font-black leading-none">{leg.from.code}</p>
+                  <p className="font-wide text-[2.75rem] font-[400] leading-none">{leg.from.code}</p>
                   <p className="mt-1 text-sm text-ink-2">{leg.from.city}</p>
                 </div>
-                <svg viewBox="0 0 200 20" preserveAspectRatio="none" className="mb-6 h-5 w-full text-magenta" aria-hidden>
+                <svg viewBox="0 0 200 20" preserveAspectRatio="none" className="mb-6 h-5 w-full text-accent" aria-hidden>
                   <path d="M4 16 Q100 -6 196 16" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="5 6" vectorEffect="non-scaling-stroke" />
                 </svg>
                 <div className="text-right">
-                  <p className="font-wide text-[2.75rem] font-black leading-none">{leg.to.code}</p>
+                  <p className="font-wide text-[2.75rem] font-[400] leading-none">{leg.to.code}</p>
                   <p className="mt-1 text-sm text-ink-2">{leg.to.city}</p>
                 </div>
               </div>
               <dl className="mt-5 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
                 <div>
                   <dt className="text-[0.75rem] text-ink-3">Departs</dt>
-                  <dd className="code text-lg tnum">{time(leg.depart)}</dd>
+                  <dd className="code text-lg">{time(leg.depart)}</dd>
                 </div>
                 <div>
                   <dt className="text-[0.75rem] text-ink-3">Arrives (est.)</dt>
-                  <dd className="code text-lg tnum">{time(leg.arrive)}</dd>
+                  <dd className="code text-lg">{time(leg.arrive)}</dd>
                 </div>
                 <div>
                   <dt className="text-[0.75rem] text-ink-3">Flight time</dt>
-                  <dd className="font-bold">{duration(r.estFlightMinutes)}</dd>
+                  <dd className="font-semibold">{duration(r.estFlightMinutes)}</dd>
                 </div>
                 <div>
                   <dt className="text-[0.75rem] text-ink-3">Report by</dt>
-                  <dd className="code text-lg tnum">{time(new Date(new Date(leg.depart).getTime() - 30 * 60_000))}</dd>
+                  <dd className="code text-lg">{time(new Date(new Date(leg.depart).getTime() - 30 * 60_000))}</dd>
                 </div>
               </dl>
             </section>
@@ -119,8 +120,8 @@ export default function TicketPage() {
 
           <div className="grid gap-6 border-t border-rule pt-6 text-sm sm:grid-cols-2">
             <div>
-              <h2 className="text-[0.75rem] font-bold text-ink-3">Aircraft and operator</h2>
-              <p className="mt-1 font-bold">
+              <h2 className="text-[0.75rem] font-semibold text-ink-3">Aircraft and operator</h2>
+              <p className="mt-1 font-semibold">
                 {r.aircraft.model}, <span className="code">{r.aircraft.registrationNo}</span>
               </p>
               <p className="text-ink-2">
@@ -132,11 +133,11 @@ export default function TicketPage() {
               )}
             </div>
             <div>
-              <h2 className="text-[0.75rem] font-bold text-ink-3">Passengers</h2>
+              <h2 className="text-[0.75rem] font-semibold text-ink-3">Passengers</h2>
               <ol className="mt-1 space-y-0.5">
                 {r.passengers.map((p, i) => (
                   <li key={p.id}>
-                    {i + 1}. <span className="font-bold">{p.fullName}</span>
+                    {i + 1}. <span className="font-semibold">{p.fullName}</span>
                     {p.birthDate && <span className="text-ink-3">, born {plainDate(p.birthDate)}</span>}
                   </li>
                 ))}
@@ -150,19 +151,19 @@ export default function TicketPage() {
         </div>
 
         {/* Tear-off stub */}
-        <aside className="relative flex flex-col items-center justify-center gap-3 border-t-2 border-dashed border-rule-strong bg-paper px-6 py-8 text-center md:border-l-2 md:border-t-0">
-          <span className="absolute -left-3 -top-3 hidden size-6 rounded-full border border-rule bg-paper md:block" aria-hidden />
-          <span className="absolute -bottom-3 -left-3 hidden size-6 rounded-full border border-rule bg-paper md:block" aria-hidden />
+        <aside className="relative flex flex-col items-center justify-center gap-3 border-t-2 border-dashed border-rule-strong bg-ink/[0.035] px-6 py-8 text-center md:border-l-2 md:border-t-0">
+          <span className="absolute -left-3 -top-3 hidden size-6 rounded-full bg-paper md:block" aria-hidden />
+          <span className="absolute -bottom-3 -left-3 hidden size-6 rounded-full bg-paper md:block" aria-hidden />
           <p className="text-[0.75rem] text-ink-3">Booking reference</p>
-          <p className="code font-wide text-[2rem] font-black leading-none tracking-[0.12em]">{r.bookingRef}</p>
+          <p className="code font-wide text-[2rem] font-[400] leading-none tracking-[0.12em]">{r.bookingRef}</p>
           {qr ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={qr} alt={`QR code for booking ${r.bookingRef}`} className="size-44 rounded border border-rule bg-white p-1" />
+            <img src={qr} alt={`QR code for booking ${r.bookingRef}`} className="size-44 rounded-[14px] bg-white p-2" />
           ) : (
-            <span className="size-44 animate-pulse rounded bg-ink/[0.06]" aria-hidden />
+            <span className="skeleton size-44 rounded-[14px]" aria-hidden />
           )}
           <p className="text-[0.75rem] text-ink-3">Scan at the terminal to check this booking</p>
-          <p className="text-sm font-bold">
+          <p className="text-sm font-semibold">
             {r.paxCount} {r.paxCount === 1 ? "passenger" : "passengers"}
           </p>
         </aside>

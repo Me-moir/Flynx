@@ -5,8 +5,10 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { portalHome, portalLogin, safeNext, useAuth } from "@/lib/auth";
 import { userRole } from "@/lib/labels";
+import { PLACE_PHOTOS } from "@/lib/place-photos";
 import { authErrorMessage, getSupabase } from "@/lib/supabase";
 import type { MeResponse, UserRole } from "@/lib/types";
+import { DestinationPhoto } from "./destination-photo";
 import { Button, FormError, Notice, TextField } from "./ui";
 
 export type Portal = UserRole;
@@ -35,8 +37,8 @@ export function destinationAfterSignIn(me: MeResponse | null, portal: Portal, ne
 export function SupabaseNotConfigured() {
   return (
     <Notice tone="warn" title="Sign-in isn't set up yet">
-      Add your Supabase project URL and publishable key to <code className="font-bold">frontend/.env.local</code> (see the README), then restart{" "}
-      <code className="font-bold">npm run dev</code>.
+      Add your Supabase project URL and publishable key to <code className="font-semibold">frontend/.env.local</code> (see the README), then restart{" "}
+      <code className="font-semibold">npm run dev</code>.
     </Notice>
   );
 }
@@ -140,7 +142,7 @@ export function SignInForm({ portal, next, registerHref }: { portal: Portal; nex
           tone="info"
           title={`You're signed in with a ${userRole[wrongPortal].toLowerCase()} account`}
           action={
-            <Link href={portalHome[wrongPortal]} className="font-bold text-blue hover:underline">
+            <Link href={portalHome[wrongPortal]} className="font-semibold text-blue hover:underline">
               Open it
             </Link>
           }
@@ -165,7 +167,7 @@ export function SignInForm({ portal, next, registerHref }: { portal: Portal; nex
           onValue={setPassword}
           error={errors.password}
           hint={
-            <Link href="/forgot-password" className="font-bold text-blue hover:underline">
+            <Link href="/forgot-password" className="font-semibold text-blue hover:underline">
               Forgot your password?
             </Link>
           }
@@ -178,7 +180,7 @@ export function SignInForm({ portal, next, registerHref }: { portal: Portal; nex
       {registerHref && (
         <p className="text-center text-sm text-ink-2">
           New to FLYNX?{" "}
-          <Link href={registerHref} className="font-bold text-blue hover:underline">
+          <Link href={registerHref} className="font-semibold text-blue hover:underline">
             Create an account
           </Link>
         </p>
@@ -267,7 +269,7 @@ export function SignUpForm({ portal, next, signInHref }: { portal: Exclude<Porta
       </form>
       <p className="text-center text-sm text-ink-2">
         Already have an account?{" "}
-        <Link href={signInHref} className="font-bold text-blue hover:underline">
+        <Link href={signInHref} className="font-semibold text-blue hover:underline">
           Sign in
         </Link>
       </p>
@@ -277,12 +279,45 @@ export function SignUpForm({ portal, next, signInHref }: { portal: Exclude<Porta
 }
 
 /** Centered card used by the customer sign-in pages. */
-export function AuthCard({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
+/** The window beside the customer sign-in forms: one destination per page. */
+const authViews = {
+  ENI: "Bacuit Bay, El Nido, Palawan",
+  MPH: "White Beach, Boracay",
+  BAG: "The Benguet mountains from Baguio",
+} as const;
+
+export function AuthCard({
+  title,
+  description,
+  children,
+  view = "ENI",
+}: {
+  title: string;
+  description?: string;
+  children: React.ReactNode;
+  view?: keyof typeof authViews;
+}) {
   return (
-    <div className="mx-auto w-full max-w-[26rem] px-5 py-14 sm:py-20">
-      <h1 className="font-semiwide text-[1.85rem] font-extrabold leading-tight">{title}</h1>
-      {description && <p className="mt-2 text-ink-2">{description}</p>}
-      <div className="mt-8">{children}</div>
+    <div className="mx-auto grid w-full max-w-[29rem] items-center gap-16 px-4 py-10 sm:py-16 lg:max-w-[62rem] lg:grid-cols-[29rem_minmax(0,1fr)]">
+      <div className="glass rounded-[30px] px-6 py-8 sm:px-9 sm:py-10">
+        <h1 className="display-m sm:text-[2rem]">{title}</h1>
+        {description && <p className="mt-2.5 text-ink-2">{description}</p>}
+        <div className="mt-8">{children}</div>
+      </div>
+      <figure className="hidden lg:block">
+        <div className="mx-auto w-full max-w-[20rem] rounded-[46%/35%] bg-[linear-gradient(160deg,var(--glass-edge),transparent_60%)] p-[9px] shadow-[var(--shadow-float)] ring-1 ring-rule">
+          <DestinationPhoto code={view} sizes="320px" priority className="w-full" />
+        </div>
+        <figcaption className="mt-6 text-center text-sm text-ink-3">
+          {authViews[view]}
+          <span className="mt-1 block text-[0.75rem]">
+            Photo by{" "}
+            <Link href="/credits" className="underline decoration-rule underline-offset-2 hover:text-ink">
+              {PLACE_PHOTOS[view].author}, {PLACE_PHOTOS[view].license}
+            </Link>
+          </span>
+        </figcaption>
+      </figure>
     </div>
   );
 }

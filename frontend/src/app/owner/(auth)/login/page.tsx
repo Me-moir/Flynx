@@ -18,7 +18,7 @@ function OwnerLogin() {
   return (
     <>
       <PageTitle title="Operator sign-in" />
-      <h1 className="font-semiwide text-[1.85rem] font-extrabold leading-tight">Sign in to manage your fleet</h1>
+      <h1 className="display-m sm:text-[2rem]">Sign in to manage your fleet</h1>
       <p className="mt-2 text-ink-2">Aircraft, crew, bookings and live flights for aircraft owners and operators.</p>
       <div className="mt-8">
         <SignInForm portal="OWNER" next={next} registerHref="/owner/register" />

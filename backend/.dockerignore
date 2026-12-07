@@ -1,0 +1,6 @@
+# Keep build output and local secrets out of the image.
+**/bin/
+**/obj/
+**/appsettings.Local.json
+**/*.user
+.vs/

@@ -1,6 +1,7 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
+import { AircraftVisual } from "@/components/aircraft-visual";
 import { fareFromReservation, FareBreakdown } from "@/components/fare";
 import { PaymentForm } from "@/components/payment-form";
 import { RouteCodes } from "@/components/route";
@@ -82,13 +83,23 @@ export default function PayPage() {
             />
           </Panel>
           <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-            <Panel title="Your trip">
-              <RouteCodes origin={r.origin} destination={r.destination} departAt={r.departAt} arrivalAt={r.arrivalAt} roundTrip={r.tripType === "ROUND_TRIP"} />
-              <p className="mt-3 text-[0.8125rem] text-ink-2">
-                {dateTime(r.departAt)}. {r.aircraft.model}, {r.paxCount} {r.paxCount === 1 ? "passenger" : "passengers"}.
-              </p>
-              <FareBreakdown fare={fareFromReservation(r)} className="mt-4" totalLabel="To pay" />
-            </Panel>
+            <section className="glass overflow-hidden rounded-[28px]">
+              <div className="p-2">
+                <div className="relative aspect-[2.3/1] overflow-hidden rounded-[20px]">
+                  <AircraftVisual aircraft={r.aircraft} fit="slice" bank={-4} zoom={0.86} className="absolute inset-0 h-full w-full" />
+                </div>
+              </div>
+              <div className="px-5 pb-5 pt-3 sm:px-6">
+                <h2 className="font-semiwide text-[0.98rem] font-[620]">Your trip</h2>
+                <div className="mt-4">
+                  <RouteCodes origin={r.origin} destination={r.destination} departAt={r.departAt} arrivalAt={r.arrivalAt} roundTrip={r.tripType === "ROUND_TRIP"} />
+                </div>
+                <p className="mt-3 text-[0.8125rem] text-ink-2">
+                  {dateTime(r.departAt)}. {r.aircraft.model}, {r.paxCount} {r.paxCount === 1 ? "passenger" : "passengers"}.
+                </p>
+                <FareBreakdown fare={fareFromReservation(r)} className="mt-4" totalLabel="To pay" />
+              </div>
+            </section>
           </aside>
         </div>
       )}

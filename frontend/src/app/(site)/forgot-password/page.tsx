@@ -33,7 +33,7 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <AuthCard title="Reset your password" description="We'll email you a link to choose a new password. Accounts that use Google sign-in don't have a FLYNX password.">
+    <AuthCard view="BAG" title="Reset your password" description="We'll email you a link to choose a new password. Accounts that use Google sign-in don't have a FLYNX password.">
       <PageTitle title="Reset your password" />
       {!auth.configured ? (
         <SupabaseNotConfigured />
@@ -51,7 +51,7 @@ export default function ForgotPasswordPage() {
         </form>
       )}
       <p className="mt-6 text-center text-sm">
-        <Link href="/login" className="font-bold text-blue hover:underline">
+        <Link href="/login" className="font-semibold text-blue hover:underline">
           Back to sign in
         </Link>
       </p>

@@ -34,15 +34,15 @@ export default function AdminTiersPage() {
       header: "Tier",
       cell: (t) => (
         <div className="max-w-md">
-          <p className="font-bold">{t.name}</p>
+          <p className="font-semibold">{t.name}</p>
           {t.description && <p className="text-[0.8125rem] text-ink-3">{t.description}</p>}
         </div>
       ),
     },
-    { key: "fee", header: "Monthly fee", align: "right", cell: (t) => <span className="tnum">{t.monthlyFee > 0 ? peso(t.monthlyFee) : "Free"}</span> },
-    { key: "discount", header: "Fare discount", align: "right", cell: (t) => <span className="tnum">{t.discountPercent > 0 ? `${t.discountPercent}%` : "None"}</span> },
-    { key: "points", header: "Points", align: "right", cell: (t) => <span className="tnum">{t.pointsMultiplier}×</span> },
-    { key: "members", header: "Members", align: "right", cell: (t) => <span className="tnum">{num(t.memberCount)}</span> },
+    { key: "fee", header: "Monthly fee", align: "right", cell: (t) => <span>{t.monthlyFee > 0 ? peso(t.monthlyFee) : "Free"}</span> },
+    { key: "discount", header: "Fare discount", align: "right", cell: (t) => <span>{t.discountPercent > 0 ? `${t.discountPercent}%` : "None"}</span> },
+    { key: "points", header: "Points", align: "right", cell: (t) => <span>{t.pointsMultiplier}×</span> },
+    { key: "members", header: "Members", align: "right", cell: (t) => <span>{num(t.memberCount)}</span> },
     { key: "status", header: "Status", cell: (t) => (t.isActive ? <Badge tone="ok">On sale</Badge> : <Badge>Retired</Badge>) },
     {
       key: "actions",

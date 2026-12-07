@@ -55,13 +55,13 @@ export default function AdminAirportsPage() {
   const rows = all?.filter((a) => shown === "" || String(a.isActive) === shown);
 
   const columns: Column<Airport>[] = [
-    { key: "code", header: "Code", cell: (a) => <span className="code font-bold">{a.code}</span> },
+    { key: "code", header: "Code", cell: (a) => <span className="code font-semibold">{a.code}</span> },
     {
       key: "name",
       header: "Name",
       cell: (a) => (
         <div>
-          <p className="font-bold">{a.name}</p>
+          <p className="font-semibold">{a.name}</p>
           <p className="text-[0.8125rem] text-ink-3">
             {a.city}, {a.country}
           </p>
@@ -73,12 +73,12 @@ export default function AdminAirportsPage() {
       key: "position",
       header: "Position",
       cell: (a) => (
-        <span className="whitespace-nowrap text-[0.8125rem] text-ink-2 tnum">
+        <span className="whitespace-nowrap text-[0.8125rem] text-ink-2">
           {coord(a.latitude, "N", "S")}, {coord(a.longitude, "E", "W")}
         </span>
       ),
     },
-    { key: "based", header: "Aircraft based here", align: "right", cell: (a) => <span className="tnum">{a.basedAircraftCount}</span> },
+    { key: "based", header: "Aircraft based here", align: "right", cell: (a) => <span>{a.basedAircraftCount}</span> },
     { key: "status", header: "Status", cell: (a) => (a.isActive ? <Badge tone="ok">Bookable</Badge> : <Badge>Hidden</Badge>) },
     {
       key: "actions",

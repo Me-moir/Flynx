@@ -44,7 +44,7 @@ export default function AdminRewardsPage() {
 
   const columns: Column<Reward>[] = [
     { key: "date", header: "Date", cell: (r) => <span className="whitespace-nowrap text-ink-2">{dateTime(r.createdAt)}</span> },
-    { key: "customer", header: "Customer", cell: (r) => <span className="whitespace-nowrap font-bold">{r.customerName}</span> },
+    { key: "customer", header: "Customer", cell: (r) => <span className="whitespace-nowrap font-semibold">{r.customerName}</span> },
     {
       key: "entry",
       header: "Entry",
@@ -61,7 +61,7 @@ export default function AdminRewardsPage() {
       key: "points",
       header: "Points",
       align: "right",
-      cell: (r) => <span className={cx("font-bold tnum", r.points > 0 && "text-ok")}>{signedPoints(r.points)}</span>,
+      cell: (r) => <span className={cx("font-semibold", r.points > 0 && "text-ok")}>{signedPoints(r.points)}</span>,
     },
     {
       key: "expires",
@@ -117,7 +117,7 @@ export default function AdminRewardsPage() {
               setPage(1);
             }}
             placeholder="Customer, booking or description"
-            className="w-full sm:w-72"
+            className="w-full sm:w-80"
           />
           <FilterSelect
             label="Type"

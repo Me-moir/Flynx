@@ -2,7 +2,7 @@
 
 import { useParams, useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { AircraftGlyph } from "@/components/aircraft-glyph";
+import { AircraftVisual } from "@/components/aircraft-visual";
 import { ChartMap, airportPoint } from "@/components/chart-map";
 import { fareFromQuote, FareBreakdown } from "@/components/fare";
 import { AirportSelect, shortCity, toSearchParams, TripTypeToggle, type SearchValues } from "@/components/flight-search";
@@ -19,6 +19,7 @@ import {
   PageHeader,
   PageTitle,
   Panel,
+  Stepper,
   TextField,
 } from "@/components/ui";
 import { api, toApiError } from "@/lib/api";
@@ -62,24 +63,40 @@ export default function AircraftPage() {
         actions={a.isBookable ? <Badge tone="ok">Available to book</Badge> : <Badge tone="warn">Not bookable right now</Badge>}
       />
 
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_420px]">
-        <div className="space-y-8">
-          <div className="grid gap-8 sm:grid-cols-[180px_1fr] sm:items-start">
-            <AircraftGlyph category={a.category} className="size-40 text-ink sm:size-[180px]" title={`${categoryLabel[a.category]} silhouette`} />
-            <div>
-              {a.description && <p className="mb-5 max-w-prose text-ink-2">{a.description}</p>}
-              <Facts
-                items={[
-                  ["Seats", `${a.seatCapacity} passengers`],
-                  ["Cruise speed", `${a.cruiseSpeedKts} knots (${Math.round(a.cruiseSpeedKts * 1.852)} km/h)`],
-                  ["Range", `${a.rangeNm.toLocaleString("en-PH")} nautical miles (${Math.round(a.rangeNm * 1.852).toLocaleString("en-PH")} km)`],
-                  ["Hourly rate", `${peso(a.hourlyRate)} per flight hour`],
-                  ["Home base", `${a.homeAirport.code}, ${a.homeAirport.name}`],
-                  ["Year built", a.yearBuilt ?? "Not listed"],
-                  ["Flights with FLYNX", a.completedFlights],
-                ]}
-              />
+      <div className="glass overflow-hidden rounded-[32px] p-2">
+        <div className="relative aspect-[2/1] overflow-hidden rounded-[26px] sm:aspect-[2.6/1]">
+          <AircraftVisual aircraft={a} fit="slice" bank={-4} zoom={0.8} className="absolute inset-0 h-full w-full" />
+          <span className="glass-on-art absolute left-4 top-4 rounded-full px-3 py-1 text-[0.8125rem] font-[560]">{categoryLabel[a.category]}</span>
+        </div>
+        <dl className="grid grid-cols-2 sm:grid-cols-4">
+          {(
+            [
+              ["Seats", `${a.seatCapacity}`, "passengers"],
+              ["Cruise", `${a.cruiseSpeedKts} kt`, `${Math.round(a.cruiseSpeedKts * 1.852).toLocaleString("en-PH")} km/h`],
+              ["Range", `${a.rangeNm.toLocaleString("en-PH")} nm`, `${Math.round(a.rangeNm * 1.852).toLocaleString("en-PH")} km`],
+              ["Per flight hour", peso(a.hourlyRate), "for the whole aircraft"],
+            ] as const
+          ).map(([k, v, sub]) => (
+            <div key={k} className="px-5 pb-4 pt-5">
+              <dt className="text-[0.8125rem] text-ink-3">{k}</dt>
+              <dd className="mt-1 font-semiwide text-[1.35rem] font-[560] leading-tight">{v}</dd>
+              <dd className="text-[0.78rem] text-ink-3">{sub}</dd>
             </div>
+          ))}
+        </dl>
+      </div>
+
+      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_420px]">
+        <div className="space-y-8">
+          <div>
+            {a.description && <p className="mb-6 max-w-prose text-[1.0625rem] leading-relaxed text-ink-2">{a.description}</p>}
+            <Facts
+              items={[
+                ["Home base", `${a.homeAirport.code}, ${a.homeAirport.name}`],
+                ["Year built", a.yearBuilt ?? "Not listed"],
+                ["Flights with FLYNX", a.completedFlights],
+              ]}
+            />
           </div>
 
           {!a.isBookable && a.bookabilityIssues.length > 0 && (
@@ -93,14 +110,14 @@ export default function AircraftPage() {
           )}
 
           <div className="grid gap-8 md:grid-cols-2">
-            <section>
-              <h2 className="border-b border-rule pb-2 font-bold">Crew</h2>
+            <section className="glass rounded-[24px] px-5 pb-4 pt-5">
+              <h2 className="font-semiwide font-[600]">Crew</h2>
               {a.crew.length === 0 ? (
                 <p className="mt-3 text-sm text-ink-3">No crew listed yet.</p>
               ) : (
                 <ul className="mt-1 text-sm">
                   {a.crew.map((c) => (
-                    <li key={`${c.name}-${c.role}`} className="flex justify-between gap-3 border-b border-rule/70 py-2">
+                    <li key={`${c.name}-${c.role}`} className="flex justify-between gap-3 border-b border-rule py-2.5 last:border-0">
                       <span>{c.name}</span>
                       <span className="text-ink-3">{crewRole[c.role]}</span>
                     </li>
@@ -108,14 +125,14 @@ export default function AircraftPage() {
                 </ul>
               )}
             </section>
-            <section>
-              <h2 className="border-b border-rule pb-2 font-bold">Already booked</h2>
+            <section className="glass rounded-[24px] px-5 pb-4 pt-5">
+              <h2 className="font-semiwide font-[600]">Already booked</h2>
               {a.blockedWindows.length === 0 ? (
                 <p className="mt-3 text-sm text-ink-3">Nothing booked in the next 90 days.</p>
               ) : (
                 <ul className="mt-1 text-sm">
                   {a.blockedWindows.slice(0, 8).map((w) => (
-                    <li key={w.from} className="border-b border-rule/70 py-2 tnum">
+                    <li key={w.from} className="border-b border-rule py-2.5 last:border-0">
                       {dateTime(w.from)} to {dateTime(w.to)}
                     </li>
                   ))}
@@ -125,7 +142,7 @@ export default function AircraftPage() {
             </section>
           </div>
 
-          <figure className="overflow-hidden rounded-[var(--radius-panel)] border border-rule bg-surface">
+          <figure className="glass overflow-hidden rounded-[28px]">
             <ChartMap
               airports={[airportPoint(home, { emphasis: true })]}
               fit={[[Number(home.longitude), Number(home.latitude)]]}
@@ -224,7 +241,7 @@ function QuoteBox({ aircraft, airports }: { aircraft: AircraftDetail; airports: 
         {v.trip === "ROUND_TRIP" && (
           <TextField label="Return (Philippine time)" type="datetime-local" value={v.ret} onValue={(x) => set("ret", x)} error={errors.returnAt} />
         )}
-        <TextField label="Passengers" type="number" min={1} max={aircraft.seatCapacity} value={v.pax} onValue={(x) => set("pax", x)} error={errors.paxCount} />
+        <Stepper label="Passengers" min={1} max={aircraft.seatCapacity} value={v.pax} onValue={(x) => set("pax", x)} error={errors.paxCount} />
         <CheckboxField label="Add trip insurance" description="₱1,500 per passenger, per flight leg" checked={v.insured} onChange={(c) => set("insured", c)} />
         <Button type="submit" variant="secondary" loading={busy} className="w-full">
           Get the fare

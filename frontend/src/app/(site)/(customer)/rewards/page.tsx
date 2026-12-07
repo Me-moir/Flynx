@@ -11,7 +11,7 @@ import { rewardType } from "@/lib/labels";
 import type { Reward, RewardSummary } from "@/lib/types";
 
 const columns: Column<Reward>[] = [
-  { key: "date", header: "Date", cell: (r) => <span className="whitespace-nowrap tnum">{dateTime(r.createdAt)}</span> },
+  { key: "date", header: "Date", cell: (r) => <span className="whitespace-nowrap">{dateTime(r.createdAt)}</span> },
   {
     key: "what",
     header: "Details",
@@ -30,7 +30,7 @@ const columns: Column<Reward>[] = [
     header: "Points",
     align: "right",
     cell: (r) => (
-      <span className={cx("whitespace-nowrap font-bold tnum", r.points > 0 ? "text-ok" : "text-ink")}>
+      <span className={cx("whitespace-nowrap font-semibold", r.points > 0 ? "text-ok" : "text-ink")}>
         {r.points > 0 ? "+" : r.points < 0 ? "−" : ""}
         {num(Math.abs(r.points))}
       </span>
@@ -112,14 +112,14 @@ export default function RewardsPage() {
                     <div className="flex items-center justify-between gap-3 text-sm">
                       <button
                         type="button"
-                        className="font-bold text-blue hover:underline disabled:text-ink-3 disabled:no-underline"
+                        className="font-semibold text-blue hover:underline disabled:text-ink-3 disabled:no-underline"
                         disabled={s.balance === 0}
                         onClick={() => form.set("points", String(s.balance))}
                       >
                         Use all {num(s.balance)}
                       </button>
                       <span className="text-ink-2">
-                        You get <span className="font-bold tnum text-ink">{peso(points * rule.pesoValuePerPoint)}</span>
+                        You get <span className="font-semibold text-ink">{peso(points * rule.pesoValuePerPoint)}</span>
                       </span>
                     </div>
                     <Button type="submit" className="w-full" loading={form.submitting} disabled={s.balance < rule.minRedeemPoints}>

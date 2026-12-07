@@ -1,10 +1,10 @@
 "use client";
 
-import { ArrowLeftRight, Search } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { ArrowLeftRight, Check, ChevronDown, Search } from "lucide-react";
+import { useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { defaultDeparture } from "@/lib/format";
 import type { Airport, AirportSummary } from "@/lib/types";
-import { Button, CheckboxField, FieldShell, TextField, cx } from "./ui";
+import { Button, CheckboxField, FieldShell, Segmented, Stepper, TextField, controlClass, controlState, cx } from "./ui";
 
 export interface SearchValues {
   from: string;
@@ -45,7 +45,18 @@ export function toSearchParams(v: SearchValues): URLSearchParams {
 
 export const shortCity = (city: string) => city.split(",")[0];
 
-/** Airport picker grouped like a departures board: airports first, then city heliports. */
+const byCity = (a: AirportSummary, b: AirportSummary) => a.city.localeCompare(b.city);
+
+function matches(a: AirportSummary, q: string) {
+  if (!q) return true;
+  const s = q.trim().toLowerCase();
+  return a.code.toLowerCase().startsWith(s) || a.city.toLowerCase().includes(s) || a.name.toLowerCase().includes(s);
+}
+
+/**
+ * Airport picker: type a code, city or airport name, or browse airports first and then city heliports.
+ * Built as an ARIA combobox so it works with a keyboard and screen readers.
+ */
 export function AirportSelect({
   label,
   value,
@@ -54,6 +65,7 @@ export function AirportSelect({
   error,
   placeholder = "Choose",
   hint,
+  className,
 }: {
   label: string;
   value: string;
@@ -62,78 +74,161 @@ export function AirportSelect({
   error?: string;
   placeholder?: string;
   hint?: string;
+  className?: string;
 }) {
-  const byCity = (a: AirportSummary, b: AirportSummary) => a.city.localeCompare(b.city);
-  const fields = airports.filter((a) => a.type === "AIRPORT").sort(byCity);
-  const pads = airports.filter((a) => a.type === "HELIPORT").sort(byCity);
+  const listId = useId();
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [cursor, setCursor] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const selected = airports.find((a) => a.id === value);
+
+  const { options, firstPad } = useMemo(() => {
+    const fields = airports.filter((a) => a.type === "AIRPORT" && matches(a, query)).sort(byCity);
+    const pads = airports.filter((a) => a.type === "HELIPORT" && matches(a, query)).sort(byCity);
+    return { options: [...fields, ...pads], firstPad: pads.length ? fields.length : -1 };
+  }, [airports, query]);
+
+  const show = (o: boolean) => {
+    setOpen(o);
+    if (o) {
+      const i = options.findIndex((a) => a.id === value);
+      setCursor(i >= 0 ? i : 0);
+    } else setQuery("");
+  };
+
+  const choose = (a: AirportSummary) => {
+    onValue(a.id);
+    setOpen(false);
+    setQuery("");
+  };
+
+  const move = (to: number) => {
+    const next = Math.max(0, Math.min(options.length - 1, to));
+    setCursor(next);
+    listRef.current?.querySelector(`[data-index="${next}"]`)?.scrollIntoView({ block: "nearest" });
+  };
+
+  const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (!open) show(true);
+      else move(cursor + 1);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (open) move(cursor - 1);
+    } else if (e.key === "Home" && open) {
+      e.preventDefault();
+      move(0);
+    } else if (e.key === "End" && open) {
+      e.preventDefault();
+      move(options.length - 1);
+    } else if (e.key === "Enter") {
+      if (open && options[cursor]) {
+        e.preventDefault();
+        choose(options[cursor]);
+      }
+    } else if (e.key === "Escape") {
+      if (open) {
+        e.preventDefault();
+        show(false);
+      }
+    } else if (e.key === "Tab" && open) {
+      show(false);
+    }
+  };
+
   return (
-    <FieldShell label={label} error={error} hint={hint}>
+    <FieldShell label={label} error={error} hint={hint} className={className}>
       {({ id, describedBy, invalid }) => (
-        <select
-          id={id}
-          value={value}
-          onChange={(e) => onValue(e.target.value)}
-          aria-describedby={describedBy}
-          aria-invalid={invalid || undefined}
-          className={cx(
-            "h-10 w-full appearance-none rounded-[var(--radius-control)] border bg-surface bg-[length:16px] bg-[right_0.6rem_center] bg-no-repeat pl-3 pr-9 text-[0.9375rem] hover:border-ink-3 focus:outline-none focus:ring-2",
-            invalid ? "border-danger focus:ring-danger/20" : "border-rule-strong focus:border-blue focus:ring-blue/25",
-            !value && "text-ink-3",
-          )}
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f7089' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
+        <div
+          className="relative"
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node)) show(false);
           }}
         >
-          <option value="">{placeholder}</option>
-          <optgroup label="Airports">
-            {fields.map((a) => (
-              <option key={a.id} value={a.id} className="text-ink">
-                {a.code}
-                {" "}
-                {shortCity(a.city)}
-              </option>
-            ))}
-          </optgroup>
-          {pads.length > 0 && (
-            <optgroup label="Heliports (helicopters only)">
-              {pads.map((a) => (
-                <option key={a.id} value={a.id} className="text-ink">
-                  {a.code}
-                  {" "}
-                  {a.name}
-                </option>
+          <div className={cx(controlClass, controlState(invalid), "flex h-11 w-full items-center gap-2.5 pl-3.5 pr-2.5 focus-within:ring-4", invalid ? "focus-within:ring-danger/15" : "focus-within:border-blue/70 focus-within:ring-blue/15")}>
+            {selected && !open && <span className="code shrink-0 text-[0.95rem] text-ink">{selected.code}</span>}
+            <input
+              ref={inputRef}
+              id={id}
+              role="combobox"
+              aria-expanded={open}
+              aria-controls={listId}
+              aria-autocomplete="list"
+              aria-activedescendant={open && options[cursor] ? `${listId}-${options[cursor].id}` : undefined}
+              aria-describedby={describedBy}
+              aria-invalid={invalid || undefined}
+              autoComplete="off"
+              spellCheck={false}
+              placeholder={selected ? undefined : placeholder}
+              value={open ? query : selected ? (selected.type === "HELIPORT" ? selected.name : shortCity(selected.city)) : ""}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setCursor(0);
+                if (!open) setOpen(true);
+              }}
+              onClick={() => !open && show(true)}
+              onKeyDown={onKey}
+              className="w-full min-w-0 truncate bg-transparent text-[0.9375rem] placeholder:text-ink-3/80 focus:outline-none"
+            />
+            <ChevronDown className={cx("size-4 shrink-0 text-ink-3 transition-transform duration-200", open && "rotate-180")} aria-hidden />
+          </div>
+          {open && (
+            <ul
+              ref={listRef}
+              id={listId}
+              role="listbox"
+              aria-label={label}
+              className="glass-raised pop-in absolute inset-x-0 top-[calc(100%+6px)] z-30 max-h-80 min-w-68 overflow-y-auto overscroll-contain rounded-[18px] p-1.5"
+            >
+              {options.length === 0 && <li className="px-3 py-3 text-sm text-ink-3">No airport or heliport matches “{query}”.</li>}
+              {options.map((a, i) => (
+                <li key={a.id} role="presentation">
+                  {i === 0 && firstPad !== 0 && <p className="px-3 pb-1 pt-2 text-[0.75rem] font-[560] text-ink-3">Airports</p>}
+                  {i === firstPad && <p className="mt-1 border-t border-rule px-3 pb-1 pt-2.5 text-[0.75rem] font-[560] text-ink-3">Heliports, helicopters only</p>}
+                  <div
+                    id={`${listId}-${a.id}`}
+                    role="option"
+                    aria-selected={a.id === value}
+                    data-index={i}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => choose(a)}
+                    onMouseMove={() => cursor !== i && setCursor(i)}
+                    className={cx("flex cursor-pointer items-center gap-3 rounded-[12px] px-3 py-2", i === cursor && "bg-ink/[0.07]")}
+                  >
+                    <span className="code w-11 shrink-0 text-[0.9rem]">{a.code}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[0.9rem] text-ink">{a.type === "HELIPORT" ? a.name : shortCity(a.city)}</span>
+                      <span className="block truncate text-[0.78rem] text-ink-3">{a.type === "HELIPORT" ? a.city : a.name}</span>
+                    </span>
+                    {a.id === value && <Check className="size-4 shrink-0 text-blue" aria-hidden />}
+                  </div>
+                </li>
               ))}
-            </optgroup>
+            </ul>
           )}
-        </select>
+        </div>
       )}
     </FieldShell>
   );
 }
 
-export function TripTypeToggle({ value, onValue }: { value: SearchValues["trip"]; onValue: (v: SearchValues["trip"]) => void }) {
-  const items: { value: SearchValues["trip"]; label: string }[] = [
-    { value: "ONE_WAY", label: "One way" },
-    { value: "ROUND_TRIP", label: "Round trip" },
-  ];
+export function TripTypeToggle({ value, onValue, onArt }: { value: SearchValues["trip"]; onValue: (v: SearchValues["trip"]) => void; onArt?: boolean }) {
   return (
     <fieldset className="flex flex-col gap-1.5">
-      <legend className="mb-1.5 text-[0.8125rem] font-bold">Trip</legend>
-      <div className="inline-flex h-10 rounded-[var(--radius-control)] border border-rule-strong bg-surface p-0.5">
-        {items.map((item) => (
-          <label
-            key={item.value}
-            className={cx(
-              "flex flex-1 cursor-pointer items-center justify-center whitespace-nowrap rounded-[4px] px-3 text-sm font-bold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-blue",
-              value === item.value ? "bg-ink text-white" : "text-ink-2 hover:text-ink",
-            )}
-          >
-            <input type="radio" name="trip" value={item.value} checked={value === item.value} onChange={() => onValue(item.value)} className="sr-only" />
-            {item.label}
-          </label>
-        ))}
-      </div>
+      <legend className={cx("mb-1.5 text-[0.8125rem] font-medium", onArt ? "text-white/75" : "text-ink-2")}>Trip</legend>
+      <Segmented
+        label="Trip"
+        value={value}
+        onChange={onValue}
+        onArt={onArt}
+        options={[
+          { value: "ONE_WAY", label: "One way" },
+          { value: "ROUND_TRIP", label: "Round trip" },
+        ]}
+      />
     </fieldset>
   );
 }
@@ -158,6 +253,7 @@ export function FlightSearchForm({
 }) {
   const [v, setV] = useState<SearchValues>(initial);
   const set = <K extends keyof SearchValues>(key: K, value: SearchValues[K]) => setV((prev) => ({ ...prev, [key]: value }));
+  const bar = layout === "bar";
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -167,64 +263,46 @@ export function FlightSearchForm({
   const swap = () => setV((prev) => ({ ...prev, from: prev.to, to: prev.from }));
 
   return (
-    <form onSubmit={submit} noValidate className={cx("grid gap-4", layout === "bar" ? "md:grid-cols-6 md:items-start" : "sm:grid-cols-2")}>
-      <div className={cx(layout === "bar" ? "md:col-span-2" : "sm:col-span-2", "grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-start")}>
-        <AirportSelect label="From" value={v.from} onValue={(x) => set("from", x)} airports={airports} error={errors.originAirportId} placeholder="Departure airport" />
-        <button
-          type="button"
-          onClick={swap}
-          className="self-center justify-self-start rounded-full border border-rule-strong bg-surface p-2 text-ink-2 hover:border-ink-3 hover:text-ink sm:mt-7"
-          aria-label="Swap departure and destination"
-          title="Swap"
-        >
-          <ArrowLeftRight className="size-3.5" aria-hidden />
-        </button>
-        <AirportSelect label="To" value={v.to} onValue={(x) => set("to", x)} airports={airports} error={errors.destAirportId} placeholder="Destination" />
+    <form onSubmit={submit} noValidate className="grid gap-4">
+      <div className={cx("grid gap-4", bar ? "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)]" : "")}>
+        <div className="relative grid gap-3 sm:grid-cols-2">
+          <AirportSelect label="From" value={v.from} onValue={(x) => set("from", x)} airports={airports} error={errors.originAirportId} placeholder="Departure airport" />
+          <AirportSelect label="To" value={v.to} onValue={(x) => set("to", x)} airports={airports} error={errors.destAirportId} placeholder="Destination" />
+          <button
+            type="button"
+            onClick={swap}
+            className="glass-raised absolute left-1/2 top-[2.05rem] z-10 hidden size-8 -translate-x-1/2 place-items-center rounded-full text-ink-2 transition-[color,transform] duration-300 hover:rotate-180 hover:text-ink sm:grid"
+            aria-label="Swap departure and destination"
+            title="Swap"
+          >
+            <ArrowLeftRight className="size-3.5" aria-hidden />
+          </button>
+        </div>
+        <div className={cx("grid gap-3", v.trip === "ROUND_TRIP" ? "sm:grid-cols-[auto_1fr_1fr]" : "sm:grid-cols-[auto_1fr]")}>
+          <TripTypeToggle value={v.trip} onValue={(x) => set("trip", x)} />
+          <TextField label="Departure (Philippine time)" type="datetime-local" value={v.depart} onValue={(x) => set("depart", x)} error={errors.departAt} />
+          {v.trip === "ROUND_TRIP" && (
+            <TextField className="pop-in" label="Return (Philippine time)" type="datetime-local" value={v.ret} onValue={(x) => set("ret", x)} error={errors.returnAt} />
+          )}
+        </div>
       </div>
-      <div className={cx(layout === "bar" ? "md:col-span-2" : "sm:col-span-2", "grid gap-3 sm:grid-cols-[auto_1fr]")}>
-        <TripTypeToggle value={v.trip} onValue={(x) => set("trip", x)} />
-        <TextField
-          label="Departure (Philippine time)"
-          type="datetime-local"
-          value={v.depart}
-          onValue={(x) => set("depart", x)}
-          error={errors.departAt}
-        />
-      </div>
-      {v.trip === "ROUND_TRIP" && (
-        <TextField
-          className={layout === "bar" ? "md:col-span-2" : ""}
-          label="Return (Philippine time)"
-          type="datetime-local"
-          value={v.ret}
-          onValue={(x) => set("ret", x)}
-          error={errors.returnAt}
-        />
-      )}
-      <TextField
-        label="Passengers"
-        type="number"
-        inputMode="numeric"
-        min={1}
-        max={50}
-        value={v.pax}
-        onValue={(x) => set("pax", x)}
-        error={errors.paxCount}
-        className={layout === "bar" ? "md:col-span-1" : ""}
-      />
-      <div className={cx("flex flex-col justify-end gap-3", layout === "bar" ? "md:col-span-1 md:pt-6" : "sm:col-span-2 sm:flex-row sm:items-center sm:justify-between")}>
-        {layout === "stacked" && (
-          <CheckboxField
-            label="Add trip insurance"
-            description="₱1,500 per passenger, per flight leg"
-            checked={v.insured}
-            onChange={(c) => set("insured", c)}
-          />
+      <div className={cx("grid items-end gap-4", bar ? "sm:grid-cols-[11rem_1fr_auto]" : "sm:grid-cols-[11rem_1fr]")}>
+        <Stepper label="Passengers" value={v.pax} onValue={(x) => set("pax", x)} min={1} max={50} error={errors.paxCount} />
+        <div className={cx("flex flex-col gap-4 sm:flex-row sm:items-center", bar ? "sm:pb-2.5" : "sm:justify-between sm:pb-0.5")}>
+          <CheckboxField label="Add trip insurance" description="₱1,500 per passenger, per flight leg" checked={v.insured} onChange={(c) => set("insured", c)} />
+          {!bar && (
+            <Button type="submit" size="lg" loading={busy} className="sm:min-w-44">
+              <Search className="size-4" aria-hidden />
+              Find aircraft
+            </Button>
+          )}
+        </div>
+        {bar && (
+          <Button type="submit" size="lg" loading={busy} className="w-full sm:w-auto sm:min-w-44">
+            <Search className="size-4" aria-hidden />
+            Find aircraft
+          </Button>
         )}
-        <Button type="submit" size="lg" loading={busy} className={layout === "bar" ? "w-full" : "sm:min-w-48"}>
-          <Search className="size-4" aria-hidden />
-          Find aircraft
-        </Button>
       </div>
     </form>
   );

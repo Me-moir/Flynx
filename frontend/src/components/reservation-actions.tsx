@@ -77,15 +77,15 @@ export function CancelReservationButton({
             <FormError message={formError} />
             <p className="text-sm text-ink-2">{preview.message}</p>
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-control)] border border-rule bg-rule text-sm">
-              <div className="bg-surface px-3 py-2.5">
+              <div className="bg-surface-solid px-3 py-2.5">
                 <dt className="text-[0.75rem] text-ink-3">Refund</dt>
-                <dd className="font-semiwide text-lg font-bold tnum">
+                <dd className="font-semiwide text-lg font-semibold">
                   {peso(preview.refundAmount)} <span className="text-sm font-normal text-ink-3">({preview.refundPercent}%)</span>
                 </dd>
               </div>
-              <div className="bg-surface px-3 py-2.5">
+              <div className="bg-surface-solid px-3 py-2.5">
                 <dt className="text-[0.75rem] text-ink-3">Points returned</dt>
-                <dd className="font-semiwide text-lg font-bold tnum">{preview.pointsRestored.toLocaleString("en-PH")}</dd>
+                <dd className="font-semiwide text-lg font-semibold">{preview.pointsRestored.toLocaleString("en-PH")}</dd>
               </div>
             </dl>
             <TextAreaField label="Reason for cancelling" rows={2} value={reason} onValue={setReason} error={error} maxLength={255} />
@@ -179,7 +179,7 @@ export function EditDetailsButton({ reservation, onSaved }: { reservation: Reser
           <FormError message={formError} />
           {passengers.map((p, i) => (
             <fieldset key={i} className="grid gap-3 border-b border-rule pb-5 sm:grid-cols-2">
-              <legend className="mb-2 text-sm font-bold">Passenger {i + 1}</legend>
+              <legend className="mb-2 text-sm font-semibold">Passenger {i + 1}</legend>
               <TextField className="sm:col-span-2" label="Full name" value={p.fullName} onValue={(v) => set(i, "fullName", v)} error={errors[`passengers[${i}].fullName`]} />
               <TextField label="Date of birth" optional type="date" value={p.birthDate} onValue={(v) => set(i, "birthDate", v)} error={errors[`passengers[${i}].birthDate`]} />
               <TextField label="Nationality" optional value={p.nationality} onValue={(v) => set(i, "nationality", v)} error={errors[`passengers[${i}].nationality`]} />

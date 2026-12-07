@@ -10,13 +10,13 @@ import { walletTxType } from "@/lib/labels";
 import type { Wallet, WalletTransaction } from "@/lib/types";
 
 const columns: Column<WalletTransaction>[] = [
-  { key: "date", header: "Date", cell: (t) => <span className="whitespace-nowrap tnum">{dateTime(t.createdAt)}</span> },
+  { key: "date", header: "Date", cell: (t) => <span className="whitespace-nowrap">{dateTime(t.createdAt)}</span> },
   {
     key: "what",
     header: "Details",
     cell: (t) => (
       <div className="min-w-[14rem]">
-        <p className="font-bold">{walletTxType[t.type]}</p>
+        <p className="font-semibold">{walletTxType[t.type]}</p>
         <p className="text-ink-2">
           {t.description}
           {t.bookingRef && t.reservationId && (
@@ -35,9 +35,9 @@ const columns: Column<WalletTransaction>[] = [
     key: "amount",
     header: "Amount",
     align: "right",
-    cell: (t) => <span className={cx("whitespace-nowrap font-bold tnum", t.amount > 0 ? "text-ok" : "text-ink")}>{signedPeso(t.amount)}</span>,
+    cell: (t) => <span className={cx("whitespace-nowrap font-semibold", t.amount > 0 ? "text-ok" : "text-ink")}>{signedPeso(t.amount)}</span>,
   },
-  { key: "balance", header: "Balance", align: "right", cell: (t) => <span className="whitespace-nowrap tnum text-ink-2">{peso(t.balanceAfter)}</span> },
+  { key: "balance", header: "Balance", align: "right", cell: (t) => <span className="whitespace-nowrap text-ink-2">{peso(t.balanceAfter)}</span> },
 ];
 
 export default function WalletPage() {
@@ -54,10 +54,10 @@ export default function WalletPage() {
       />
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_400px]">
         <div className="space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-4 rounded-panel border border-rule bg-surface px-6 py-5">
+          <div className="flex flex-wrap items-end justify-between gap-4 glass rounded-[26px] px-6 py-5">
             <div>
               <p className="text-[0.8125rem] text-ink-3">Available balance</p>
-              <p className="font-wide text-[2.5rem] font-black leading-tight tnum">{w ? peso(w.balance) : "…"}</p>
+              <p className="font-wide text-[2.5rem] font-[400] leading-tight">{w ? peso(w.balance) : "…"}</p>
             </div>
             {w && <p className="text-[0.8125rem] text-ink-3">Updated {dateTime(w.updatedAt)}</p>}
           </div>
