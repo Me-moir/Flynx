@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/*
+  FLYNX design tokens — taken from aeronautical charts:
+  pale chart paper, navy ink, chart blue for airports and links,
+  and airspace magenta for routes and the main action on each screen.
+*/
+@theme {
+  --color-paper: #f4f7f8;
+  --color-surface: #ffffff;
+  --color-ink: #13284b;
+  --color-ink-2: #4a5d7a;
+  --color-ink-3: #5f7089;
+  --color-rule: #d5dee5;
+  --color-rule-strong: #b7c5d1;
+  --color-blue: #1f5fa8;
+  --color-blue-tint: #e4eef8;
+  --color-magenta: #b0186e;
+  --color-magenta-dark: #8e0f57;
+  --color-magenta-tint: #f9e8f1;
+  --color-sea: #d3e5ec;
+  --color-sea-deep: #a9cada;
+  --color-land: #e6ebdd;
+  --color-land-far: #eef1e8;
+  --color-coast: #6f98ae;
+  --color-ok: #1e7a4c;
+  --color-ok-tint: #e2f1e8;
+  --color-warn: #9a5b00;
+  --color-warn-tint: #fbf0dc;
+  --color-danger: #b42318;
+  --color-danger-tint: #fce8e6;
+
+  --radius-control: 6px;
+  --radius-panel: 10px;
+}
+
+@theme inline {
+  --font-sans: var(--font-b612), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-magenta-tint);
+  }
+  input[type="number"]::-webkit-inner-spin-button {
+    opacity: 0.4;
+  }
+  dialog::backdrop {
+    background: rgb(19 40 75 / 0.45);
+  }
+}
+
+/* Archivo at full width reads like livery lettering on a fuselage. */
+@utility font-wide {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: "wdth" 125;
+}
+@utility font-semiwide {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: "wdth" 110;
+}
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+/* Airport codes, tail numbers and booking references. */
+@utility code {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* The one orchestrated motion on the site: routes drawing out of Manila on the landing chart. */
+@keyframes route-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.route-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: route-draw 1.6s cubic-bezier(0.55, 0.1, 0.3, 1) forwards;
+}
+.fade-in {
+  opacity: 0;
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .print-plain {
+    box-shadow: none !important;
+    border-color: #999 !important;
+  }
+}

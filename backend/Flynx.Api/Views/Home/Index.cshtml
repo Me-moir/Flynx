@@ -1,0 +1,57 @@
+@model StatusViewModel
+@{
+    ViewData["Title"] = "Status";
+}
+
+<section class="hero">
+    <h1>API status</h1>
+    <p class="muted">
+        This page is rendered by <code>HomeController.Index()</code> → <code>AppDbContext</code> → PostgreSQL.
+        The customer, owner and admin portals are the Next.js app.
+    </p>
+    <div class="pills">
+        <span class="pill @(Model.DatabaseOnline ? "ok" : "bad")">Database @(Model.DatabaseOnline ? "online" : "offline")</span>
+        <span class="pill @(Model.PendingMigrations.Count == 0 ? "ok" : "warn")">
+            @(Model.PendingMigrations.Count == 0 ? "Migrations up to date" : $"{Model.PendingMigrations.Count} pending migration(s)")
+        </span>
+        <span class="pill @(Model.SupabaseAuthConfigured ? "ok" : "warn")">Supabase Auth @(Model.SupabaseAuthConfigured ? "configured" : "not configured")</span>
+        <span class="pill neutral">@Model.Environment</span>
+    </div>
+    <div class="links">
+        <a class="button" href="@Model.FrontendUrl">Open the FLYNX website</a>
+        <a class="button ghost" href="/scalar">API reference</a>
+        <a class="button ghost" href="/health">Health check</a>
+    </div>
+</section>
+
+@if (!Model.DatabaseOnline)
+{
+    <section class="card error">
+        <h2>Cannot reach the database</h2>
+        <p>@Model.DatabaseError</p>
+        <p class="muted">Check <code>ConnectionStrings:DefaultConnection</code> in <code>appsettings.Local.json</code> (see README).</p>
+    </section>
+}
+else
+{
+    <section class="card">
+        <h2>Tables <span class="muted small">(@Model.DatabaseHost)</span></h2>
+        <table>
+            <thead><tr><th>Table</th><th>Module</th><th class="num">Rows</th></tr></thead>
+            <tbody>
+            @foreach (var t in Model.Tables)
+            {
+                <tr><td><code>@t.Table.ToLowerInvariant()</code></td><td>@t.Module</td><td class="num">@t.Rows.ToString("N0")</td></tr>
+            }
+            </tbody>
+        </table>
+    </section>
+
+    <section class="card">
+        <h2>Migrations</h2>
+        <ul class="plain">
+            @foreach (var m in Model.AppliedMigrations) { <li>✔ @m</li> }
+            @foreach (var m in Model.PendingMigrations) { <li class="warn-text">… @m (pending)</li> }
+        </ul>
+    </section>
+}
