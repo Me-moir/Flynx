@@ -1,6 +1,5 @@
 "use client";
 
-import { Pencil, Plus, Trash } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState, type FormEvent } from "react";
@@ -114,15 +113,15 @@ function Operators() {
       align: "right",
       cell: (o) => (
         <div className="flex justify-end gap-1">
-          <Button size="sm" variant={o.verificationStatus === "PENDING" ? "primary" : "secondary"} onClick={() => setReviewing(o)}>
+          <Button icon="shield" size="sm" variant={o.verificationStatus === "PENDING" ? "primary" : "secondary"} onClick={() => setReviewing(o)}>
             {o.verificationStatus === "PENDING" ? "Review" : "Verification"}
           </Button>
-          <Button size="sm" variant="ghost" onClick={() => setEditing(o)} aria-label={`Edit ${operatorName(o)}`}>
-            <Pencil className="size-4" aria-hidden /> Edit
+          <Button icon="pencil" size="sm" variant="ghost" onClick={() => setEditing(o)} aria-label={`Edit ${operatorName(o)}`}>
+            Edit
           </Button>
           <ConfirmButton
             label={<span className="sr-only">Delete {operatorName(o)}</span>}
-            icon={<Trash className="size-4" aria-hidden />}
+            icon="trash"
             variant="ghost"
             title={`Delete ${operatorName(o)}?`}
             body={
@@ -149,8 +148,8 @@ function Operators() {
         title="Operators"
         description="Aircraft owners and charter operators. Customers can only book aircraft from verified operators."
         actions={
-          <Button onClick={() => setEditing("new")}>
-            <Plus className="size-4" aria-hidden /> Add operator
+          <Button icon="plus" onClick={() => setEditing("new")}>
+            Add operator
           </Button>
         }
       />
@@ -272,10 +271,10 @@ function VerifyDialog({ owner, onClose, onSaved }: { owner: Owner | null; onClos
           rows={3}
         />
         <div className="flex justify-end gap-2 border-t border-rule pt-4">
-          <Button variant="secondary" onClick={onClose} disabled={form.submitting}>
+          <Button icon="x" variant="secondary" onClick={onClose} disabled={form.submitting}>
             Cancel
           </Button>
-          <Button type="submit" loading={form.submitting} disabled={!v.status}>
+          <Button icon="check" type="submit" loading={form.submitting} disabled={!v.status}>
             Save decision
           </Button>
         </div>
@@ -405,10 +404,10 @@ function OwnerDialog({ owner, onClose, onSaved }: { owner: Owner | "new" | null;
           onChange={(x) => form.set("isActive", x)}
         />
         <div className="flex justify-end gap-2 border-t border-rule pt-4">
-          <Button variant="secondary" onClick={onClose} disabled={form.submitting}>
+          <Button icon="x" variant="secondary" onClick={onClose} disabled={form.submitting}>
             Cancel
           </Button>
-          <Button type="submit" loading={form.submitting}>
+          <Button icon="check" type="submit" loading={form.submitting}>
             {existing ? "Save changes" : "Add operator"}
           </Button>
         </div>

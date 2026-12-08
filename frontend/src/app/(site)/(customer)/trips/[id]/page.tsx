@@ -52,8 +52,8 @@ export default function TripPage() {
         description={`Booked ${dateTime(r.createdAt)}.`}
         actions={
           <>
-            {r.canPay && <ButtonLink href={`/trips/${r.id}/pay`}>Pay {peso(r.totalAmount)}</ButtonLink>}
-            {(r.status === "CONFIRMED" || r.status === "COMPLETED") && <ButtonLink href={`/trips/${r.id}/ticket`}>View e-ticket</ButtonLink>}
+            {r.canPay && <ButtonLink icon="card" href={`/trips/${r.id}/pay`}>Pay {peso(r.totalAmount)}</ButtonLink>}
+            {(r.status === "CONFIRMED" || r.status === "COMPLETED") && <ButtonLink icon="ticket" href={`/trips/${r.id}/ticket`}>View e-ticket</ButtonLink>}
             {r.canEditDetails && (
               <EditDetailsButton
                 reservation={r}
@@ -81,7 +81,7 @@ export default function TripPage() {
           tone={holdLeft > 0 ? "warn" : "danger"}
           className="mb-8"
           title={holdLeft > 0 ? `Pay within ${countdown(holdLeft)} to keep this aircraft` : "The hold on this aircraft has ended"}
-          action={holdLeft > 0 ? <ButtonLink href={`/trips/${r.id}/pay`} size="sm">Pay now</ButtonLink> : <ButtonLink href="/search" size="sm" variant="secondary">Search again</ButtonLink>}
+          action={holdLeft > 0 ? <ButtonLink icon="card" href={`/trips/${r.id}/pay`} size="sm">Pay now</ButtonLink> : <ButtonLink icon="search" href="/search" size="sm" variant="secondary">Search again</ButtonLink>}
         >
           {holdLeft > 0
             ? "The aircraft is held for you until then. After that, it's released and the booking is cancelled."

@@ -44,7 +44,7 @@ export default function AdminDashboardPage() {
         title="Dashboard"
         description="Bookings, money and the fleet across FLYNX. Times are Philippine time."
         actions={
-          <ButtonLink href="/admin/reports" variant="secondary">
+          <ButtonLink icon="chart" href="/admin/reports" variant="secondary">
             Open reports
           </ButtonLink>
         }
@@ -117,7 +117,7 @@ export default function AdminDashboardPage() {
               title="Top routes"
               description="Confirmed and flown, departing within a year of today."
               actions={
-                <ButtonLink href="/admin/reports?report=routes" size="sm" variant="secondary">
+                <ButtonLink icon="chart" href="/admin/reports?report=routes" size="sm" variant="secondary">
                   Route report
                 </ButtonLink>
               }
@@ -128,7 +128,7 @@ export default function AdminDashboardPage() {
             <Panel
               title="Next departures"
               actions={
-                <ButtonLink href="/admin/reservations" size="sm" variant="secondary">
+                <ButtonLink icon="list" href="/admin/reservations" size="sm" variant="secondary">
                   All bookings
                 </ButtonLink>
               }
@@ -164,7 +164,7 @@ export default function AdminDashboardPage() {
             <Panel
               title="Latest payments"
               actions={
-                <ButtonLink href="/admin/payments" size="sm" variant="secondary">
+                <ButtonLink icon="list" href="/admin/payments" size="sm" variant="secondary">
                   All payments
                 </ButtonLink>
               }

@@ -1,6 +1,5 @@
 "use client";
 
-import { Pencil, Plus, Trash } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { api } from "@/lib/api";
@@ -103,12 +102,12 @@ export function CrewManager({ admin }: { admin?: boolean }) {
       align: "right",
       cell: (c) => (
         <div className="flex justify-end gap-1">
-          <Button size="sm" variant="ghost" onClick={() => setEditing(c)} aria-label={`Edit ${c.name}`}>
-            <Pencil className="size-4" aria-hidden /> Edit
+          <Button icon="pencil" size="sm" variant="ghost" onClick={() => setEditing(c)} aria-label={`Edit ${c.name}`}>
+            Edit
           </Button>
           <ConfirmButton
             label={<span className="sr-only">Delete {c.name}</span>}
-            icon={<Trash className="size-4" aria-hidden />}
+            icon="trash"
             variant="ghost"
             title={`Remove ${c.name}?`}
             body={<p>They&apos;ll be taken off {c.aircraftRegistration}&apos;s roster for good. To stand someone down for a while, edit them and untick &ldquo;On the roster&rdquo; instead.</p>}
@@ -130,8 +129,8 @@ export function CrewManager({ admin }: { admin?: boolean }) {
         title="Crew"
         description="An aircraft can only be booked while it has at least one pilot with a valid licence on its roster."
         actions={
-          <Button onClick={() => setEditing("new")}>
-            <Plus className="size-4" aria-hidden /> Add crew member
+          <Button icon="plus" onClick={() => setEditing("new")}>
+            Add crew member
           </Button>
         }
       />
@@ -267,10 +266,10 @@ function CrewDialog({
           onChange={(x) => form.set("isActive", x)}
         />
         <div className="flex justify-end gap-2 border-t border-rule pt-4">
-          <Button variant="secondary" onClick={onClose} disabled={form.submitting}>
+          <Button icon="x" variant="secondary" onClick={onClose} disabled={form.submitting}>
             Cancel
           </Button>
-          <Button type="submit" loading={form.submitting}>
+          <Button icon="check" type="submit" loading={form.submitting}>
             {existing ? "Save changes" : "Add crew member"}
           </Button>
         </div>

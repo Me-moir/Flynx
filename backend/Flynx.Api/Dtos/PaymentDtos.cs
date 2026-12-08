@@ -42,7 +42,7 @@ public class CheckoutRequest : IValidatableObject
             case PaymentPurpose.WalletTopup:
                 if (Amount is null) yield return new ValidationResult("Enter the top-up amount.", ["amount"]);
                 if (Method == PaymentMethod.Wallet)
-                    yield return new ValidationResult("Top up using a card, e-wallet, bank transfer or crypto.", ["method"]);
+                    yield return new ValidationResult("Top up using a card, QR Ph, bank transfer or crypto.", ["method"]);
                 break;
         }
 
@@ -52,7 +52,7 @@ public class CheckoutRequest : IValidatableObject
                 yield return new ValidationResult("Enter your card details.", ["card"]);
                 break;
             case PaymentMethod.Ewallet when Ewallet is null:
-                yield return new ValidationResult("Enter your e-wallet details.", ["ewallet"]);
+                yield return new ValidationResult("Enter your QR Ph details.", ["ewallet"]);
                 break;
             case PaymentMethod.BankTransfer when Bank is null:
                 yield return new ValidationResult("Enter your bank details.", ["bank"]);
@@ -99,10 +99,6 @@ public class CardDetails : IValidatableObject
 
 public class EwalletDetails
 {
-    [Required(ErrorMessage = "Choose an e-wallet.")]
-    [RegularExpression("^(GCASH|MAYA|GRABPAY)$", ErrorMessage = "Choose GCash, Maya or GrabPay.")]
-    public string? Provider { get; set; }
-
     [Required(ErrorMessage = "Mobile number is required.")]
     [PhMobile]
     public string? MobileNo { get; set; }

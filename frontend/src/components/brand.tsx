@@ -1,36 +1,26 @@
 import Link from "next/link";
-import { useId } from "react";
 import { cx } from "./ui";
 
 /**
- * The FLYNX mark: a green and charcoal disc with a white "F" swept through it.
- * Drawn from the brand logo; the colours are fixed so it reads the same in both themes.
+ * The FLYNX mark: four leaf-shaped blocks stepping down into an "F", the lower two joined by a short link.
+ * Traced from the brand logo. The two tones come from --logo-deep and --logo-sea, so night mode lifts them
+ * to brighter blues that still read on a dark canvas. `mono` draws it in the current text colour instead,
+ * for artwork and cards where the brand blues would sink into the background.
  */
-export function BrandMark({ className }: { className?: string }) {
-  const id = useId().replace(/:/g, "");
+export function BrandMark({ className, mono = false }: { className?: string; mono?: boolean }) {
+  const deep = mono ? "currentColor" : "var(--logo-deep, #153371)";
+  const sea = mono ? "currentColor" : "var(--logo-sea, #3e77b6)";
   return (
-    <svg viewBox="455 40 830 830" className={className} aria-hidden>
-      <defs>
-        <clipPath id={`disc-${id}`}>
-          <circle cx="864" cy="448" r="398" />
-        </clipPath>
-      </defs>
-      <g clipPath={`url(#disc-${id})`}>
-        <rect x="455" y="40" width="830" height="830" fill="#58595b" />
-        <path fill="#2db674" d="M440 900V0H1300V207H875C790 207 700 260 665 345L450 900Z" />
-        <path
-          fill="#fff"
-          d="M530 663 665 345C700 260 790 207 875 207H1300V275C1230 340 1170 360 1115 360H870C845 360 820 375 808 400L775 478H1165C1135 545 1070 593 995 593H775C745 593 720 610 707 635L620 845H400Z"
-        />
+    <svg viewBox="250 207 500 500" className={className} aria-hidden>
+      <g fill={deep}>
+        <path d="M437 240H690A54 54 0 0 1 744 294V348H491A54 54 0 0 1 437 294Z" />
+        <path d="M256 348H383A54 54 0 0 1 437 402V457H310A54 54 0 0 1 256 403Z" />
       </g>
-      <path
-        fill="#414143"
-        d="M775 478 808 400C820 375 845 360 870 360H1115C1170 360 1230 340 1275 275C1255 340 1190 410 1110 410H915C885 410 860 425 850 450L838 478Z"
-      />
-      <path
-        fill="#414143"
-        d="M620 845 707 635C720 610 745 593 775 593H995C1070 593 1135 545 1165 478C1165 570 1090 642 1005 642H820C790 642 760 660 748 690L697 808C680 830 650 845 620 845Z"
-      />
+      <g fill={sea} opacity={mono ? 0.72 : undefined}>
+        <path d="M437 457H563A54 54 0 0 1 617 511V566H491A54 54 0 0 1 437 512Z" />
+        <path d="M296 675V620A54 54 0 0 1 350 566H437V621A54 54 0 0 1 383 675Z" />
+        <path d="M410 572 452 530" stroke={sea} strokeWidth="16" />
+      </g>
     </svg>
   );
 }
@@ -52,8 +42,15 @@ export function Wordmark({
       className={cx("group inline-flex shrink-0 items-center gap-2", tone === "light" ? "text-white" : "text-ink", className)}
       aria-label={suffix ? `FLYNX ${suffix}` : "FLYNX home"}
     >
-      <BrandMark className="size-8 transition-transform duration-500 ease-out group-hover:-rotate-6" />
-      <span className="font-wide text-[1.05rem] font-extrabold leading-none tracking-[0.3em] text-brand">FLYNX</span>
+      <BrandMark mono={tone === "light"} className="size-8 transition-transform duration-500 ease-out group-hover:-translate-y-0.5" />
+      <span
+        className={cx(
+          "font-wide text-[1.05rem] font-extrabold leading-none tracking-[0.3em]",
+          tone === "light" ? "text-white" : "brand-wordmark",
+        )}
+      >
+        FLYNX
+      </span>
       {suffix && (
         <span
           className={cx(

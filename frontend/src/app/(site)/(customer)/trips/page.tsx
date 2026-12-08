@@ -23,7 +23,7 @@ export default function TripsPage() {
   return (
     <Container>
       <PageTitle title="My trips" />
-      <PageHeader title="My trips" actions={<ButtonLink href="/search">Book a flight</ButtonLink>} />
+      <PageHeader title="My trips" actions={<ButtonLink icon="plane" href="/search">Plan a charter</ButtonLink>} />
       <Tabs
         label="Trips"
         value={scope}
@@ -43,7 +43,7 @@ export default function TripsPage() {
         ) : !data ? (
           <LoadingBlock lines={8} />
         ) : data.items.length === 0 ? (
-          <EmptyState title={emptyCopy[scope].title} action={scope === "upcoming" ? <ButtonLink href="/search">Find an aircraft</ButtonLink> : undefined}>
+          <EmptyState title={emptyCopy[scope].title} action={scope === "upcoming" ? <ButtonLink icon="search" href="/search">Find an aircraft</ButtonLink> : undefined}>
             {emptyCopy[scope].body}
           </EmptyState>
         ) : (

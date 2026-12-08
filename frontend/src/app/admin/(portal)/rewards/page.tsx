@@ -1,6 +1,5 @@
 "use client";
 
-import { Plus, Trash } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { ConfirmButton, Modal } from "@/components/modal";
 import { RewardDescription } from "@/components/reward-description";
@@ -76,7 +75,7 @@ export default function AdminRewardsPage() {
         (r.type === "BONUS" || r.type === "ADJUSTMENT") && !r.reservationId ? (
           <ConfirmButton
             label={<span className="sr-only">Delete this entry</span>}
-            icon={<Trash className="size-4" aria-hidden />}
+            icon="trash"
             variant="ghost"
             title="Delete this entry?"
             body={
@@ -103,8 +102,8 @@ export default function AdminRewardsPage() {
         title="Points ledger"
         description="Every point earned on flights, redeemed, expired, or added by FLYNX. Earned and redeemed entries are permanent."
         actions={
-          <Button onClick={() => setAdding(true)}>
-            <Plus className="size-4" aria-hidden /> Give or take points
+          <Button icon="plus" onClick={() => setAdding(true)}>
+            Give or take points
           </Button>
         }
       />
@@ -238,10 +237,10 @@ function AddPointsDialog({ onClose, onSaved }: { onClose: () => void; onSaved: (
           hint="The customer sees this in their points history."
         />
         <div className="flex justify-end gap-2 border-t border-rule pt-4">
-          <Button variant="secondary" onClick={onClose} disabled={form.submitting}>
+          <Button icon="x" variant="secondary" onClick={onClose} disabled={form.submitting}>
             Cancel
           </Button>
-          <Button type="submit" loading={form.submitting}>
+          <Button icon="check" type="submit" loading={form.submitting}>
             Save entry
           </Button>
         </div>

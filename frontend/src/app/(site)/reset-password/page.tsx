@@ -79,7 +79,7 @@ export default function ResetPasswordPage() {
             hint="At least 8 characters, with letters and numbers."
           />
           <TextField label="Confirm new password" type="password" autoComplete="new-password" value={confirm} onValue={setConfirm} error={errors.confirm} />
-          <Button type="submit" size="lg" className="w-full" loading={busy}>
+          <Button icon="key" type="submit" size="lg" className="w-full" loading={busy}>
             Save new password
           </Button>
         </form>

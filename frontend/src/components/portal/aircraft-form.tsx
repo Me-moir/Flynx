@@ -212,10 +212,10 @@ export function AircraftForm({
       </fieldset>
 
       <div className="flex flex-wrap items-center gap-3 border-t border-rule pt-5">
-        <Button type="submit" loading={form.submitting}>
+        <Button icon="check" type="submit" loading={form.submitting}>
           {aircraft ? "Save changes" : "Add aircraft"}
         </Button>
-        <ButtonLink href={basePath} variant="ghost">
+        <ButtonLink icon="arrow-left" href={basePath} variant="ghost">
           {aircraft ? "Back to aircraft" : "Cancel"}
         </ButtonLink>
       </div>

@@ -1,6 +1,5 @@
 "use client";
 
-import { Pencil, Plus, Trash } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { ConfirmButton, Modal } from "@/components/modal";
 import { useToast } from "@/components/toast";
@@ -51,6 +50,7 @@ export default function AdminRewardRulesPage() {
           {!r.isActive && (
             <ConfirmButton
               label="Make active"
+              icon="check"
               variant="secondary"
               tone="primary"
               title={`Make ${r.name} the active rule?`}
@@ -71,13 +71,13 @@ export default function AdminRewardRulesPage() {
               onConfirm={() => activate(r)}
             />
           )}
-          <Button size="sm" variant="ghost" onClick={() => setEditing(r)} aria-label={`Edit ${r.name}`}>
-            <Pencil className="size-4" aria-hidden /> Edit
+          <Button icon="pencil" size="sm" variant="ghost" onClick={() => setEditing(r)} aria-label={`Edit ${r.name}`}>
+            Edit
           </Button>
           {!r.isActive && (
             <ConfirmButton
               label={<span className="sr-only">Delete {r.name}</span>}
-              icon={<Trash className="size-4" aria-hidden />}
+              icon="trash"
               variant="ghost"
               title={`Delete ${r.name}?`}
               body={<p>The rule is removed. Points customers already have aren&apos;t affected.</p>}
@@ -101,8 +101,8 @@ export default function AdminRewardRulesPage() {
         title="Points rules"
         description="How customers earn and spend FLYNX points. One rule is active at a time; keep others ready for promotions."
         actions={
-          <Button onClick={() => setEditing("new")}>
-            <Plus className="size-4" aria-hidden /> Add rule
+          <Button icon="plus" onClick={() => setEditing("new")}>
+            Add rule
           </Button>
         }
       />
@@ -224,10 +224,10 @@ function RuleDialog({ rule, onClose, onSaved }: { rule: RewardRule | "new" | nul
           error={form.errors.isActive}
         />
         <div className="flex justify-end gap-2 border-t border-rule pt-4">
-          <Button variant="secondary" onClick={onClose} disabled={form.submitting}>
+          <Button icon="x" variant="secondary" onClick={onClose} disabled={form.submitting}>
             Cancel
           </Button>
-          <Button type="submit" loading={form.submitting}>
+          <Button icon="check" type="submit" loading={form.submitting}>
             {existing ? "Save changes" : "Add rule"}
           </Button>
         </div>

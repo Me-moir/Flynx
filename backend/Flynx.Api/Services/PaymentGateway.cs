@@ -43,9 +43,9 @@ public class SandboxPaymentGateway : IPaymentGateway
             }
             case PaymentMethod.Ewallet when request.Ewallet is { } wallet:
             {
-                var detail = $"{wallet.Provider} •••• {Last(wallet.MobileNo ?? "", 4)}";
+                var detail = $"QR Ph •••• {Last(wallet.MobileNo ?? "", 4)}";
                 if ((wallet.MobileNo ?? "").EndsWith("0000"))
-                    return new(false, reference, detail, "The e-wallet payment was not authorised.");
+                    return new(false, reference, detail, "The QR Ph payment was not authorised.");
                 return new(true, reference, detail, null);
             }
             case PaymentMethod.BankTransfer when request.Bank is { } bank:

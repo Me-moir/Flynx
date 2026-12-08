@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, ChevronLeft, ChevronRight, CircleAlert, CircleCheck, Info, LoaderCircle, Minus, Plus, TriangleAlert } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, CircleAlert, CircleCheck, Info, LoaderCircle, Minus, Plus, TriangleAlert, UserRound } from "lucide-react";
 import Link from "next/link";
 import {
   useEffect,
@@ -12,6 +12,7 @@ import {
   type TextareaHTMLAttributes,
 } from "react";
 import type { Tone } from "@/lib/labels";
+import { AnimatedIcon, trailingIcons, type IconName } from "./animated-icon";
 
 function cx(...parts: (string | false | null | undefined)[]) {
   return parts.filter(Boolean).join(" ");
@@ -40,10 +41,37 @@ const sizes: Record<Size, string> = {
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", extra?: string) {
   return cx(
-    "inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-full font-[560] transition-[background-color,border-color,color,transform,box-shadow] duration-200 disabled:pointer-events-none disabled:opacity-50",
+    "btn inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-full font-[560] transition-[background-color,border-color,color,transform,box-shadow] duration-200 disabled:pointer-events-none disabled:opacity-50",
     variants[variant],
     sizes[size],
     extra,
+  );
+}
+
+const iconSize: Record<Size, string> = { sm: "size-4", md: "size-4", lg: "size-[1.125rem]" };
+
+/** The label with its animated icon: forward arrows trail the text, everything else leads. */
+function withIcon(children: ReactNode, icon: IconName | undefined, size: Size, loading?: boolean) {
+  if (loading) {
+    return (
+      <>
+        <LoaderCircle className={cx(iconSize[size], "animate-spin")} aria-hidden />
+        {children}
+      </>
+    );
+  }
+  if (!icon) return children;
+  const glyph = <AnimatedIcon name={icon} className={iconSize[size]} />;
+  return trailingIcons.has(icon) ? (
+    <>
+      {children}
+      {glyph}
+    </>
+  ) : (
+    <>
+      {glyph}
+      {children}
+    </>
   );
 }
 
@@ -51,13 +79,14 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
   size?: Size;
   loading?: boolean;
+  /** An animated icon that moves when the button is hovered or focused. */
+  icon?: IconName;
 }
 
-export function Button({ variant = "primary", size = "md", loading, disabled, className, children, type = "button", ...rest }: ButtonProps) {
+export function Button({ variant = "primary", size = "md", loading, icon, disabled, className, children, type = "button", ...rest }: ButtonProps) {
   return (
     <button type={type} className={buttonClass(variant, size, className)} disabled={disabled || loading} aria-busy={loading || undefined} {...rest}>
-      {loading && <LoaderCircle className="size-4 animate-spin" aria-hidden />}
-      {children}
+      {withIcon(children, icon, size, loading)}
     </button>
   );
 }
@@ -66,18 +95,20 @@ export function ButtonLink({
   href,
   variant = "primary",
   size = "md",
+  icon,
   className,
   children,
 }: {
   href: string;
   variant?: Variant;
   size?: Size;
+  icon?: IconName;
   className?: string;
   children: ReactNode;
 }) {
   return (
     <Link href={href} className={buttonClass(variant, size, className)}>
-      {children}
+      {withIcon(children, icon, size)}
     </Link>
   );
 }
@@ -89,7 +120,7 @@ export function IconButton({ label, className, children, ...rest }: ButtonHTMLAt
       type="button"
       aria-label={label}
       title={label}
-      className={cx("grid size-9 shrink-0 place-items-center rounded-full text-ink-2 transition-colors hover:bg-ink/[0.07] hover:text-ink disabled:opacity-40", className)}
+      className={cx("ai-trigger grid size-9 shrink-0 place-items-center rounded-full text-ink-2 transition-colors hover:bg-ink/[0.07] hover:text-ink disabled:opacity-40", className)}
       {...rest}
     >
       {children}
@@ -447,7 +478,7 @@ export function Segmented<T extends string>({
               size === "sm" ? "px-3 text-[0.8125rem]" : "px-4 text-sm",
               active
                 ? onArt
-                  ? "bg-white text-[#1f2022] shadow-[0_6px_16px_-8px_rgb(0_0_0/0.6)]"
+                  ? "bg-white text-[#0e1a36] shadow-[0_6px_16px_-8px_rgb(0_0_0/0.6)]"
                   : "bg-surface-solid text-ink shadow-[inset_0_1px_0_var(--glass-edge),0_6px_16px_-8px_rgb(0_0_0/0.45)]"
                 : onArt
                   ? "text-white/75 hover:text-white"
@@ -620,7 +651,7 @@ export function ErrorBlock({ message, onRetry }: { message: string; onRetry?: ()
       title="This didn't load"
       action={
         onRetry && (
-          <Button size="sm" variant="secondary" onClick={onRetry}>
+          <Button size="sm" variant="secondary" icon="refresh" onClick={onRetry}>
             Try again
           </Button>
         )
@@ -913,23 +944,16 @@ export function Kbd({ children, className }: { children: ReactNode; className?: 
   );
 }
 
-/** Initials in a circle, for people and operators. */
-export function Avatar({ name, className }: { name: string; className?: string }) {
-  const initials = name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0]?.toUpperCase())
-    .join("");
+export function Avatar({ className }: { className?: string }) {
   return (
     <span
       className={cx(
-        "grid size-9 shrink-0 place-items-center rounded-full bg-[linear-gradient(140deg,#8ee6b8,#2db674_50%,#1f8a56)] text-[0.78rem] font-[640] text-[#04170d] ring-1 ring-white/30",
+        "grid size-9 shrink-0 place-items-center rounded-full bg-[linear-gradient(140deg,#8cc0ea,#3e77b6_50%,#153371)] text-white ring-1 ring-white/30",
         className,
       )}
       aria-hidden
     >
-      {initials}
+      <UserRound className="size-4" />
     </span>
   );
 }

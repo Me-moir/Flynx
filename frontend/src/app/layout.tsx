@@ -18,14 +18,14 @@ export const metadata: Metadata = {
     template: "%s | FLYNX",
   },
   description:
-    "Charter a private jet, turboprop or helicopter between 20 airports and heliports across the Philippines. See the fare before you book, pay securely and track your flight live.",
+    "Rent a private jet or helicopter by the hour, with its crew, between airports and city heliports across the Philippines. See the full price before you book, pay securely and track your flight live.",
   applicationName: "FLYNX",
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eef1ef" },
-    { media: "(prefers-color-scheme: dark)", color: "#18191b" },
+    { media: "(prefers-color-scheme: light)", color: "#edf1f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#081127" },
   ],
 };
 

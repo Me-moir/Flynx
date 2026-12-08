@@ -70,8 +70,8 @@ function FleetView() {
       <PageTitle title="Fleet" />
       <PageHeader
         title="The fleet"
-        description="Every aircraft here is active, run by a verified operator and crewed by a pilot with a valid licence. Fares are per flight hour for the whole aircraft."
-        actions={<ButtonLink href="/search">Plan a trip</ButtonLink>}
+        description="Jets and helicopters you can rent by the hour, each run by a verified operator and crewed by a pilot with a valid licence. The rate is for the whole aircraft, however many seats you fill."
+        actions={<ButtonLink icon="plane" href="/search">Plan a charter</ButtonLink>}
       />
 
       <div className="glass flex flex-wrap items-center gap-3 rounded-3xl p-2.5">

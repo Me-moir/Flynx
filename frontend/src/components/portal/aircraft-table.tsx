@@ -34,7 +34,7 @@ export function AircraftTable({ admin, basePath }: { admin?: boolean; basePath: 
       cell: (a) => (
         <Link href={`${basePath}/${a.id}`} className="group flex items-center gap-3">
           <span className="relative block aspect-2/1 w-19 shrink-0 overflow-hidden rounded-[10px] ring-1 ring-rule">
-            <AircraftVisual aircraft={a} className="absolute inset-0 h-full w-full" />
+            <AircraftVisual aircraft={a} sizes="5rem" className="absolute inset-0 h-full w-full" />
           </span>
           <span>
             <span className="block font-semibold group-hover:text-blue group-hover:underline">{a.model}</span>
@@ -88,7 +88,7 @@ export function AircraftTable({ admin, basePath }: { admin?: boolean; basePath: 
       <PageHeader
         title="Aircraft"
         description={admin ? "Every aircraft listed on FLYNX, with its operator and whether customers can book it." : "Your fleet. An aircraft is open for booking when it's active, you're verified and it has a pilot with a valid licence."}
-        actions={<ButtonLink href={`${basePath}/new`}>Add aircraft</ButtonLink>}
+        actions={<ButtonLink icon="plus" href={`${basePath}/new`}>Add aircraft</ButtonLink>}
       />
       <Panel flush>
         <Toolbar>

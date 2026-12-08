@@ -81,13 +81,14 @@ export const PLACE_PHOTOS: Record<string, PlacePhoto> = {
   },
 };
 
+/** The landing page banner: an AI-generated stock image, not a Wikimedia photo. */
 export const HERO_PHOTO: PlacePhoto = {
   src: hero,
-  place: "Sunset over Bacuit Bay, El Nido, Palawan",
-  author: "Vyacheslav Argenberg",
-  license: "CC BY 4.0",
-  licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
-  source: "https://commons.wikimedia.org/wiki/File:Tropical_sunset_in_Bacuit_Bay,_El_Nido,_Palawan,_Philippines.jpg",
+  place: "A private jet under the night sky (AI-generated image)",
+  author: "StockCake",
+  license: "CC0",
+  licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+  source: "https://stockcake.com/i/nighttime-jet-takeoff_1170930_671492",
   cropped: false,
 };
 

@@ -40,7 +40,7 @@ public class PhoneNumberAttribute : RegularExpressionAttribute
     }
 }
 
-/// <summary>Philippine mobile number used by GCash / Maya, e.g. 09171234567 or +639171234567.</summary>
+/// <summary>Philippine mobile number used for QR Ph payments, e.g. 09171234567 or +639171234567.</summary>
 public class PhMobileAttribute : RegularExpressionAttribute
 {
     public PhMobileAttribute() : base(@"^(09|\+639)\d{9}$")

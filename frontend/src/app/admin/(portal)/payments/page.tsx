@@ -115,7 +115,7 @@ function Payments() {
       header: <span className="sr-only">Actions</span>,
       align: "right",
       cell: (p) => (
-        <Button size="sm" variant="ghost" onClick={() => setOpen(p)} aria-label={`Open payment ${p.gatewayRef ?? ""}`}>
+        <Button icon="eye" size="sm" variant="ghost" onClick={() => setOpen(p)} aria-label={`Open payment ${p.gatewayRef ?? ""}`}>
           Open
         </Button>
       ),
@@ -247,10 +247,10 @@ function PaymentDialog({ payment, onClose, onChanged }: { payment: Payment | nul
             </p>
             <TextAreaField label="Note" optional value={form.values.note} onValue={(v) => form.set("note", v)} error={form.errors.note ?? form.errors.status} rows={2} />
             <div className="flex flex-wrap justify-end gap-2">
-              <Button variant="danger" onClick={() => setStatus("FAILED")()} loading={form.submitting && action === "FAILED"} disabled={form.submitting}>
+              <Button icon="x" variant="danger" onClick={() => setStatus("FAILED")()} loading={form.submitting && action === "FAILED"} disabled={form.submitting}>
                 Mark as failed
               </Button>
-              <Button type="submit" loading={form.submitting && action === "PAID"} disabled={form.submitting}>
+              <Button icon="check" type="submit" loading={form.submitting && action === "PAID"} disabled={form.submitting}>
                 Mark as paid
               </Button>
             </div>
@@ -274,7 +274,7 @@ function PaymentDialog({ payment, onClose, onChanged }: { payment: Payment | nul
               rows={2}
             />
             <div className="flex justify-end">
-              <Button type="submit" variant="dark" className="bg-danger! hover:bg-danger/90!" loading={form.submitting && action === "refund"} disabled={form.submitting}>
+              <Button icon="refund" type="submit" variant="dark" className="bg-danger! hover:bg-danger/90!" loading={form.submitting && action === "refund"} disabled={form.submitting}>
                 Refund {peso(left)}
               </Button>
             </div>
@@ -286,6 +286,7 @@ function PaymentDialog({ payment, onClose, onChanged }: { payment: Payment | nul
             <p className="text-sm text-ink-2">Failed payments can be deleted. Paid and refunded ones are kept for the accounts.</p>
             <ConfirmButton
               label="Delete payment"
+              icon="trash"
               title="Delete this failed payment?"
               body={<p>It disappears from the payment list and reports. The deletion is recorded in the audit log.</p>}
               confirmLabel="Delete payment"

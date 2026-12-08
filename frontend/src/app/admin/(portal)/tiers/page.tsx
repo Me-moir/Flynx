@@ -1,6 +1,5 @@
 "use client";
 
-import { Pencil, Plus, Trash } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { ConfirmButton, Modal } from "@/components/modal";
 import { useToast } from "@/components/toast";
@@ -50,12 +49,12 @@ export default function AdminTiersPage() {
       align: "right",
       cell: (t) => (
         <div className="flex justify-end gap-1">
-          <Button size="sm" variant="ghost" onClick={() => setEditing(t)} aria-label={`Edit ${t.name}`}>
-            <Pencil className="size-4" aria-hidden /> Edit
+          <Button icon="pencil" size="sm" variant="ghost" onClick={() => setEditing(t)} aria-label={`Edit ${t.name}`}>
+            Edit
           </Button>
           <ConfirmButton
             label={<span className="sr-only">Delete {t.name}</span>}
-            icon={<Trash className="size-4" aria-hidden />}
+            icon="trash"
             variant="ghost"
             title={`Delete the ${t.name} tier?`}
             body={<p>Tiers that customers are on can&apos;t be deleted. Untick &ldquo;On sale&rdquo; instead, so nobody new can join.</p>}
@@ -78,8 +77,8 @@ export default function AdminTiersPage() {
         title="Membership tiers"
         description="Monthly plans that take a share off the flight fare and earn points faster. Customers see them on the Membership page, in this order."
         actions={
-          <Button onClick={() => setEditing("new")}>
-            <Plus className="size-4" aria-hidden /> Add tier
+          <Button icon="plus" onClick={() => setEditing("new")}>
+            Add tier
           </Button>
         }
       />
@@ -186,10 +185,10 @@ function TierDialog({
           error={form.errors.isActive}
         />
         <div className="flex justify-end gap-2 border-t border-rule pt-4">
-          <Button variant="secondary" onClick={onClose} disabled={form.submitting}>
+          <Button icon="x" variant="secondary" onClick={onClose} disabled={form.submitting}>
             Cancel
           </Button>
-          <Button type="submit" loading={form.submitting}>
+          <Button icon="check" type="submit" loading={form.submitting}>
             {existing ? "Save changes" : "Add tier"}
           </Button>
         </div>

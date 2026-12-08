@@ -60,7 +60,7 @@ export function CancelReservationButton({
 
   return (
     <>
-      <Button variant="danger" size={size} onClick={openDialog}>
+      <Button icon="x" variant="danger" size={size} onClick={openDialog}>
         {label}
       </Button>
       <Modal open={open} onClose={() => !busy && setOpen(false)} title={`Cancel booking ${reservation.bookingRef}?`} size="sm">
@@ -90,10 +90,10 @@ export function CancelReservationButton({
             </dl>
             <TextAreaField label="Reason for cancelling" rows={2} value={reason} onValue={setReason} error={error} maxLength={255} />
             <div className="flex justify-end gap-2">
-              <Button variant="secondary" onClick={() => setOpen(false)} disabled={busy}>
+              <Button icon="undo" variant="secondary" onClick={() => setOpen(false)} disabled={busy}>
                 Keep booking
               </Button>
-              <Button type="submit" variant="dark" className="bg-danger! hover:bg-danger/90!" loading={busy}>
+              <Button type="submit" icon="x" variant="dark" className="bg-danger! hover:bg-danger/90!" loading={busy}>
                 Cancel booking
               </Button>
             </div>
@@ -165,7 +165,7 @@ export function EditDetailsButton({ reservation, onSaved }: { reservation: Reser
 
   return (
     <>
-      <Button variant="secondary" onClick={openDialog}>
+      <Button icon="pencil" variant="secondary" onClick={openDialog}>
         Edit passengers
       </Button>
       <Modal
@@ -195,10 +195,10 @@ export function EditDetailsButton({ reservation, onSaved }: { reservation: Reser
           ))}
           <TextAreaField label="Special requests" optional rows={3} maxLength={500} value={special} onValue={setSpecial} error={errors.specialRequests} />
           <div className="flex justify-end gap-2">
-            <Button variant="secondary" onClick={() => setOpen(false)} disabled={busy}>
+            <Button icon="x" variant="secondary" onClick={() => setOpen(false)} disabled={busy}>
               Discard changes
             </Button>
-            <Button type="submit" loading={busy}>
+            <Button icon="check" type="submit" loading={busy}>
               Save changes
             </Button>
           </div>

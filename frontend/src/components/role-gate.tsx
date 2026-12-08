@@ -47,7 +47,7 @@ export function RoleGate({ role, children }: { role: UserRole; children: ReactNo
   if (auth.status === "error")
     return (
       <Centered>
-        <Notice tone="danger" title="Can't reach FLYNX" action={<Button size="sm" variant="secondary" onClick={() => void auth.refresh()}>Try again</Button>}>
+        <Notice tone="danger" title="Can't reach FLYNX" action={<Button icon="refresh" size="sm" variant="secondary" onClick={() => void auth.refresh()}>Try again</Button>}>
           {auth.error}
         </Notice>
       </Centered>
@@ -56,7 +56,7 @@ export function RoleGate({ role, children }: { role: UserRole; children: ReactNo
   if (auth.status === "inactive")
     return (
       <Centered>
-        <Notice tone="danger" title="This account has been deactivated" action={<Button size="sm" variant="secondary" onClick={() => void auth.signOut()}>Sign out</Button>}>
+        <Notice tone="danger" title="This account has been deactivated" action={<Button icon="log-out" size="sm" variant="secondary" onClick={() => void auth.signOut()}>Sign out</Button>}>
           Contact FLYNX support if you think this is a mistake.
         </Notice>
       </Centered>
@@ -65,7 +65,7 @@ export function RoleGate({ role, children }: { role: UserRole; children: ReactNo
   if (auth.status === "no_profile")
     return (
       <Centered>
-        <Notice tone="warn" title="No staff profile for this account" action={<Button size="sm" variant="secondary" onClick={() => void auth.signOut()}>Sign out</Button>}>
+        <Notice tone="warn" title="No staff profile for this account" action={<Button icon="log-out" size="sm" variant="secondary" onClick={() => void auth.signOut()}>Sign out</Button>}>
           {auth.me?.email} isn&apos;t registered as FLYNX staff. An administrator has to add you first.
         </Notice>
       </Centered>
@@ -80,8 +80,8 @@ export function RoleGate({ role, children }: { role: UserRole; children: ReactNo
           You&apos;re signed in as {profile.fullName}, a {userRole[profile.role].toLowerCase()}.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <ButtonLink href={portalHome[profile.role]}>Go to my portal</ButtonLink>
-          <Button
+          <ButtonLink icon="grid" href={portalHome[profile.role]}>Go to my portal</ButtonLink>
+          <Button icon="log-in"
             variant="secondary"
             onClick={async () => {
               await auth.signOut();

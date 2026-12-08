@@ -28,7 +28,7 @@ public class Payment
     [Required]
     public PaymentMethod Method { get; set; }
 
-    /// <summary>Masked description, e.g. "VISA •••• 4242" or "GCash 0917•••4567".</summary>
+    /// <summary>Masked description, e.g. "VISA •••• 4242" or "QR Ph •••• 4567".</summary>
     [MaxLength(60)]
     public string? MethodDetail { get; set; }
 

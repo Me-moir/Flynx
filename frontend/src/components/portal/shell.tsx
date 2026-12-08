@@ -120,7 +120,7 @@ export function PortalShell({ role, title, nav, banner, children }: { role: Excl
       {profile && (
         <div className="m-2 shrink-0 rounded-[18px] bg-ink/4.5 p-3">
           <div className="flex items-center gap-3">
-            <Avatar name={profile.owner?.companyName ?? profile.fullName} />
+            <Avatar />
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold">{profile.owner?.companyName ?? profile.fullName}</p>
               <p className="truncate text-[0.75rem] text-ink-3">{profile.email}</p>
@@ -181,7 +181,7 @@ export function PortalShell({ role, title, nav, banner, children }: { role: Excl
             </button>
             <div className="flex items-center gap-1 lg:ml-auto">
               <ThemeToggle />
-              {profile && <Avatar name={profile.owner?.companyName ?? profile.fullName} className="ml-1 hidden size-9 sm:grid" />}
+              {profile && <Avatar className="ml-1 hidden size-9 sm:grid" />}
             </div>
           </div>
         </header>

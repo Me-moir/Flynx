@@ -1,6 +1,5 @@
 "use client";
 
-import { Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState, type FormEvent } from "react";
@@ -261,13 +260,13 @@ function BookingForm({
             title={`Passengers (${paxCount} of ${aircraft.seatCapacity} seats)`}
             description="Enter names as they appear on each passenger's ID. The first passenger is the lead contact."
             actions={
-              <Button
+              <Button icon="plus"
                 variant="secondary"
                 size="sm"
                 disabled={paxCount >= aircraft.seatCapacity}
                 onClick={() => setPassengers((list) => [...list, blankPassenger()])}
               >
-                <Plus className="size-4" aria-hidden /> Add passenger
+                Add passenger
               </Button>
             }
           >
@@ -313,8 +312,8 @@ function BookingForm({
                     />
                     {passengers.length > 1 && (
                       <div className="sm:col-span-2">
-                        <Button variant="ghost" size="sm" onClick={() => setPassengers((list) => list.filter((_, idx) => idx !== i))}>
-                          <Trash2 className="size-4" aria-hidden /> Remove passenger {i + 1}
+                        <Button icon="trash" variant="ghost" size="sm" onClick={() => setPassengers((list) => list.filter((_, idx) => idx !== i))}>
+                          Remove passenger {i + 1}
                         </Button>
                       </div>
                     )}
@@ -342,7 +341,7 @@ function BookingForm({
           <div className="glass overflow-hidden rounded-[28px]">
             <div className="p-2">
               <div className="relative aspect-[2.3/1] overflow-hidden rounded-[20px]">
-                <AircraftVisual aircraft={aircraft} fit="slice" bank={-4} zoom={0.86} className="absolute inset-0 h-full w-full" />
+                <AircraftVisual aircraft={aircraft} fit="slice" bank={-4} zoom={0.86} sizes="(min-width: 1024px) 26rem, 100vw" className="absolute inset-0 h-full w-full" />
               </div>
             </div>
             <div className="border-b border-rule px-5 pb-4 pt-2">
@@ -403,7 +402,7 @@ function BookingForm({
                 </div>
               )}
 
-              <Button type="submit" size="lg" className="w-full" loading={submitting} disabled={!quote || !quote.available}>
+              <Button icon="arrow-right" type="submit" size="lg" className="w-full" loading={submitting} disabled={!quote || !quote.available}>
                 {quote && quote.total === 0 ? "Confirm booking" : "Reserve and continue to payment"}
               </Button>
               <p className="text-[0.75rem] text-ink-3">

@@ -122,7 +122,7 @@ export default function RewardsPage() {
                         You get <span className="font-semibold text-ink">{peso(points * rule.pesoValuePerPoint)}</span>
                       </span>
                     </div>
-                    <Button type="submit" className="w-full" loading={form.submitting} disabled={s.balance < rule.minRedeemPoints}>
+                    <Button icon="wallet" type="submit" className="w-full" loading={form.submitting} disabled={s.balance < rule.minRedeemPoints}>
                       Convert to wallet credit
                     </Button>
                     {s.balance < rule.minRedeemPoints && (

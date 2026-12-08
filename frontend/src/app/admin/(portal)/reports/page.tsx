@@ -1,6 +1,5 @@
 "use client";
 
-import { Download, Printer } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
@@ -103,11 +102,11 @@ function Reports() {
         description="Choose a report and a period. Dates are Philippine dates, and each report can be downloaded as a CSV for Excel."
         actions={
           <>
-            <Button variant="secondary" onClick={() => window.print()}>
-              <Printer className="size-4" aria-hidden /> Print
+            <Button icon="printer" variant="secondary" onClick={() => window.print()}>
+              Print
             </Button>
-            <Button onClick={download} loading={downloading}>
-              <Download className="size-4" aria-hidden /> Download CSV
+            <Button icon="download" onClick={download} loading={downloading}>
+              Download CSV
             </Button>
           </>
         }

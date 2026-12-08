@@ -37,12 +37,13 @@ export function AircraftEditor({ id, admin, basePath, crewPath }: { id: string; 
         actions={
           <>
             {a.status === "ACTIVE" && (
-              <ButtonLink href={`/fleet/${a.id}`} variant="secondary">
+              <ButtonLink icon="eye" href={`/fleet/${a.id}`} variant="secondary">
                 See the listing
               </ButtonLink>
             )}
             <ConfirmButton
               label="Delete"
+              icon="trash"
               size="md"
               title={`Delete ${a.registrationNo}?`}
               body={<p>This removes the aircraft, its crew assignments and its flight data. Aircraft with bookings can&apos;t be deleted; set them to inactive instead.</p>}
@@ -79,7 +80,7 @@ export function AircraftEditor({ id, admin, basePath, crewPath }: { id: string; 
           <Panel
             title="Crew"
             actions={
-              <ButtonLink href={`${crewPath}?aircraft=${a.id}`} size="sm" variant="secondary">
+              <ButtonLink icon="users" href={`${crewPath}?aircraft=${a.id}`} size="sm" variant="secondary">
                 Manage crew
               </ButtonLink>
             }

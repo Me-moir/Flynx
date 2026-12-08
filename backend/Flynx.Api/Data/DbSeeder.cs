@@ -383,7 +383,7 @@ public class DbSeeder(
         Subscription(p.Juan, tiers["Gold"], 10, PaymentMethod.Wallet, "FLYNX Wallet");
         Subscription(p.Miguel, tiers["Platinum"], 48, PaymentMethod.BankTransfer, "BDO •••• 7710");
         Subscription(p.Miguel, tiers["Platinum"], 18, PaymentMethod.BankTransfer, "BDO •••• 7710");
-        Subscription(p.Sofia, tiers["Silver"], 25, PaymentMethod.Ewallet, "GCASH •••• 4567");
+        Subscription(p.Sofia, tiers["Silver"], 25, PaymentMethod.Ewallet, "QR Ph •••• 4567");
 
         Reservation Book(User customer, Aircraft aircraft, string from, string to, DateTime departUtc, int pax, Outcome outcome,
             PaymentMethod method, string methodDetail, DateTime? returnUtc = null, bool insured = false, int points = 0,
@@ -517,12 +517,12 @@ public class DbSeeder(
             requests: "Halal meals for two passengers.");
         Book(p.Miguel, f.Challenger, "MNL", "SIN", Ph(-150, 8), 4, Outcome.Completed, PaymentMethod.BankTransfer, "BDO •••• 7710",
             returnUtc: Ph(-146, 14), insured: true);
-        Book(p.Ana, f.H125, "MKTH", "TGYH", Ph(-140, 10), 3, Outcome.Completed, PaymentMethod.Ewallet, "GCASH •••• 3321");
+        Book(p.Ana, f.H125, "MKTH", "TGYH", Ph(-140, 10), 3, Outcome.Completed, PaymentMethod.Ewallet, "QR Ph •••• 3321");
         Book(p.Sofia, f.Pc12, "CEB", "TAG", Ph(-120, 11), 5, Outcome.Completed, PaymentMethod.Card, "MASTERCARD •••• 4444");
         Book(p.Juan, f.Phenom, "MNL", "MPH", Ph(-100, 7, 30), 5, Outcome.Completed, PaymentMethod.Wallet, "FLYNX Wallet",
             returnUtc: Ph(-97, 16), insured: true, requests: "Two sets of golf clubs.");
         Book(p.Miguel, f.Aw139, "MNL", "BAG", Ph(-90, 8), 8, Outcome.Completed, PaymentMethod.Card, "VISA •••• 1881");
-        Book(p.Ana, f.Caravan, "PPS", "ENI", Ph(-75, 9), 6, Outcome.Completed, PaymentMethod.Ewallet, "MAYA •••• 8890");
+        Book(p.Ana, f.Caravan, "PPS", "ENI", Ph(-75, 9), 6, Outcome.Completed, PaymentMethod.Ewallet, "QR Ph •••• 8890");
         Book(p.Juan, f.Bell505, "BGCH", "SFS", Ph(-60, 15), 2, Outcome.Completed, PaymentMethod.Card, "VISA •••• 4242");
         Book(p.Miguel, f.G650, "MNL", "SIN", Ph(-45, 10), 10, Outcome.Completed, PaymentMethod.Crypto, "USDT_TRC20 TQx3Lm…9fKa",
             insured: true);
@@ -535,7 +535,7 @@ public class DbSeeder(
         // Cancellations: >48 h (full refund), 24–48 h (50%), unpaid hold, operator cancellation
         Book(p.Juan, f.Phenom, "MNL", "USU", Ph(-25, 8), 4, Outcome.CancelledFull, PaymentMethod.Card, "VISA •••• 4242",
             bookedDaysBefore: 15, reason: "Business meeting moved to next month.");
-        Book(p.Sofia, f.Caravan, "PPS", "USU", Ph(-12, 10), 5, Outcome.CancelledHalf, PaymentMethod.Ewallet, "GCASH •••• 4567",
+        Book(p.Sofia, f.Caravan, "PPS", "USU", Ph(-12, 10), 5, Outcome.CancelledHalf, PaymentMethod.Ewallet, "QR Ph •••• 4567",
             reason: "Family emergency.");
         Book(p.Ana, f.Aw139, "MNL", "MPH", Ph(-8, 9), 6, Outcome.HoldExpired, PaymentMethod.Card, "VISA •••• 0002", bookedDaysBefore: 4);
         Book(p.Miguel, f.S76, "CEB", "TAG", Ph(-3, 13), 4, Outcome.CancelledByOperator, PaymentMethod.Wallet, "FLYNX Wallet",
@@ -544,7 +544,7 @@ public class DbSeeder(
         // Upcoming confirmed trips
         Book(p.Juan, f.Bell505, "BGCH", "TGYH", Ph(1, 16), 3, Outcome.Confirmed, PaymentMethod.Card, "VISA •••• 4242", points: 1000,
             bookedDaysBefore: 3, requests: "Please have a car waiting at Tagaytay Highlands.");
-        Book(p.Ana, f.H125, "MKTH", "MPH", Ph(2, 6, 30), 4, Outcome.Confirmed, PaymentMethod.Ewallet, "GCASH •••• 3321", insured: true);
+        Book(p.Ana, f.H125, "MKTH", "MPH", Ph(2, 6, 30), 4, Outcome.Confirmed, PaymentMethod.Ewallet, "QR Ph •••• 3321", insured: true);
         Book(p.Juan, f.Challenger, "MNL", "DVO", Ph(3, 8), 6, Outcome.Confirmed, PaymentMethod.Card, "VISA •••• 4242", insured: true,
             bookedDaysBefore: 6);
         Book(p.Sofia, f.Pc12, "CEB", "ILO", Ph(5, 13), 4, Outcome.Confirmed, PaymentMethod.Wallet, "FLYNX Wallet", bookedDaysBefore: 2);

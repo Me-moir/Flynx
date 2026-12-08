@@ -172,7 +172,7 @@ export function SignInForm({ portal, next, registerHref }: { portal: Portal; nex
             </Link>
           }
         />
-        <Button type="submit" size="lg" className="w-full" loading={busy}>
+        <Button icon="log-in" type="submit" size="lg" className="w-full" loading={busy}>
           Sign in
         </Button>
       </form>
@@ -263,7 +263,7 @@ export function SignUpForm({ portal, next, signInHref }: { portal: Exclude<Porta
           hint="At least 8 characters, with letters and numbers."
         />
         <TextField label="Confirm password" type="password" autoComplete="new-password" value={confirm} onValue={setConfirm} error={errors.confirm} />
-        <Button type="submit" size="lg" className="w-full" loading={busy}>
+        <Button icon="user-plus" type="submit" size="lg" className="w-full" loading={busy}>
           Create account
         </Button>
       </form>

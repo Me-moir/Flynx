@@ -1,6 +1,5 @@
 "use client";
 
-import { Pencil, Plus, Trash } from "lucide-react";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { api, toApiError } from "@/lib/api";
@@ -133,12 +132,12 @@ export function LiveManager({ admin, bookingsPath }: { admin?: boolean; bookings
       align: "right",
       cell: (d) => (
         <div className="flex justify-end gap-1">
-          <Button size="sm" variant="ghost" onClick={() => setEditing(d)}>
-            <Pencil className="size-4" aria-hidden /> Edit
+          <Button icon="pencil" size="sm" variant="ghost" onClick={() => setEditing(d)}>
+            Edit
           </Button>
           <ConfirmButton
             label={<span className="sr-only">Delete report</span>}
-            icon={<Trash className="size-4" aria-hidden />}
+            icon="trash"
             variant="ghost"
             title="Delete this position report?"
             body={<p>Customers tracking the flight will see the previous report instead.</p>}
@@ -163,16 +162,16 @@ export function LiveManager({ admin, bookingsPath }: { admin?: boolean; bookings
           <>
             {admin && (
               <>
-                <Button variant="secondary" loading={busy === "tick"} onClick={() => void runAdmin("tick")}>
+                <Button icon="refresh" variant="secondary" loading={busy === "tick"} onClick={() => void runAdmin("tick")}>
                   Run the simulator now
                 </Button>
-                <Button variant="secondary" loading={busy === "demo"} onClick={() => void runAdmin("demo")}>
+                <Button icon="plane" variant="secondary" loading={busy === "demo"} onClick={() => void runAdmin("demo")}>
                   Start a demo flight
                 </Button>
               </>
             )}
-            <Button onClick={() => setEditing("new")}>
-              <Plus className="size-4" aria-hidden /> Post a position report
+            <Button icon="plus" onClick={() => setEditing("new")}>
+              Post a position report
             </Button>
           </>
         }
@@ -229,7 +228,7 @@ export function LiveManager({ admin, bookingsPath }: { admin?: boolean; bookings
                     </div>
                     <div className="flex shrink-0 flex-col items-end gap-1.5">
                       <Badge tone={flightStatus[f.flightStatus].tone}>{flightStatus[f.flightStatus].label}</Badge>
-                      <Button size="sm" variant="ghost" onClick={() => setEditing({ aircraftId: f.aircraft.id, reservationId: f.reservationId, status: f })}>
+                      <Button icon="pin" size="sm" variant="ghost" onClick={() => setEditing({ aircraftId: f.aircraft.id, reservationId: f.reservationId, status: f })}>
                         Post update
                       </Button>
                     </div>
@@ -451,10 +450,10 @@ function PositionDialog({
           <TextField label="Heading (°)" type="number" inputMode="numeric" value={v.headingDeg} onValue={(x) => form.set("headingDeg", x)} error={form.errors.headingDeg} />
         </fieldset>
         <div className="flex justify-end gap-2 border-t border-rule pt-4">
-          <Button variant="secondary" onClick={onClose} disabled={form.submitting}>
+          <Button icon="x" variant="secondary" onClick={onClose} disabled={form.submitting}>
             Cancel
           </Button>
-          <Button type="submit" loading={form.submitting}>
+          <Button icon="send" type="submit" loading={form.submitting}>
             {existing ? "Save report" : "Post report"}
           </Button>
         </div>

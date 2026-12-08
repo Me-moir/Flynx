@@ -1,6 +1,5 @@
 "use client";
 
-import { Pencil, Plus, Trash } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { ChartMap } from "@/components/chart-map";
 import { ConfirmButton, Modal } from "@/components/modal";
@@ -86,12 +85,12 @@ export default function AdminAirportsPage() {
       align: "right",
       cell: (a) => (
         <div className="flex justify-end gap-1">
-          <Button size="sm" variant="ghost" onClick={() => setEditing(a)} aria-label={`Edit ${a.code}`}>
-            <Pencil className="size-4" aria-hidden /> Edit
+          <Button icon="pencil" size="sm" variant="ghost" onClick={() => setEditing(a)} aria-label={`Edit ${a.code}`}>
+            Edit
           </Button>
           <ConfirmButton
             label={<span className="sr-only">Delete {a.code}</span>}
-            icon={<Trash className="size-4" aria-hidden />}
+            icon="trash"
             variant="ghost"
             title={`Delete ${a.code}?`}
             body={
@@ -119,8 +118,8 @@ export default function AdminAirportsPage() {
         title="Airports and heliports"
         description="Where customers can fly from and to, and where aircraft are based. Helicopters can use both; planes only use airports."
         actions={
-          <Button onClick={() => setEditing("new")}>
-            <Plus className="size-4" aria-hidden /> Add airport
+          <Button icon="plus" onClick={() => setEditing("new")}>
+            Add airport
           </Button>
         }
       />
@@ -266,10 +265,10 @@ function AirportDialog({ airport, onClose, onSaved }: { airport: Airport | "new"
           onChange={(x) => form.set("isActive", x)}
         />
         <div className="flex justify-end gap-2 border-t border-rule pt-4">
-          <Button variant="secondary" onClick={onClose} disabled={form.submitting}>
+          <Button icon="x" variant="secondary" onClick={onClose} disabled={form.submitting}>
             Cancel
           </Button>
-          <Button type="submit" loading={form.submitting}>
+          <Button icon="check" type="submit" loading={form.submitting}>
             {existing ? "Save changes" : "Add airport"}
           </Button>
         </div>

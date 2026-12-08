@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container, PageHeader } from "@/components/ui";
+import { AIRCRAFT_PHOTOS } from "@/lib/aircraft-photos";
 import { HERO_PHOTO, PLACE_PHOTOS } from "@/lib/place-photos";
 
 export const metadata: Metadata = { title: "Photo credits | FLYNX" };
 
-const photos = [HERO_PHOTO, ...Object.values(PLACE_PHOTOS)];
+const photos = [HERO_PHOTO, ...AIRCRAFT_PHOTOS, ...Object.values(PLACE_PHOTOS)];
 
 export default function CreditsPage() {
   return (
     <Container narrow>
       <PageHeader
         title="Photo credits"
-        description="The photos of places on this site come from Wikimedia Commons and are used under their Creative Commons licences. Thank you to the photographers."
+        description="The photos on this site come from Wikimedia Commons and are used under their Creative Commons licences or are in the public domain. The aircraft photos show other owners' aircraft of the same models as the FLYNX fleet. Thank you to the photographers."
       />
       <ul className="divide-y divide-rule border-y border-rule">
         {photos.map((p) => (
@@ -34,6 +35,13 @@ export default function CreditsPage() {
           </li>
         ))}
       </ul>
+      <p className="mt-6 text-sm text-ink-2">
+        The traveller portraits on the home page are placeholder stock photos from Unsplash, used under the{" "}
+        <a href="https://unsplash.com/license" className="text-blue hover:underline" rel="license noreferrer" target="_blank">
+          Unsplash License
+        </a>
+        . They do not show FLYNX customers.
+      </p>
     </Container>
   );
 }

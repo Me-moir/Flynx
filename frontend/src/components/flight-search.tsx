@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeftRight, Check, ChevronDown, Search } from "lucide-react";
+import { ArrowLeftRight, Check, ChevronDown } from "lucide-react";
 import { useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { defaultDeparture } from "@/lib/format";
 import type { Airport, AirportSummary } from "@/lib/types";
@@ -291,15 +291,13 @@ export function FlightSearchForm({
         <div className={cx("flex flex-col gap-4 sm:flex-row sm:items-center", bar ? "sm:pb-2.5" : "sm:justify-between sm:pb-0.5")}>
           <CheckboxField label="Add trip insurance" description="₱1,500 per passenger, per flight leg" checked={v.insured} onChange={(c) => set("insured", c)} />
           {!bar && (
-            <Button type="submit" size="lg" loading={busy} className="sm:min-w-44">
-              <Search className="size-4" aria-hidden />
+            <Button icon="search" type="submit" size="lg" loading={busy} className="sm:min-w-44">
               Find aircraft
             </Button>
           )}
         </div>
         {bar && (
-          <Button type="submit" size="lg" loading={busy} className="w-full sm:w-auto sm:min-w-44">
-            <Search className="size-4" aria-hidden />
+          <Button icon="search" type="submit" size="lg" loading={busy} className="w-full sm:w-auto sm:min-w-44">
             Find aircraft
           </Button>
         )}

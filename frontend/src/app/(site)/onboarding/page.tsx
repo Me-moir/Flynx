@@ -68,10 +68,10 @@ function Onboarding() {
         <FormError message={form.formError} />
         <ProfileFields values={form.values} set={form.set} errors={form.errors} />
         <div className="flex flex-wrap items-center gap-3 border-t border-rule pt-5">
-          <Button type="submit" size="lg" loading={form.submitting}>
+          <Button icon="user-plus" type="submit" size="lg" loading={form.submitting}>
             Create my profile
           </Button>
-          <Button variant="ghost" onClick={() => void auth.signOut()}>
+          <Button icon="log-out" variant="ghost" onClick={() => void auth.signOut()}>
             Sign out
           </Button>
         </div>

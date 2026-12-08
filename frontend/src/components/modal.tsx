@@ -1,8 +1,8 @@
 "use client";
 
-import { X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { toApiError } from "@/lib/api";
+import { AnimatedIcon, type IconName } from "./animated-icon";
 import { Button, FormError, cx } from "./ui";
 
 /**
@@ -23,7 +23,7 @@ export function Modal({
   description?: ReactNode;
   children?: ReactNode;
   footer?: ReactNode;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "xl";
 }) {
   const ref = useRef<HTMLDialogElement>(null);
 
@@ -44,7 +44,7 @@ export function Modal({
       className={cx(
         // The dialog sits in the DOM wherever it is opened (often a right-aligned table cell), so reset inherited text styles.
         "glass-raised pop-in m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-visible rounded-[26px] p-0 text-left font-normal whitespace-normal text-ink",
-        size === "sm" ? "max-w-md" : size === "lg" ? "max-w-3xl" : "max-w-xl",
+        size === "sm" ? "max-w-md" : size === "lg" ? "max-w-3xl" : size === "xl" ? "max-w-5xl" : "max-w-xl",
       )}
     >
       {open && (
@@ -54,11 +54,11 @@ export function Modal({
               <h2 className="font-semiwide text-[1.15rem] font-semibold leading-tight">{title}</h2>
               {description && <p className="mt-1.5 text-sm text-ink-2">{description}</p>}
             </div>
-            <button type="button" onClick={onClose} className="-mr-2 -mt-1 grid size-8 shrink-0 place-items-center rounded-full text-ink-3 transition-colors hover:bg-ink/[0.07] hover:text-ink" aria-label="Close">
-              <X className="size-[1.1rem]" aria-hidden />
+            <button type="button" onClick={onClose} className="ai-trigger -mr-2 -mt-1 grid size-8 shrink-0 place-items-center rounded-full text-ink-3 transition-colors hover:bg-ink/[0.07] hover:text-ink" aria-label="Close">
+              <AnimatedIcon name="x" className="size-[1.1rem]" />
             </button>
           </div>
-          <div className="overflow-y-auto px-6 pb-5 pt-2">{children}</div>
+          <div className="scrollbar-thin overflow-y-auto px-6 pb-5 pt-2">{children}</div>
           {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-rule px-6 py-4">{footer}</div>}
         </div>
       )}
@@ -91,7 +91,7 @@ export function ConfirmButton({
   variant?: "danger" | "secondary" | "ghost" | "primary";
   size?: "sm" | "md";
   disabled?: boolean;
-  icon?: ReactNode;
+  icon?: IconName;
 }) {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -115,13 +115,13 @@ export function ConfirmButton({
       <Button
         variant={variant}
         size={size}
+        icon={icon}
         disabled={disabled}
         onClick={() => {
           setError(null);
           setOpen(true);
         }}
       >
-        {icon}
         {label}
       </Button>
       <Modal
@@ -131,10 +131,10 @@ export function ConfirmButton({
         size="sm"
         footer={
           <>
-            <Button variant="secondary" onClick={() => setOpen(false)} disabled={busy}>
+            <Button variant="secondary" icon="undo" onClick={() => setOpen(false)} disabled={busy}>
               Keep it
             </Button>
-            <Button variant={tone === "danger" ? "dark" : "primary"} onClick={run} loading={busy} className={tone === "danger" ? "bg-danger! text-white! hover:bg-danger/90!" : undefined}>
+            <Button variant={tone === "danger" ? "dark" : "primary"} icon={tone === "danger" ? "trash" : "check"} onClick={run} loading={busy} className={tone === "danger" ? "bg-danger! text-white! hover:bg-danger/90!" : undefined}>
               {confirmLabel}
             </Button>
           </>

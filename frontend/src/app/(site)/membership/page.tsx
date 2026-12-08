@@ -12,12 +12,12 @@ import { date, peso } from "@/lib/format";
 import { useApi } from "@/lib/hooks";
 import type { MySubscription, SubscriptionTier, Wallet } from "@/lib/types";
 
-/** Card colours from the free tier up: slate, silver, gold, then a deep night sky. */
+/** Card colours from the free tier up: slate, silver, gold, then a deep royal blue. */
 const CARD_FINISH = [
   "bg-[linear-gradient(135deg,#5e5f62,#2a2b2d)] text-white",
   "bg-[linear-gradient(135deg,#eef2f8,#aab5cb_55%,#7c88a5)] text-[#141c33]",
   "bg-[linear-gradient(135deg,#ffe4b8,#e6a95c_50%,#b5742e)] text-[#2a1a06]",
-  "bg-[linear-gradient(135deg,#1f2022,#1d7a4e_55%,#2db674)] text-white",
+  "bg-[linear-gradient(135deg,#061651,#153371_50%,#3e77b6)] text-white",
 ];
 
 /** The membership as a card in your wallet: tier name, the FLYNX mark and a sheen. */
@@ -28,7 +28,7 @@ function MemberCard({ name, level }: { name: string; level: number }) {
       <span aria-hidden className="absolute inset-0 bg-[linear-gradient(115deg,transparent_35%,rgb(255_255_255/0.22)_48%,transparent_60%)]" />
       <div className="relative flex h-full flex-col justify-between">
         <span className="flex items-center gap-1.5 font-wide text-[0.8rem] font-[620] tracking-[0.16em] opacity-85">
-          <BrandMark className="size-5" />
+          <BrandMark mono className="size-5" />
           FLYNX
         </span>
         <span className="font-wide text-[1.45rem] font-[420] leading-none tracking-[-0.01em]">{name}</span>
@@ -63,7 +63,7 @@ export default function MembershipPage() {
     if (auth.status === "loading") return null;
     if (!auth.session || auth.status === "signed_out")
       return (
-        <ButtonLink href="/login?next=/membership" size="sm" variant={t.monthlyFee > 0 ? "primary" : "secondary"}>
+        <ButtonLink icon="log-in" href="/login?next=/membership" size="sm" variant={t.monthlyFee > 0 ? "primary" : "secondary"}>
           Sign in to join
         </ButtonLink>
       );
@@ -73,6 +73,7 @@ export default function MembershipPage() {
       return isCurrent ? null : (
         <ConfirmButton
           label={`Switch to ${t.name}`}
+          icon="sparkles"
           variant="secondary"
           tone="primary"
           title={`Switch to ${t.name}?`}
@@ -89,7 +90,7 @@ export default function MembershipPage() {
         />
       );
     return (
-      <Button size="sm" variant={isCurrent ? "secondary" : "primary"} onClick={() => setBuying(t)}>
+      <Button icon="sparkles" size="sm" variant={isCurrent ? "secondary" : "primary"} onClick={() => setBuying(t)}>
         {isCurrent ? "Add another month" : `Join for ${peso(t.monthlyFee)}`}
       </Button>
     );

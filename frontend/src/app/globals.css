@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 /*
-  FLYNX design system, in the colours of the brand logo: FLYNX green (#2db674) with charcoal greys
-  (#58595b, #414143) on white.
+  FLYNX design system, in the colours of the brand logo: royal navy (#153371) and sea blue (#3e77b6),
+  with the wordmark's deep-to-light blue ramp (#061651 -> #29599d -> #68a5d1).
   Two themes share one set of token names:
-    day (default): white and pale grey with frosted glass panels, green for the main action.
-    night: charcoal, with the same green.
+    day (default): pale blue-white with frosted glass panels, royal blue for the main action.
+    night: deep sea navy, with a brighter sea blue for the main action.
   Token names stay semantic: ink = text, rule = hairlines, surface = glass fill, paper = page canvas,
-  accent = the main action on each screen, blue = links and information (a deep green here),
-  brand = the logo green itself.
+  accent = the main action on each screen, blue = links and information,
+  brand = the logo navy itself, logo-* = the two tones of the mark and the wordmark ramp.
 */
 
 @custom-variant day (&:where([data-theme="day"], [data-theme="day"] *));
@@ -17,104 +17,110 @@
 :root,
 [data-theme="day"] {
   color-scheme: light;
-  --brand: #2db674;
-  --paper: #eef1ef;
-  --paper-2: #f8f9f8;
-  --ink: #1f2022;
-  --ink-2: #47484b;
-  --ink-3: #626467;
-  --rule: rgb(65 65 67 / 0.1);
-  --rule-strong: rgb(65 65 67 / 0.19);
+  --brand: #153371;
+  --logo-deep: #153371;
+  --logo-sea: #3e77b6;
+  --logo-ramp: linear-gradient(90deg, #061651 0%, #1a3a82 30%, #29599d 50%, #4a86c2 72%, #68a5d1 100%);
+  --paper: #edf1f8;
+  --paper-2: #f7f9fd;
+  --ink: #0e1a36;
+  --ink-2: #3a4664;
+  --ink-3: #5a6684;
+  --rule: rgb(21 51 113 / 0.1);
+  --rule-strong: rgb(21 51 113 / 0.2);
   --surface: rgb(255 255 255 / 0.66);
   --surface-2: rgb(255 255 255 / 0.92);
   --surface-solid: #ffffff;
   --field: rgb(255 255 255 / 0.76);
   --field-hover: rgb(255 255 255 / 0.95);
   --glass-edge: rgb(255 255 255 / 0.9);
-  --accent: #2db674;
-  --accent-strong: #26a467;
-  --accent-ink: #04170d;
-  --blue: #137447;
+  --accent: #1d4592;
+  --accent-strong: #153371;
+  --accent-ink: #ffffff;
+  --blue: #2a5ea8;
   --ok: #0f7d4c;
   --warn: #8f5a00;
   --warn-tint: color-mix(in oklab, #f7b23b 20%, transparent);
   --danger: #c22a3c;
-  --shadow-panel: 0 24px 50px -30px rgb(31 32 34 / 0.28);
-  --shadow-float: 0 30px 70px -26px rgb(31 32 34 / 0.36);
+  --shadow-panel: 0 24px 50px -30px rgb(14 26 54 / 0.3);
+  --shadow-float: 0 30px 70px -26px rgb(14 26 54 / 0.38);
   /* Charts and maps */
-  --sea: #dde8e3;
-  --sea-deep: #c6d9d0;
-  --land: #fbfcfb;
-  --land-far: #f0f3f1;
-  --coast: #9fb6ab;
-  --grid: rgb(65 65 67 / 0.09);
-  --series: #2db674;
-  --series-hover: #48c98a;
+  --sea: #d9e4f3;
+  --sea-deep: #c2d3ea;
+  --land: #fbfcfe;
+  --land-far: #eef2f9;
+  --coast: #97abc9;
+  --grid: rgb(21 51 113 / 0.09);
+  --series: #3e77b6;
+  --series-hover: #5b93cf;
   /* Aircraft portraits (components/art/aircraft-art.tsx) and their sky stage */
   --ac-hi: #ffffff;
-  --ac-mid: #e9ecea;
-  --ac-lo: #a3a8a6;
-  --ac-dark: #2a2b2d;
-  --ac-glass-hi: #5e6466;
-  --ac-stripe: #2db674;
-  --ac-pin: #2db674;
+  --ac-mid: #e8ecf2;
+  --ac-lo: #a2abb9;
+  --ac-dark: #1b2436;
+  --ac-glass-hi: #56647c;
+  --ac-stripe: #153371;
+  --ac-pin: #3e77b6;
   --ac-rim: #ffffff;
-  --ac-rotor: #414143;
-  --stage-1: #8fc0de;
-  --stage-2: #c3ddec;
-  --stage-3: #eef4f0;
+  --ac-rotor: #33415c;
+  --stage-1: #7fb0dc;
+  --stage-2: #bcd6ee;
+  --stage-3: #edf3fa;
   --stage-sun: #ffffff;
   --stage-cloud: #ffffff;
 }
 
 [data-theme="night"] {
   color-scheme: dark;
-  --brand: #2db674;
-  --paper: #18191b;
-  --paper-2: #1e1f21;
-  --ink: #f1f2f1;
-  --ink-2: #bdbfc0;
-  --ink-3: #909395;
-  --rule: rgb(255 255 255 / 0.09);
-  --rule-strong: rgb(255 255 255 / 0.18);
-  --surface: rgb(46 47 50 / 0.58);
-  --surface-2: rgb(50 51 54 / 0.9);
-  --surface-solid: #2a2b2e;
-  --field: rgb(255 255 255 / 0.045);
-  --field-hover: rgb(255 255 255 / 0.07);
-  --glass-edge: rgb(255 255 255 / 0.1);
-  --accent: #2db674;
-  --accent-strong: #3cc985;
-  --accent-ink: #04170d;
-  --blue: #72d9a5;
+  --brand: #6aa3d8;
+  --logo-deep: #4f82c9;
+  --logo-sea: #8cc0ea;
+  --logo-ramp: linear-gradient(90deg, #6f9be0 0%, #7eaee3 40%, #9ccaf0 100%);
+  --paper: #081127;
+  --paper-2: #0c1731;
+  --ink: #eef3fc;
+  --ink-2: #b3bfd6;
+  --ink-3: #8592ad;
+  --rule: rgb(160 195 255 / 0.1);
+  --rule-strong: rgb(160 195 255 / 0.2);
+  --surface: rgb(20 36 70 / 0.58);
+  --surface-2: rgb(22 39 76 / 0.92);
+  --surface-solid: #13213f;
+  --field: rgb(160 195 255 / 0.05);
+  --field-hover: rgb(160 195 255 / 0.08);
+  --glass-edge: rgb(200 220 255 / 0.1);
+  --accent: #3e77b6;
+  --accent-strong: #4f8bcd;
+  --accent-ink: #ffffff;
+  --blue: #8cc0ea;
   --ok: #5fdca0;
   --warn: #f5cd69;
   --warn-tint: color-mix(in oklab, #f5cd69 15%, transparent);
   --danger: #ff7d89;
-  --shadow-panel: 0 30px 60px -34px rgb(0 0 0 / 0.75);
-  --shadow-float: 0 34px 80px -28px rgb(0 0 0 / 0.85);
-  --sea: #1c1e20;
-  --sea-deep: #23292a;
-  --land: #2c2e31;
-  --land-far: #26282a;
-  --coast: #55625c;
-  --grid: rgb(255 255 255 / 0.1);
-  --series: #2db674;
-  --series-hover: #5fdca0;
-  --ac-hi: #f4f5f4;
-  --ac-mid: #d3d6d5;
-  --ac-lo: #858a89;
-  --ac-dark: #1a1b1d;
-  --ac-glass-hi: #5a6062;
-  --ac-stripe: #2db674;
-  --ac-pin: #2db674;
-  --ac-rim: rgb(220 245 232 / 0.9);
-  --ac-rotor: #c9cccb;
-  --stage-1: #1a1c1f;
-  --stage-2: #2a2f2e;
-  --stage-3: #2e443b;
-  --stage-sun: #9be3bd;
-  --stage-cloud: #9fb8ab;
+  --shadow-panel: 0 30px 60px -34px rgb(0 4 16 / 0.8);
+  --shadow-float: 0 34px 80px -28px rgb(0 4 16 / 0.9);
+  --sea: #0a1430;
+  --sea-deep: #0f1e42;
+  --land: #172747;
+  --land-far: #13213e;
+  --coast: #3a5580;
+  --grid: rgb(160 195 255 / 0.1);
+  --series: #4f8bcd;
+  --series-hover: #8cc0ea;
+  --ac-hi: #f3f6fb;
+  --ac-mid: #d0d8e5;
+  --ac-lo: #8390a6;
+  --ac-dark: #0d1629;
+  --ac-glass-hi: #52627e;
+  --ac-stripe: #6aa3d8;
+  --ac-pin: #8cc0ea;
+  --ac-rim: rgb(215 232 255 / 0.9);
+  --ac-rotor: #c3cee0;
+  --stage-1: #071028;
+  --stage-2: #12244c;
+  --stage-3: #1e3f72;
+  --stage-sun: #a9cff2;
+  --stage-cloud: #8ca7cc;
 }
 
 @theme inline {
@@ -193,11 +199,11 @@
     opacity: 0.35;
   }
   dialog::backdrop {
-    background: rgb(10 10 12 / 0.55);
+    background: rgb(3 8 22 / 0.58);
     backdrop-filter: blur(6px);
   }
   [data-theme="day"] dialog::backdrop {
-    background: rgb(31 32 34 / 0.3);
+    background: rgb(14 26 54 / 0.3);
   }
   option,
   optgroup {
@@ -237,8 +243,8 @@
 }
 /* Glass laid directly on artwork (hero, cards over illustrations): always dark and legible. */
 @utility glass-on-art {
-  color: #f1f2f1;
-  background: rgb(20 21 23 / 0.45);
+  color: #eef3fc;
+  background: rgb(6 14 36 / 0.45);
   border: 1px solid rgb(255 255 255 / 0.16);
   box-shadow:
     inset 0 1px 0 0 rgb(255 255 255 / 0.18),
@@ -249,14 +255,17 @@
 
 @utility glass-dock {
   background-color: color-mix(in srgb, var(--surface-solid) 38%, transparent);
+  /* A dark navy wash over the frosted glass so the dock reads as a tinted bar, not a clear pane. */
+  background-image: linear-gradient(rgb(6 14 36 / var(--dock-tint, 0.08)), rgb(6 14 36 / var(--dock-tint, 0.08)));
   border: 1px solid var(--rule-strong);
   box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow-panel);
   -webkit-backdrop-filter: blur(16px) saturate(150%);
   backdrop-filter: blur(16px) saturate(150%);
 
   &[data-over-art] {
-    color: #f1f2f1;
-    background-color: rgb(20 21 23 / 0.3);
+    color: #eef3fc;
+    background-color: rgb(6 14 36 / 0.5);
+    background-image: none;
     border-color: rgb(255 255 255 / 0.2);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.24), var(--shadow-panel);
   }
@@ -267,8 +276,31 @@
   opacity: calc(1 - var(--dock-slide, 0));
 }
 
-.site-header-dock[data-hidden] {
+.site-header[data-dock-hidden] .site-header-dock {
   pointer-events: none;
+}
+
+.glass-dock::after,
+.site-header::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  background-color: var(--brand);
+  scale: var(--dock-scroll-progress, 0) 1;
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.glass-dock::after {
+  inset-inline: 1.5rem;
+  bottom: -1px;
+  border-radius: 9999px;
+}
+
+.site-header::after {
+  inset-inline: 0;
+  top: 0;
+  opacity: var(--dock-slide, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -276,8 +308,12 @@
     translate: none;
     opacity: 1;
   }
-  .site-header-dock[data-hidden] {
+  .site-header::after,
+  .site-header[data-dock-hidden] .site-header-dock {
     opacity: 0;
+  }
+  .site-header[data-dock-hidden]::after {
+    opacity: 1;
   }
 }
 
@@ -311,6 +347,249 @@
   }
 }
 
+/* ------------------------------------------------------------------ animated icons */
+
+/* Parts of an <AnimatedIcon> move when the button holding it (.btn, or any .ai-trigger) is hovered or
+   focused from the keyboard. Each motion plays once per hover, except the arrows, which keep nudging. */
+.ai :is(.ai-part, .ai-lid, .ai-cell, .ai-head, .ai-twinkle, .ai-bar, .ai-hand-long, .ai-hand-short) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ai .ai-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai {
+  --ai-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ai-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-arrow-right .ai-part {
+  animation: ai-nudge-x 0.9s var(--ai-ease) infinite;
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-arrow-left .ai-part {
+  --ai-dx: -3px;
+  animation: ai-nudge-x 0.9s var(--ai-ease) infinite;
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) :is(.ai-plus, .ai-x) .ai-part,
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-user-plus .ai-part {
+  animation: ai-quarter-turn 0.5s var(--ai-spring);
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) :is(.ai-check, .ai-shield, .ai-pencil, .ai-card) .ai-draw {
+  animation: ai-draw 0.55s var(--ai-ease) both;
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) :is(.ai-shield, .ai-card) .ai-draw {
+  animation-delay: 0.1s;
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-pencil .ai-part {
+  transform-origin: 0% 100%;
+  animation: ai-wiggle 0.6s var(--ai-ease);
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-trash .ai-lid {
+  transform-origin: 0% 100%;
+  animation: ai-lid 0.6s var(--ai-spring);
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-printer .ai-part {
+  animation: ai-feed 0.7s var(--ai-ease);
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-download .ai-part {
+  animation: ai-drop 0.6s var(--ai-ease);
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-search .ai-part {
+  animation: ai-orbit 0.8s ease-in-out;
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-grid .ai-cell {
+  animation: ai-pinch 0.45s var(--ai-ease) both;
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-grid .ai-cell:nth-child(2) { animation-delay: 0.06s; }
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-grid .ai-cell:nth-child(3) { animation-delay: 0.12s; }
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-grid .ai-cell:nth-child(4) { animation-delay: 0.18s; }
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) :is(.ai-log-in, .ai-log-out) .ai-part {
+  animation: ai-pass-through 0.6s var(--ai-ease);
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-user .ai-part,
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-user-plus .ai-head {
+  animation: ai-bob 0.55s var(--ai-ease);
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-users .ai-part {
+  animation: ai-shift 0.55s var(--ai-ease);
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) :is(.ai-send, .ai-plane) .ai-part {
+  animation: ai-fly 0.75s var(--ai-ease);
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-refresh .ai-part {
+  animation: ai-spin 0.7s var(--ai-ease);
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-refund .ai-part {
+  --ai-turn: -360deg;
+  animation: ai-spin 0.7s var(--ai-ease);
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-undo .ai-part {
+  animation: ai-rewind 0.55s var(--ai-ease);
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-clock .ai-hand-long {
+  transform-origin: 50% 100%;
+  animation: ai-spin 0.8s var(--ai-ease);
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-clock .ai-hand-short {
+  --ai-turn: 30deg;
+  transform-origin: 0% 0%;
+  animation: ai-spin 0.8s var(--ai-ease);
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-card .ai-part {
+  animation: ai-tilt 0.6s var(--ai-spring);
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-wallet .ai-part {
+  --ai-dx: 2.5px;
+  animation: ai-nudge-x 0.5s var(--ai-ease);
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-sparkles .ai-part {
+  animation: ai-sparkle 0.6s var(--ai-spring);
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-sparkles .ai-twinkle {
+  animation: ai-twinkle 0.6s var(--ai-ease) both;
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-sparkles .ai-twinkle:last-child { animation-delay: 0.15s; }
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-tag .ai-part {
+  transform-origin: 27.5% 27.5%;
+  animation: ai-swing 0.8s ease-in-out;
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-ticket .ai-part {
+  animation: ai-tilt 0.6s var(--ai-spring);
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-eye .ai-part {
+  animation: ai-blink 0.5s ease-in-out;
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-key .ai-part {
+  animation: ai-turn-key 0.7s var(--ai-ease);
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-chart .ai-bar {
+  transform-origin: 50% 100%;
+  animation: ai-grow 0.5s var(--ai-spring) both;
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-chart .ai-bar:nth-of-type(3) { animation-delay: 0.08s; }
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-chart .ai-bar:nth-of-type(4) { animation-delay: 0.16s; }
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-list .ai-draw {
+  animation: ai-draw 0.4s var(--ai-ease) both;
+}
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-list .ai-draw:nth-of-type(5) { animation-delay: 0.08s; }
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-list .ai-draw:nth-of-type(6) { animation-delay: 0.16s; }
+:is(.btn, .ai-trigger):is(:hover, :focus-visible) .ai-pin .ai-part {
+  animation: ai-hop 0.7s var(--ai-ease);
+}
+
+@keyframes ai-nudge-x {
+  0%, 100% { translate: 0; }
+  50% { translate: var(--ai-dx, 3px); }
+}
+@keyframes ai-quarter-turn {
+  from { rotate: 0deg; }
+  to { rotate: 90deg; }
+}
+@keyframes ai-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ai-wiggle {
+  0%, 100% { rotate: 0deg; }
+  20% { rotate: -14deg; }
+  40% { rotate: 10deg; }
+  60% { rotate: -6deg; }
+  80% { rotate: 3deg; }
+}
+@keyframes ai-lid {
+  0%, 100% { rotate: 0deg; translate: 0; }
+  45% { rotate: -18deg; translate: 0 -2px; }
+}
+@keyframes ai-feed {
+  0% { translate: 0; }
+  35% { translate: 0 -4px; }
+  100% { translate: 0; }
+}
+@keyframes ai-drop {
+  0%, 100% { translate: 0; }
+  35% { translate: 0 3px; }
+  65% { translate: 0 -1.5px; }
+}
+@keyframes ai-orbit {
+  0%, 100% { translate: 0 0; }
+  25% { translate: -1.5px -1.5px; }
+  50% { translate: 1.5px -1.5px; }
+  75% { translate: 1.5px 1.5px; }
+}
+@keyframes ai-pinch {
+  0%, 100% { scale: 1; }
+  50% { scale: 0.55; }
+}
+@keyframes ai-pass-through {
+  0% { translate: 0; opacity: 1; }
+  45% { translate: 5px; opacity: 0; }
+  46% { translate: -5px; opacity: 0; }
+  100% { translate: 0; opacity: 1; }
+}
+@keyframes ai-bob {
+  0%, 100% { translate: 0; }
+  40% { translate: 0 -2px; }
+  70% { translate: 0 0.5px; }
+}
+@keyframes ai-shift {
+  0%, 100% { translate: 0; }
+  50% { translate: 2px; }
+}
+@keyframes ai-fly {
+  0% { translate: 0 0; opacity: 1; }
+  45% { translate: 9px -9px; opacity: 0; }
+  46% { translate: -9px 9px; opacity: 0; }
+  100% { translate: 0 0; opacity: 1; }
+}
+@keyframes ai-spin {
+  from { rotate: 0deg; }
+  to { rotate: var(--ai-turn, 360deg); }
+}
+@keyframes ai-rewind {
+  0%, 100% { translate: 0; rotate: 0deg; }
+  40% { translate: -2px; rotate: -14deg; }
+}
+@keyframes ai-tilt {
+  0%, 100% { rotate: 0deg; scale: 1; }
+  40% { rotate: -10deg; scale: 1.08; }
+}
+@keyframes ai-sparkle {
+  0%, 100% { rotate: 0deg; scale: 1; }
+  50% { rotate: 20deg; scale: 0.75; }
+}
+@keyframes ai-twinkle {
+  0%, 100% { scale: 1; opacity: 1; }
+  40% { scale: 0; opacity: 0; }
+}
+@keyframes ai-swing {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: -16deg; }
+  50% { rotate: 10deg; }
+  75% { rotate: -5deg; }
+}
+@keyframes ai-blink {
+  0%, 100% { scale: 1 1; }
+  35% { scale: 1 0.1; }
+  60% { scale: 1 1; }
+}
+@keyframes ai-turn-key {
+  0%, 100% { rotate: 0deg; }
+  40% { rotate: -25deg; }
+  70% { rotate: 8deg; }
+}
+@keyframes ai-grow {
+  from { scale: 1 0.1; }
+  to { scale: 1 1; }
+}
+@keyframes ai-hop {
+  0%, 100% { translate: 0; }
+  30% { translate: 0 -4px; }
+  55% { translate: 0; }
+  75% { translate: 0 -1.5px; }
+}
+
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass,
   .glass-raised {
@@ -321,8 +600,26 @@
   }
   .glass-on-art,
   .glass-dock[data-over-art] {
-    background: rgb(20 21 23 / 0.9);
+    background: rgb(6 14 36 / 0.9);
   }
+}
+
+/* Night buttons keep the deeper sea blue so their white labels stay legible; accent-coloured text on the
+   dark canvas is lifted to a lighter blue so it clears 4.5:1. */
+[data-theme="night"] .glass-dock {
+  --dock-tint: 0.35;
+}
+
+[data-theme="night"] .text-accent {
+  color: #7fb3e6;
+}
+
+/* The FLYNX wordmark: letters filled with the logo's deep-to-light blue ramp. */
+.brand-wordmark {
+  background-image: var(--logo-ramp);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* ------------------------------------------------------------------ type */
@@ -463,6 +760,61 @@
 .ping-soft {
   animation: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
+/* Scroll reveal (lib/reveal.ts): children wait hidden, then fade up in sequence once their container is in view.
+   The keyframe has no end state and fills backwards only, so once it finishes each element is back to its own
+   styles and its hover transitions work as before. Nested data-reveal containers animate their own children. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+[data-reveal]:not([data-revealed]) > :not([data-reveal]) {
+  opacity: 0;
+}
+[data-reveal][data-revealed] > :not([data-reveal]) {
+  animation: reveal-up 0.8s var(--ease-out-soft) backwards;
+}
+[data-reveal][data-revealed] > :nth-child(2) {
+  animation-delay: 90ms;
+}
+[data-reveal][data-revealed] > :nth-child(3) {
+  animation-delay: 180ms;
+}
+[data-reveal][data-revealed] > :nth-child(4) {
+  animation-delay: 270ms;
+}
+[data-reveal][data-revealed] > :nth-child(5) {
+  animation-delay: 360ms;
+}
+[data-reveal][data-revealed] > :nth-child(6) {
+  animation-delay: 450ms;
+}
+[data-reveal][data-revealed] > :nth-child(7) {
+  animation-delay: 540ms;
+}
+[data-reveal][data-revealed] > :nth-child(8) {
+  animation-delay: 630ms;
+}
+
+/* The hero's scroll cue: a dot that slides down the mouse outline and fades, on a loop. */
+@keyframes scroll-cue {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  25% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.scroll-cue-dot {
+  animation: scroll-cue 1.8s var(--ease-out-soft) infinite;
+}
 
 /* Switching between night and day crossfades the whole page (components/theme.tsx). */
 ::view-transition-old(root),
@@ -498,15 +850,33 @@
   background:
     radial-gradient(52rem 34rem at 100% 108%, color-mix(in oklab, var(--accent) 15%, transparent), transparent 70%),
     radial-gradient(48rem 32rem at -6% -8%, color-mix(in oklab, var(--blue) 13%, transparent), transparent 70%),
-    radial-gradient(40rem 26rem at 72% 8%, color-mix(in oklab, #58595b 9%, transparent), transparent 72%),
+    radial-gradient(40rem 26rem at 72% 8%, color-mix(in oklab, var(--logo-sea) 10%, transparent), transparent 72%),
     linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
 }
 
-.scrollbar-none {
+.scrollbar-none,
+html:has(.site-header-dock) {
   scrollbar-width: none;
 }
-.scrollbar-none::-webkit-scrollbar {
+.scrollbar-none::-webkit-scrollbar,
+html:has(.site-header-dock)::-webkit-scrollbar {
   display: none;
+}
+/* A slim scrollbar for scrolling panels such as modals. */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border-radius: 999px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
 }
 /* Horizontal rails fade out at their edges. */
 .fade-edges {
@@ -521,15 +891,15 @@
   [data-theme] {
     color-scheme: light;
     --paper: #ffffff;
-    --ink: #1f2022;
-    --ink-2: #47484b;
-    --ink-3: #626467;
-    --rule: #d3d6d4;
-    --rule-strong: #a7aba9;
+    --ink: #0e1a36;
+    --ink-2: #3a4664;
+    --ink-3: #5a6684;
+    --rule: #d2d9e5;
+    --rule-strong: #a5b0c3;
     --surface: #ffffff;
     --surface-2: #ffffff;
-    --accent: #1f9a5e;
-    --blue: #137447;
+    --accent: #153371;
+    --blue: #2a5ea8;
     --ok: #0f7d4c;
     --warn: #965c00;
     --danger: #c22a3c;
@@ -548,6 +918,6 @@
     background: #fff !important;
     box-shadow: none !important;
     backdrop-filter: none !important;
-    border-color: #d3d6d4 !important;
+    border-color: #d2d9e5 !important;
   }
 }

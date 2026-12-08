@@ -1,22 +1,23 @@
 "use client";
 
-import { LayoutGrid, LogOut, Menu, UserRound, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { portalHome, useAuth } from "@/lib/auth";
 import { Wordmark } from "./brand";
 import { ThemeToggle } from "./theme";
+import { AnimatedIcon } from "./animated-icon";
 import { Avatar, buttonClass, cx } from "./ui";
 
 const publicLinks = [
-  { href: "/search", label: "Book a flight" },
+  { href: "/search", label: "Plan a charter" },
   { href: "/fleet", label: "Fleet" },
   { href: "/verify", label: "Check a booking" },
 ];
 
 const customerLinks = [
-  { href: "/search", label: "Book" },
+  { href: "/search", label: "Charter" },
   { href: "/trips", label: "My trips" },
   { href: "/wallet", label: "Wallet" },
   { href: "/rewards", label: "Points" },
@@ -42,7 +43,7 @@ function useOverArt(enabled: boolean) {
   return enabled && over;
 }
 
-function useDockSlide(ref: React.RefObject<HTMLDivElement | null>, hidden: boolean) {
+function useDockSlide(ref: React.RefObject<HTMLElement | null>, hidden: boolean) {
   const motion = useRef({ position: 0, velocity: 0 });
 
   useEffect(() => {
@@ -123,6 +124,7 @@ export function SiteHeader() {
   const [dockKeyboardFocus, setDockKeyboardFocus] = useState(false);
   const [tabHighlight, setTabHighlight] = useState<{ left: number; width: number; height: number } | null>(null);
   const accountRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const onArt = useOverArt(pathname === "/") && !menuOpen;
   const dockHidden = scrolledDown && !pointerNearDock && !dockKeyboardFocus && !menuOpen && !accountOpen;
@@ -133,13 +135,24 @@ export function SiteHeader() {
 
   useDismiss(accountOpen, () => setAccountOpen(false), accountRef);
   useDismiss(menuOpen, () => setMenuOpen(false), sheetRef);
-  useDockSlide(sheetRef, dockHidden);
+  useDockSlide(headerRef, dockHidden);
 
   useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+
+    const scrollRoot = document.scrollingElement ?? document.documentElement;
     let scrollAnchor = Math.max(0, window.scrollY);
     let pointerNear = false;
 
+    const updateProgress = () => {
+      const scrollableHeight = scrollRoot.scrollHeight - scrollRoot.clientHeight;
+      const progress = scrollableHeight > 0 ? Math.min(1, Math.max(0, scrollRoot.scrollTop / scrollableHeight)) : 0;
+      header.style.setProperty("--dock-scroll-progress", String(progress));
+    };
+
     const handleScroll = () => {
+      updateProgress();
       const nextY = Math.max(0, window.scrollY);
       const delta = nextY - scrollAnchor;
       // Ignore small movements so the dock doesn't flicker on a trackpad.
@@ -160,11 +173,17 @@ export function SiteHeader() {
     };
     const handlePointerLeave = () => updatePointer(false);
 
+    updateProgress();
+    const resizeObserver = new ResizeObserver(updateProgress);
+    resizeObserver.observe(document.body);
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", updateProgress);
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", handlePointerLeave);
     return () => {
+      resizeObserver.disconnect();
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", updateProgress);
       window.removeEventListener("pointermove", handlePointerMove);
       document.documentElement.removeEventListener("pointerleave", handlePointerLeave);
     };
@@ -190,19 +209,22 @@ export function SiteHeader() {
   const signInHref = `/login${pathname && pathname !== "/" ? `?next=${encodeURIComponent(pathname)}` : ""}`;
 
   return (
-    <header className="no-print pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5">
+    <header
+      ref={headerRef}
+      className="site-header no-print pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5"
+      data-dock-hidden={dockHidden || undefined}
+    >
       {menuOpen && <div aria-hidden className="fade-in pointer-events-auto fixed inset-0 -z-10 bg-[rgb(4_9_24/0.5)] backdrop-blur-[6px] md:hidden day:bg-[rgb(20_36_72/0.28)]" />}
       <div
         ref={sheetRef}
         className="site-header-dock pointer-events-auto mx-auto max-w-310"
-        data-hidden={dockHidden || undefined}
         onFocusCapture={(event) => setDockKeyboardFocus(event.target.matches(":focus-visible"))}
         onBlurCapture={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setDockKeyboardFocus(false);
         }}
       >
         <div
-          className="glass-dock flex h-14 items-center gap-3 rounded-full pl-4 pr-2 transition-[background-color,border-color,box-shadow,color] duration-500 sm:pl-5"
+          className="glass-dock relative flex h-14 items-center gap-3 rounded-full pl-4 pr-2 transition-[background-color,border-color,box-shadow,color] duration-500 sm:pl-5"
           data-over-art={onArt || undefined}
         >
           <Wordmark href={isCustomer ? "/account" : "/"} tone={onArt ? "light" : "ink"} />
@@ -254,10 +276,11 @@ export function SiteHeader() {
               ) : profile && !isCustomer ? (
                 <>
                   <Link href={portalHome[profile.role]} className={buttonClass(onArt ? "glass" : "secondary", "sm", "dock-control")}>
-                    <LayoutGrid className="size-4" aria-hidden />
+                    <AnimatedIcon name="grid" />
                     {profile.role === "OWNER" ? "Operator portal" : "Admin portal"}
                   </Link>
                   <button type="button" onClick={signOut} className={cx(buttonClass("ghost", "sm", "dock-control"), onArt && "text-white/80 hover:bg-white/10 hover:text-white")}>
+                    <AnimatedIcon name="log-out" />
                     Sign out
                   </button>
                 </>
@@ -273,27 +296,27 @@ export function SiteHeader() {
                       onArt ? "text-white hover:bg-white/10" : "text-ink hover:bg-ink/6",
                     )}
                   >
-                    <Avatar name={profile.fullName} className="size-8" />
+                    <Avatar className="size-8" />
                     {profile.firstName}
                   </button>
                   {accountOpen && (
                     <div role="menu" className="glass-raised pop-in absolute right-0 top-12 w-64 overflow-hidden rounded-[20px] p-1.5 text-sm">
                       <div className="flex items-center gap-3 px-3 pb-3 pt-2.5">
-                        <Avatar name={profile.fullName} />
+                        <Avatar />
                         <div className="min-w-0">
                           <p className="truncate font-semibold">{profile.fullName}</p>
                           <p className="truncate text-[0.8125rem] text-ink-3">{profile.email}</p>
                         </div>
                       </div>
                       <div className="border-t border-rule pt-1.5">
-                        <Link role="menuitem" href="/account" className="flex items-center gap-2.5 rounded-[12px] px-3 py-2 hover:bg-ink/6">
-                          <LayoutGrid className="size-4 text-ink-3" aria-hidden /> Overview
+                        <Link role="menuitem" href="/account" className="ai-trigger flex items-center gap-2.5 rounded-[12px] px-3 py-2 hover:bg-ink/6">
+                          <AnimatedIcon name="grid" className="size-4 text-ink-3" /> Overview
                         </Link>
-                        <Link role="menuitem" href="/profile" className="flex items-center gap-2.5 rounded-[12px] px-3 py-2 hover:bg-ink/6">
-                          <UserRound className="size-4 text-ink-3" aria-hidden /> Profile
+                        <Link role="menuitem" href="/profile" className="ai-trigger flex items-center gap-2.5 rounded-[12px] px-3 py-2 hover:bg-ink/6">
+                          <AnimatedIcon name="user" className="size-4 text-ink-3" /> Profile
                         </Link>
-                        <button role="menuitem" type="button" onClick={signOut} className="flex w-full items-center gap-2.5 rounded-[12px] px-3 py-2 text-left hover:bg-ink/6">
-                          <LogOut className="size-4 text-ink-3" aria-hidden /> Sign out
+                        <button role="menuitem" type="button" onClick={signOut} className="ai-trigger flex w-full items-center gap-2.5 rounded-[12px] px-3 py-2 text-left hover:bg-ink/6">
+                          <AnimatedIcon name="log-out" className="size-4 text-ink-3" /> Sign out
                         </button>
                       </div>
                     </div>
@@ -302,9 +325,11 @@ export function SiteHeader() {
               ) : (
                 <>
                   <Link href={signInHref} className={buttonClass(onArt ? "glass" : "secondary", "sm", "dock-control")}>
+                    <AnimatedIcon name="log-in" />
                     Sign in
                   </Link>
                   <Link href="/register" className={buttonClass("primary", "sm", "dock-control")}>
+                    <AnimatedIcon name="user-plus" />
                     Create account
                   </Link>
                 </>
@@ -327,7 +352,7 @@ export function SiteHeader() {
           <nav id="site-menu" aria-label="Mobile" className="glass-raised pop-in mt-2 rounded-[26px] p-3 md:hidden">
             {profile && (
               <div className="mb-2 flex items-center gap-3 rounded-[18px] px-3 py-2.5">
-                <Avatar name={profile.fullName} />
+                <Avatar />
                 <div className="min-w-0">
                   <p className="truncate font-semibold">{profile.fullName}</p>
                   <p className="truncate text-[0.8125rem] text-ink-3">{profile.email}</p>
@@ -350,27 +375,33 @@ export function SiteHeader() {
                   {isCustomer ? (
                     <>
                       <Link href="/account" className={buttonClass("secondary", "sm")}>
+                        <AnimatedIcon name="grid" />
                         Overview
                       </Link>
                       <Link href="/profile" className={buttonClass("secondary", "sm")}>
+                        <AnimatedIcon name="user" />
                         Profile
                       </Link>
                     </>
                   ) : (
                     <Link href={portalHome[profile.role]} className={buttonClass("secondary", "sm")}>
+                      <AnimatedIcon name="grid" />
                       {profile.role === "OWNER" ? "Operator portal" : "Admin portal"}
                     </Link>
                   )}
                   <button type="button" onClick={signOut} className={buttonClass("ghost", "sm")}>
+                    <AnimatedIcon name="log-out" />
                     Sign out
                   </button>
                 </>
               ) : (
                 <>
                   <Link href="/register" className={buttonClass("primary", "sm")}>
+                    <AnimatedIcon name="user-plus" />
                     Create account
                   </Link>
                   <Link href={signInHref} className={buttonClass("secondary", "sm")}>
+                    <AnimatedIcon name="log-in" />
                     Sign in
                   </Link>
                 </>
@@ -390,13 +421,13 @@ export function SiteFooter() {
         <div className="max-w-sm">
           <Wordmark />
           <p className="mt-4 text-sm text-ink-2">
-            Private jet, turboprop and helicopter charters between Philippine airports and city heliports, flown by verified local operators.
+            Rent a private jet or helicopter by the hour, with its crew, between Philippine airports and city heliports. Every aircraft is flown by a verified local operator.
           </p>
         </div>
         <FooterLinks
           title="Travel"
           links={[
-            ["/search", "Book a flight"],
+            ["/search", "Plan a charter"],
             ["/fleet", "Browse the fleet"],
             ["/verify", "Check a booking"],
             ["/membership", "Membership"],

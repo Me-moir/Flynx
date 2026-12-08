@@ -49,10 +49,10 @@ export default function OwnerRegisterPage() {
           <FormError message={form.formError} />
           <ProfileFields values={form.values} set={form.set} errors={form.errors} owner />
           <div className="flex flex-wrap items-center gap-3">
-            <Button type="submit" size="lg" loading={form.submitting}>
+            <Button icon="user-plus" type="submit" size="lg" loading={form.submitting}>
               Create operator account
             </Button>
-            <Button variant="ghost" onClick={() => void auth.signOut()}>
+            <Button icon="log-out" variant="ghost" onClick={() => void auth.signOut()}>
               Sign out
             </Button>
           </div>
@@ -68,7 +68,7 @@ export default function OwnerRegisterPage() {
           tone="warn"
           title={`${auth.profile.email} is a ${auth.profile.role === "CUSTOMER" ? "customer" : "staff"} account`}
           action={
-            <Button size="sm" variant="secondary" onClick={() => void auth.signOut()}>
+            <Button icon="log-out" size="sm" variant="secondary" onClick={() => void auth.signOut()}>
               Sign out
             </Button>
           }
@@ -76,7 +76,7 @@ export default function OwnerRegisterPage() {
           Operators need their own account. Sign out, then sign up again with your business email.
         </Notice>
         <div className="mt-6">
-          <ButtonLink href={portalHome[auth.profile.role]} variant="ghost">
+          <ButtonLink icon="arrow-left" href={portalHome[auth.profile.role]} variant="ghost">
             Back to my account
           </ButtonLink>
         </div>

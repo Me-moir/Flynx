@@ -12,7 +12,7 @@ const BANKS = ["BDO Unibank", "BPI", "Metrobank", "Land Bank of the Philippines"
 
 const methodMeta: Record<PaymentMethod, { label: string; icon: ReactNode }> = {
   CARD: { label: "Card", icon: <CreditCard className="size-4" aria-hidden /> },
-  EWALLET: { label: "GCash, Maya or GrabPay", icon: <Smartphone className="size-4" aria-hidden /> },
+  EWALLET: { label: "QR Ph", icon: <Smartphone className="size-4" aria-hidden /> },
   BANK_TRANSFER: { label: "Bank transfer", icon: <Landmark className="size-4" aria-hidden /> },
   CRYPTO: { label: "Crypto", icon: <Bitcoin className="size-4" aria-hidden /> },
   WALLET: { label: "FLYNX wallet", icon: <WalletIcon className="size-4" aria-hidden /> },
@@ -46,7 +46,7 @@ export function PaymentForm({
   const [method, setMethod] = useState<PaymentMethod>("CARD");
   const [topUp, setTopUp] = useState("5000");
   const [card, setCard] = useState({ holderName: "", number: "", expMonth: "", expYear: "", cvc: "" });
-  const [ewallet, setEwallet] = useState({ provider: "GCASH", mobileNo: "", accountName: "" });
+  const [ewallet, setEwallet] = useState({ mobileNo: "", accountName: "" });
   const [bank, setBank] = useState({ bankName: "", accountName: "", accountNumber: "" });
   const [crypto, setCrypto] = useState({ network: "USDT_TRC20", walletAddress: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -201,24 +201,14 @@ export function PaymentForm({
 
       {method === "EWALLET" && (
         <div className="grid gap-4 sm:grid-cols-2">
-          <SelectField
-            label="E-wallet"
-            value={ewallet.provider}
-            onValue={(v) => setEwallet({ ...ewallet, provider: v })}
-            options={[
-              { value: "GCASH", label: "GCash" },
-              { value: "MAYA", label: "Maya" },
-              { value: "GRABPAY", label: "GrabPay" },
-            ]}
-            error={errors["ewallet.provider"] ?? errors.ewallet}
-          />
           <TextField
+            className="sm:col-span-2"
             label="Mobile number"
             inputMode="tel"
             placeholder="09171234567"
             value={ewallet.mobileNo}
             onValue={(v) => setEwallet({ ...ewallet, mobileNo: v.trim() })}
-            error={errors["ewallet.mobileNo"]}
+            error={errors["ewallet.mobileNo"] ?? errors.ewallet}
           />
           <TextField
             className="sm:col-span-2"
@@ -292,7 +282,7 @@ export function PaymentForm({
       {errors.reservationId && <p className="text-[0.8125rem] text-danger">{errors.reservationId}</p>}
       {errors.subscriptionTierId && <p className="text-[0.8125rem] text-danger">{errors.subscriptionTierId}</p>}
 
-      <Button type="submit" size="lg" className="w-full" loading={busy} disabled={walletShort}>
+      <Button type="submit" size="lg" icon={purpose === "WALLET_TOPUP" ? "wallet" : "card"} className="w-full" loading={busy} disabled={walletShort}>
         {submitLabel ?? (purpose === "WALLET_TOPUP" ? `Add ${peso(charge)}` : `Pay ${peso(charge)}`)}
       </Button>
 

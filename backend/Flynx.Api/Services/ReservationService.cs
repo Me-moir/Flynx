@@ -566,7 +566,7 @@ public class ReservationService(
         return ToDto(r);
     }
 
-    /// <summary>Returns money to where it came from: the wallet, or the original card/e-wallet via the gateway.</summary>
+    /// <summary>Returns money to where it came from: the wallet, or the original card/QR Ph account via the gateway.</summary>
     public async Task RefundPaymentAsync(Payment p, decimal amount, string description, CancellationToken ct = default)
     {
         var alreadyRefunded = p.RefundAmount ?? 0;

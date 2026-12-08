@@ -90,7 +90,7 @@ export const tripType: Record<TripType, string> = {
 
 export const paymentMethod: Record<PaymentMethod, string> = {
   CARD: "Card",
-  EWALLET: "E-wallet",
+  EWALLET: "QR Ph",
   BANK_TRANSFER: "Bank transfer",
   CRYPTO: "Crypto",
   WALLET: "FLYNX wallet",

@@ -42,7 +42,7 @@ export function ProfileEditor({ owner }: { owner?: boolean }) {
           )}
           <ProfileFields values={form.values} set={form.set} errors={form.errors} owner={owner} />
           <div className="flex justify-end">
-            <Button type="submit" loading={form.submitting}>
+            <Button icon="check" type="submit" loading={form.submitting}>
               Save changes
             </Button>
           </div>
@@ -59,11 +59,11 @@ export function ProfileEditor({ owner }: { owner?: boolean }) {
           />
           <div className="mt-4 flex flex-wrap gap-2">
             {provider !== "google" && (
-              <ButtonLink href="/reset-password" size="sm" variant="secondary">
+              <ButtonLink icon="key" href="/reset-password" size="sm" variant="secondary">
                 Change password
               </ButtonLink>
             )}
-            <Button size="sm" variant="ghost" onClick={() => void auth.signOut()}>
+            <Button icon="log-out" size="sm" variant="ghost" onClick={() => void auth.signOut()}>
               Sign out
             </Button>
           </div>

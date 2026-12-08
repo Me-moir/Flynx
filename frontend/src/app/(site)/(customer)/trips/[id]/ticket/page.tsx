@@ -1,6 +1,5 @@
 "use client";
 
-import { Printer } from "lucide-react";
 import { useParams } from "next/navigation";
 import QRCode from "qrcode";
 import { useEffect, useState } from "react";
@@ -20,7 +19,7 @@ export default function TicketPage() {
   useEffect(() => {
     if (!ref) return;
     let active = true;
-    QRCode.toDataURL(`${window.location.origin}/verify/${ref}`, { margin: 1, width: 320, color: { dark: "#1f2022", light: "#ffffff" } }).then((url) => {
+    QRCode.toDataURL(`${window.location.origin}/verify/${ref}`, { margin: 1, width: 320, color: { dark: "#0e1a36", light: "#ffffff" } }).then((url) => {
       if (active) setQr(url);
     });
     return () => {
@@ -32,7 +31,7 @@ export default function TicketPage() {
     return (
       <Container narrow>
         {ticket.error.status === 409 ? (
-          <Notice tone="warn" title="No e-ticket yet" action={<ButtonLink href={`/trips/${id}/pay`} size="sm">Pay now</ButtonLink>}>
+          <Notice tone="warn" title="No e-ticket yet" action={<ButtonLink icon="card" href={`/trips/${id}/pay`} size="sm">Pay now</ButtonLink>}>
             {ticket.error.message}
           </Notice>
         ) : (
@@ -58,17 +57,17 @@ export default function TicketPage() {
     <Container className="max-w-4xl">
       <PageTitle title={`E-ticket ${r.bookingRef}`} />
       <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3">
-        <ButtonLink href={`/trips/${r.id}`} variant="ghost" size="sm">
+        <ButtonLink icon="arrow-left" href={`/trips/${r.id}`} variant="ghost" size="sm">
           Back to booking
         </ButtonLink>
-        <Button variant="secondary" size="sm" onClick={() => window.print()}>
-          <Printer className="size-4" aria-hidden /> Print or save as PDF
+        <Button icon="printer" variant="secondary" size="sm" onClick={() => window.print()}>
+          Print or save as PDF
         </Button>
       </div>
 
       {/* The boarding pass: main section and a tear-off stub with the QR code */}
       <article className="glass print-plain relative grid overflow-hidden rounded-sheet md:grid-cols-[1fr_15rem]">
-        <span aria-hidden className="absolute inset-x-0 top-0 h-1.5 bg-[linear-gradient(90deg,#8ee6b8,var(--accent)_45%,#58595b)] md:col-span-2" />
+        <span aria-hidden className="absolute inset-x-0 top-0 h-1.5 bg-[linear-gradient(90deg,#68a5d1,var(--accent)_45%,#061651)] md:col-span-2" />
         <div className="p-6 pt-8 sm:p-8 sm:pt-10">
           <header className="flex items-center justify-between gap-4 border-b border-rule pb-4">
             <span className="flex items-center gap-2">

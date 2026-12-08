@@ -21,7 +21,7 @@ export default function OwnerOverviewPage() {
       <PageHeader
         title={profile?.owner?.companyName ?? profile?.fullName ?? "Overview"}
         description="Your fleet, your next departures and what you've earned on FLYNX."
-        actions={<ButtonLink href="/owner/aircraft/new">Add aircraft</ButtonLink>}
+        actions={<ButtonLink icon="plus" href="/owner/aircraft/new">Add aircraft</ButtonLink>}
       />
       {dash.error ? (
         <ErrorBlock message={dash.error.message} onRetry={dash.reload} />
@@ -62,7 +62,7 @@ export default function OwnerOverviewPage() {
             <Panel
               title="Next departures"
               actions={
-                <ButtonLink href="/owner/reservations" size="sm" variant="secondary">
+                <ButtonLink icon="list" href="/owner/reservations" size="sm" variant="secondary">
                   All bookings
                 </ButtonLink>
               }

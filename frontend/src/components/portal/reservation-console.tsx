@@ -53,6 +53,7 @@ export function ReservationConsole({ id, admin, basePath }: { id: string; admin?
             {r.canComplete && (
               <ConfirmButton
                 label="Mark as flown"
+                icon="check"
                 variant="primary"
                 tone="primary"
                 size="md"
@@ -73,6 +74,7 @@ export function ReservationConsole({ id, admin, basePath }: { id: string; admin?
             {admin && (
               <ConfirmButton
                 label="Delete"
+                icon="trash"
                 size="md"
                 title={`Delete ${r.bookingRef}?`}
                 body={<p>Deleting removes the booking and its passenger list. Only unpaid or cancelled bookings without payments can be deleted; the others are kept for the records.</p>}
@@ -213,7 +215,7 @@ function RescheduleButton({ reservation: r, onSaved }: { reservation: Reservatio
 
   return (
     <>
-      <Button variant="secondary" onClick={openDialog}>
+      <Button icon="clock" variant="secondary" onClick={openDialog}>
         Reschedule
       </Button>
       <Modal
@@ -238,10 +240,10 @@ function RescheduleButton({ reservation: r, onSaved }: { reservation: Reservatio
             error={form.errors.specialRequests}
           />
           <div className="flex justify-end gap-2 border-t border-rule pt-4">
-            <Button variant="secondary" onClick={() => setOpen(false)} disabled={form.submitting}>
+            <Button icon="undo" variant="secondary" onClick={() => setOpen(false)} disabled={form.submitting}>
               Keep current time
             </Button>
-            <Button type="submit" loading={form.submitting}>
+            <Button icon="clock" type="submit" loading={form.submitting}>
               Reschedule
             </Button>
           </div>

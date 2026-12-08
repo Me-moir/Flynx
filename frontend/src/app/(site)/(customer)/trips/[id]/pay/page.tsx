@@ -51,11 +51,11 @@ export default function PayPage() {
           title={r.status === "CANCELLED" ? "This booking was cancelled" : "This booking is already paid"}
           action={
             r.status === "CANCELLED" ? (
-              <ButtonLink href="/search" size="sm" variant="secondary">
+              <ButtonLink icon="search" href="/search" size="sm" variant="secondary">
                 Search again
               </ButtonLink>
             ) : (
-              <ButtonLink href={`/trips/${r.id}/ticket`} size="sm">
+              <ButtonLink icon="ticket" href={`/trips/${r.id}/ticket`} size="sm">
                 View e-ticket
               </ButtonLink>
             )
@@ -64,7 +64,7 @@ export default function PayPage() {
           {r.status === "CANCELLED" ? r.cancellationReason : "Your e-ticket is ready."}
         </Notice>
       ) : expired ? (
-        <Notice tone="danger" title="The hold on this aircraft has ended" action={<ButtonLink href="/search" size="sm" variant="secondary">Search again</ButtonLink>}>
+        <Notice tone="danger" title="The hold on this aircraft has ended" action={<ButtonLink icon="search" href="/search" size="sm" variant="secondary">Search again</ButtonLink>}>
           Holds last 30 minutes. The aircraft was released, so search again to book.
         </Notice>
       ) : (
@@ -86,7 +86,7 @@ export default function PayPage() {
             <section className="glass overflow-hidden rounded-[28px]">
               <div className="p-2">
                 <div className="relative aspect-[2.3/1] overflow-hidden rounded-[20px]">
-                  <AircraftVisual aircraft={r.aircraft} fit="slice" bank={-4} zoom={0.86} className="absolute inset-0 h-full w-full" />
+                  <AircraftVisual aircraft={r.aircraft} fit="slice" bank={-4} zoom={0.86} sizes="(min-width: 1024px) 26rem, 100vw" className="absolute inset-0 h-full w-full" />
                 </div>
               </div>
               <div className="px-5 pb-5 pt-3 sm:px-6">

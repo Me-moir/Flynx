@@ -37,7 +37,7 @@ export default function AccountPage() {
               ? `Your trip to ${next.destination.city} is under way.`
               : `Your next flight leaves ${fromNow(next.departAt, now)}.`
         }
-        actions={<ButtonLink href="/search">Book a flight</ButtonLink>}
+        actions={<ButtonLink icon="plane" href="/search">Plan a charter</ButtonLink>}
       />
 
       <StatStrip
@@ -92,7 +92,7 @@ export default function AccountPage() {
                     key={r.id}
                     tone={left > 0 ? "warn" : "danger"}
                     title={`${r.origin.code} to ${r.destination.code}, ${dateTime(r.departAt)}`}
-                    action={left > 0 ? <ButtonLink href={`/trips/${r.id}/pay`} size="sm">Pay {peso(r.totalAmount)}</ButtonLink> : undefined}
+                    action={left > 0 ? <ButtonLink icon="card" href={`/trips/${r.id}/pay`} size="sm">Pay {peso(r.totalAmount)}</ButtonLink> : undefined}
                   >
                     {left > 0
                       ? `Booking ${r.bookingRef} is held for ${countdown(left)} more. Pay before then to keep the aircraft.`
@@ -110,7 +110,7 @@ export default function AccountPage() {
             {next ? (
               <NextFlight r={next} now={now} />
             ) : (
-              <EmptyState title="No flights booked" action={<ButtonLink href="/search">Find an aircraft</ButtonLink>}>
+              <EmptyState title="No flights booked" action={<ButtonLink icon="search" href="/search">Find an aircraft</ButtonLink>}>
                 Pick a route and a date to see which jets and helicopters are free, with the full fare before you book.
               </EmptyState>
             )}
@@ -156,10 +156,10 @@ function NextFlight({ r, now }: { r: Reservation; now: number }) {
           {r.paxCount} {r.paxCount === 1 ? "passenger" : "passengers"}. Booking <span className="code text-ink">{r.bookingRef}</span>.
         </p>
         <div className="flex flex-wrap gap-2">
-          <ButtonLink href={`/trips/${r.id}`} size="sm">
+          <ButtonLink icon="eye" href={`/trips/${r.id}`} size="sm">
             {live ? "Track the flight" : "View trip"}
           </ButtonLink>
-          <ButtonLink href={`/trips/${r.id}/ticket`} size="sm" variant="secondary">
+          <ButtonLink icon="ticket" href={`/trips/${r.id}/ticket`} size="sm" variant="secondary">
             E-ticket
           </ButtonLink>
         </div>

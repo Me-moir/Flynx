@@ -1,6 +1,5 @@
 "use client";
 
-import { Pencil, Plus, Trash } from "lucide-react";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { ConfirmButton, Modal } from "@/components/modal";
@@ -137,13 +136,13 @@ export default function AdminUsersPage() {
           </Link>
         ) : (
           <div className="flex justify-end gap-1">
-            <Button size="sm" variant="ghost" onClick={() => setEditing(u)} aria-label={`Edit ${u.fullName}`}>
-              <Pencil className="size-4" aria-hidden /> Edit
+            <Button icon="pencil" size="sm" variant="ghost" onClick={() => setEditing(u)} aria-label={`Edit ${u.fullName}`}>
+              Edit
             </Button>
             {u.id !== profile?.id && (
               <ConfirmButton
                 label={<span className="sr-only">Delete {u.fullName}</span>}
-                icon={<Trash className="size-4" aria-hidden />}
+                icon="trash"
                 variant="ghost"
                 title={`Delete ${u.fullName}?`}
                 body={
@@ -172,8 +171,8 @@ export default function AdminUsersPage() {
         title="Customers and staff"
         description="Accounts you add here are linked the first time someone signs in with the same email, using Google or a password."
         actions={
-          <Button onClick={() => setEditing("new")}>
-            <Plus className="size-4" aria-hidden /> Add account
+          <Button icon="plus" onClick={() => setEditing("new")}>
+            Add account
           </Button>
         }
       />
@@ -369,10 +368,10 @@ function UserDialog({
           error={form.errors.isActive}
         />
         <div className="flex justify-end gap-2 border-t border-rule pt-4">
-          <Button variant="secondary" onClick={onClose} disabled={form.submitting}>
+          <Button icon="x" variant="secondary" onClick={onClose} disabled={form.submitting}>
             Cancel
           </Button>
-          <Button type="submit" loading={form.submitting}>
+          <Button icon="check" type="submit" loading={form.submitting}>
             {existing ? "Save changes" : "Add account"}
           </Button>
         </div>

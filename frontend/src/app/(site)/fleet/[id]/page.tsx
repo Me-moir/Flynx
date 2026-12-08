@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { AircraftVisual } from "@/components/aircraft-visual";
@@ -22,6 +23,7 @@ import {
   Stepper,
   TextField,
 } from "@/components/ui";
+import { aircraftPhoto } from "@/lib/aircraft-photos";
 import { api, toApiError } from "@/lib/api";
 import { dateTime, defaultDeparture, duration, fromPhInput, peso } from "@/lib/format";
 import { useApi } from "@/lib/hooks";
@@ -48,6 +50,8 @@ export default function AircraftPage() {
     );
 
   const home = airports.data?.find((x) => x.id === a.homeAirport.id) ?? a.homeAirport;
+  // The stock photo shows another aircraft of the same model, so say so (and credit it).
+  const stock = a.imageUrl?.trim() ? undefined : aircraftPhoto(a.model);
 
   return (
     <Container>
@@ -65,8 +69,16 @@ export default function AircraftPage() {
 
       <div className="glass overflow-hidden rounded-4xl p-2">
         <div className="relative aspect-2/1 overflow-hidden rounded-[26px] sm:aspect-[2.6/1]">
-          <AircraftVisual aircraft={a} fit="slice" bank={-4} zoom={0.8} className="absolute inset-0 h-full w-full" />
+          <AircraftVisual aircraft={a} fit="slice" bank={-4} zoom={0.8} sizes="(min-width: 1240px) 1240px, 100vw" priority className="absolute inset-0 h-full w-full" />
           <span className="glass-on-art absolute left-4 top-4 rounded-full px-3 py-1 text-[0.8125rem] font-[560]">{categoryLabel[a.category]}</span>
+          {stock && (
+            <p className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/55 to-transparent px-4 pb-2.5 pt-8 text-right text-[0.6875rem] text-white/80">
+              Shown: another aircraft of this type. Photo by{" "}
+              <Link href="/credits" className="underline decoration-white/30 underline-offset-2 hover:text-white">
+                {stock.author}, {stock.license}
+              </Link>
+            </p>
+          )}
         </div>
         <dl className="grid grid-cols-2 sm:grid-cols-4">
           {(
@@ -243,7 +255,7 @@ function QuoteBox({ aircraft, airports }: { aircraft: AircraftDetail; airports: 
         )}
         <Stepper label="Passengers" min={1} max={aircraft.seatCapacity} value={v.pax} onValue={(x) => set("pax", x)} error={errors.paxCount} />
         <CheckboxField label="Add trip insurance" description="₱1,500 per passenger, per flight leg" checked={v.insured} onChange={(c) => set("insured", c)} />
-        <Button type="submit" variant="secondary" loading={busy} className="w-full">
+        <Button icon="tag" type="submit" variant="secondary" loading={busy} className="w-full">
           Get the fare
         </Button>
       </form>
@@ -257,7 +269,7 @@ function QuoteBox({ aircraft, airports }: { aircraft: AircraftDetail; airports: 
                 {quote.arrivalAt && `, landing ${dateTime(quote.arrivalAt)}`}.
               </p>
               <FareBreakdown fare={fareFromQuote(quote, Number(v.pax) || 1)} />
-              <Button className="mt-5 w-full" size="lg" onClick={book}>
+              <Button icon="plane" className="mt-5 w-full" size="lg" onClick={book}>
                 Book this aircraft
               </Button>
               {quote.estimatedPointsEarned > 0 && (

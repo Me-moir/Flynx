@@ -53,26 +53,18 @@ export function AircraftRow({
             a.model
           )}
         </h3>
-        <p className="mt-0.5 text-sm text-ink-2">
-          <span className="code text-ink">{a.registrationNo}</span>, {categoryLabel[a.category].toLowerCase()} flown by {a.operatorName}
+        <p className="mt-0.5 truncate text-sm text-ink-2">
+          <span className="code text-ink">{a.registrationNo}</span>, flown by {a.operatorName}
         </p>
-        <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[0.8125rem] text-ink-2">
-          <span>
+        <ul className="mt-3 flex flex-wrap gap-1.5 text-[0.75rem] text-ink-2">
+          <li className="rounded-full bg-ink/6 px-2.5 py-1">{categoryLabel[a.category]}</li>
+          <li className="rounded-full bg-ink/6 px-2.5 py-1">
             <span className="font-semibold text-ink">{a.seatCapacity}</span> seats
-          </span>
-          <span>
-            <span className="font-semibold text-ink">{a.cruiseSpeedKts}</span> kt cruise
-          </span>
-          <span>
-            <span className="font-semibold text-ink">{a.rangeNm.toLocaleString("en-PH")}</span> nm range
-          </span>
-          <span>
-            Based at <span className="code text-ink">{a.homeAirport.code}</span> {shortCity(a.homeAirport.city)}
-          </span>
-          <span>
-            <span className="font-semibold text-ink">{peso(a.hourlyRate)}</span> per hour
-          </span>
-        </p>
+          </li>
+          <li className="rounded-full bg-ink/6 px-2.5 py-1">
+            Based at <span className="code text-ink">{a.homeAirport.code}</span>
+          </li>
+        </ul>
         {children}
       </div>
       {aside && (

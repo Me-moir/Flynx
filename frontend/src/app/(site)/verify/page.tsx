@@ -44,7 +44,7 @@ export default function VerifyLookupPage() {
             error={error}
             className="flex-1"
           />
-          <Button type="submit" className="sm:mt-[1.6rem]">
+          <Button icon="shield" type="submit" className="sm:mt-[1.6rem]">
             Check
           </Button>
         </div>

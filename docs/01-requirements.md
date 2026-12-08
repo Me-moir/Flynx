@@ -15,7 +15,7 @@ Status key:
 | 1 | Open item 2.7: must owners be verified before listing aircraft? | Yes. New operators start as PENDING, and an admin verifies, rejects or suspends them. Only verified operators' aircraft can be booked (FR-35, BR-10). |
 | 2 | The reliability NFR mentions double booking, but no rule says when an aircraft is busy. | Each booking blocks the aircraft from 60 minutes before departure (preparation) to 60 minutes after the last arrival (turnaround). Overlapping active bookings are rejected by the code and by a PostgreSQL exclusion constraint (BR-08). |
 | 3 | Nothing stops an unpaid booking from holding an aircraft forever. | An unpaid booking holds the aircraft for 30 minutes, then is cancelled automatically (BR-09). |
-| 4 | FR-23 shows refund status, but no refund policy exists. | Cancellation refunds depend on how early the customer cancels (BR-14). Refunds go back to the original card, e-wallet or FLYNX wallet. |
+| 4 | FR-23 shows refund status, but no refund policy exists. | Cancellation refunds depend on how early the customer cancels (BR-14). Refunds go back to the original card, QR Ph account or FLYNX wallet. |
 | 5 | No fares anywhere in the data dictionary. | Aircraft have an hourly rate, cruise speed and range. The fare comes from the great-circle distance between the two airports (BR-13). The full breakdown is stored on the reservation so the price never changes afterwards. |
 | 6 | Tracker items 13 and 15 ask for round trips and a passenger details form, but RESERVATIONS has only `pax_count`. | Trips are one way or round trip, and a new RESERVATION_PASSENGERS table holds each passenger's name and optional ID details (FR-36). |
 | 7 | Tracker item 14 asks for seat maps. | FLYNX charters the **whole aircraft**, so there are no individual seats to pick. Availability is per aircraft (gap 2) and the passenger count is checked against seat capacity (BR-01). |
@@ -26,7 +26,7 @@ Status key:
 | 12 | USERS and OWNERS store the same personal details twice, and there is nowhere to keep administrators. | USERS holds every person (customer, owner or admin) with a `role`. OWNERS is a one-to-one profile holding only the licence, company and verification status. This removes the duplication (3NF). |
 | 13 | FR-01 allows Google sign-in only. | Supabase Auth handles Google and email-with-password sign-in. FLYNX's database still stores no passwords: Supabase Auth keeps them hashed, outside FLYNX's tables. `google_id` became `auth_user_id`, which works for any sign-in method. |
 | 14 | FR-32 depends on the Kayak API, already listed as unconfirmed in open item 2.7. | No live-position feed was available for this project. A built-in flight simulator writes positions for flights in the air, and operators or admins can post manual position reports. The `source` column keeps room for a real feed later (FR-32). |
-| 15 | Open item 2.7: which payment gateway? | A built-in sandbox gateway accepts test cards, e-wallets, bank transfers and crypto, with no real money moving. Card numbers are never stored, only the brand and last 4 digits (FR-19). |
+| 15 | Open item 2.7: which payment gateway? | A built-in sandbox gateway accepts test cards, QR Ph, bank transfers and crypto, with no real money moving. Card numbers are never stored, only the brand and last 4 digits (FR-19). |
 | 16 | Aircraft, airports and crew lack fields the rules need. | AIRCRAFT gains registration (tail) number, category (jet, helicopter, turboprop or piston), cruise speed, range, hourly rate and status. AIRPORTS gain type (airport or heliport) and coordinates. CREW_MEMBERS gain co-pilot, cabin crew and engineer roles, plus licence expiry. |
 | 17 | How FLYNX earns money is not stated. | FLYNX keeps a 10% commission on booking revenue. Operator earnings are shown after commission (BR-16). |
 
@@ -74,7 +74,7 @@ Status key:
 
 | ID | Requirement | Priority | Status | Where |
 |---|---|---|---|---|
-| FR-19 | Pay through the payment gateway by card, e-wallet, bank transfer or crypto. | Must | Done, changed (gap 15) | Sandbox gateway, plus the FLYNX wallet. `/trips/{id}/pay` |
+| FR-19 | Pay through the payment gateway by card, QR Ph, bank transfer or crypto. | Must | Done, changed (gap 15) | Sandbox gateway, plus the FLYNX wallet. `/trips/{id}/pay` |
 | FR-20 | Record every payment attempt with method, amount and status (pending, paid, failed, refunded). | Must | Done | PAYMENTS |
 | FR-21 | Allow a customer to retry a failed payment on the same reservation. | Must | Done | Retry while the 30-minute hold lasts (BR-04, BR-09). |
 | FR-22 | Confirm a reservation only after its payment is marked paid. | Must | Done | `PaymentService` |

@@ -24,7 +24,7 @@ public class PaymentsController(AppDbContext db, PaymentService payments, IPayme
         Rules = new[]
         {
             "Use any future expiry date and any 3-digit CVC.",
-            "E-wallet mobile numbers ending in 0000 are declined.",
+            "QR Ph mobile numbers ending in 0000 are declined.",
             "Bank transfers and crypto payments are confirmed instantly in the sandbox.",
             "Card numbers and CVCs are never stored. Only the brand and last 4 digits are kept.",
         },

@@ -157,7 +157,7 @@ The sandbox gateway moves no real money.
 | 4000 0000 0000 0002 | Declined by the bank |
 | 4000 0000 0000 9995 | Insufficient funds |
 
-Use any future expiry date and any 3-digit CVC. E-wallet numbers ending in 0000 are declined. Bank transfers and crypto payments are confirmed straight away.
+Use any future expiry date and any 3-digit CVC. QR Ph mobile numbers ending in 0000 are declined. Bank transfers and crypto payments are confirmed straight away.
 
 ## 4.8 Email (optional)
 

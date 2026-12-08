@@ -53,7 +53,7 @@ export default function AdminWalletsPage() {
       header: <span className="sr-only">Actions</span>,
       align: "right",
       cell: (w) => (
-        <Button size="sm" variant="ghost" onClick={() => setOpen(w)} aria-label={`Open ${w.customerName}'s wallet`}>
+        <Button icon="eye" size="sm" variant="ghost" onClick={() => setOpen(w)} aria-label={`Open ${w.customerName}'s wallet`}>
           Open
         </Button>
       ),
@@ -169,7 +169,7 @@ function WalletDialog({ summary, onClose, onAdjusted }: { summary: AdminWallet; 
             <TextField label="Reason" value={v.reason} onValue={(x) => form.set("reason", x)} error={form.errors.reason} placeholder="Goodwill credit for the delayed departure" />
           </div>
           <div className="flex justify-end">
-            <Button type="submit" loading={form.submitting}>
+            <Button icon="wallet" type="submit" loading={form.submitting}>
               {v.direction === "credit" ? "Add to wallet" : "Take from wallet"}
             </Button>
           </div>

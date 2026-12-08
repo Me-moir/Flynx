@@ -152,7 +152,7 @@ public class AircraftController(
         if (outOfRange > 0)
             response.Notes.Add($"{outOfRange} aircraft cannot fly {response.RouteDistanceKm:N0} km without refuelling and are not shown.");
         if (response.UnavailableCount > 0)
-            response.Notes.Add($"{response.UnavailableCount} aircraft are already booked at that time.");
+            response.Notes.Add($"{response.UnavailableCount} aircraft {(response.UnavailableCount == 1 ? "is" : "are")} already booked at that time.");
         if (response.Results.Count == 0)
             response.Notes.Add("No aircraft are free for this trip. Try a different time or fewer passengers.");
         return response;
