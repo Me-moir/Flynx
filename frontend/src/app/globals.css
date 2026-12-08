@@ -684,8 +684,8 @@
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(14px);
-    filter: blur(6px);
+    transform: translateY(28px);
+    filter: blur(8px);
   }
   to {
     opacity: 1;
@@ -742,7 +742,22 @@
 /* The landing page's one orchestrated entrance. */
 .rise-in {
   opacity: 0;
-  animation: rise-in 0.9s var(--ease-out-soft) forwards;
+  animation: rise-in 1.1s var(--ease-out-soft) forwards;
+}
+/* The hero photo settles in: it fades up from the dark and eases back from a slight zoom. */
+@keyframes hero-photo-in {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+.hero-photo {
+  animation: hero-photo-in 2.4s var(--ease-out-soft) backwards;
+}
+/* While the loading screen is up, entrances wait, so they play as it fades instead of behind it.
+   data-js is set by the theme script in layout.tsx; without scripts nothing waits. */
+html[data-js] body:has(> .boot-loader:not([data-leaving])) :is(.rise-in, .fade-in, .hero-photo) {
+  animation-play-state: paused;
 }
 .pop-in {
   animation: pop-in 0.22s var(--ease-out-soft);
@@ -919,5 +934,99 @@ html:has(.site-header-dock)::-webkit-scrollbar {
     box-shadow: none !important;
     backdrop-filter: none !important;
     border-color: #d2d9e5 !important;
+  }
+}
+
+/* Loading screen on a full page load (components/boot-loader.tsx). Always dark, whatever the theme. */
+.boot-loader {
+  --logo-deep: #4f82c9;
+  --logo-sea: #8cc0ea;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #000;
+  transition: opacity 800ms ease-in-out, visibility 800ms;
+  /* Safety net if scripts never run: the screen clears itself. */
+  animation: boot-loader-fallback 400ms ease 10s forwards;
+}
+.boot-loader[data-leaving] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.boot-loader-logo {
+  position: relative;
+}
+.boot-loader-base,
+.boot-loader-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  /* Room around the logo, so the masks never cut the shine's glow off in a straight line at the logo's box. */
+  padding: 3rem;
+}
+.boot-loader-word {
+  background-image: linear-gradient(90deg, #6f9be0 0%, #7eaee3 40%, #9ccaf0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.boot-loader-tagline {
+  color: #a9c8ea;
+}
+/* The shine is the reveal, as in the reference: the logo shows only under a soft streak of light on a mask
+   twice the logo's width, which sweeps once from left to right. It starts and ends off the logo, so the
+   screen begins and ends black. */
+.boot-loader-logo {
+  -webkit-mask-image: linear-gradient(-60deg, transparent 25%, rgb(255 255 255 / 0.1) 35%, rgb(255 255 255 / 0.3) 41%, rgb(255 255 255 / 0.6) 45%, white 48%, white 52%, rgb(255 255 255 / 0.6) 55%, rgb(255 255 255 / 0.3) 59%, rgb(255 255 255 / 0.1) 65%, transparent 75%);
+  mask-image: linear-gradient(-60deg, transparent 25%, rgb(255 255 255 / 0.1) 35%, rgb(255 255 255 / 0.3) 41%, rgb(255 255 255 / 0.6) 45%, white 48%, white 52%, rgb(255 255 255 / 0.6) 55%, rgb(255 255 255 / 0.3) 59%, rgb(255 255 255 / 0.1) 65%, transparent 75%);
+  -webkit-mask-size: 200% 100%;
+  mask-size: 200% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: boot-loader-sweep 5.4s ease-in-out 0.3s both;
+}
+/* The white-hot core of the shine: a white copy of the logo under a narrower streak that moves in step,
+   so the middle of the light turns the logo white and glows, fading to the logo's own blues at the edges. */
+.boot-loader-core {
+  position: absolute;
+  inset: 0;
+  filter: brightness(0) invert(1) drop-shadow(0 0 12px rgb(200 225 255 / 0.8));
+  -webkit-mask-image: linear-gradient(-60deg, transparent 42%, rgb(255 255 255 / 0.5) 46.5%, white 50%, rgb(255 255 255 / 0.5) 53.5%, transparent 58%);
+  mask-image: linear-gradient(-60deg, transparent 42%, rgb(255 255 255 / 0.5) 46.5%, white 50%, rgb(255 255 255 / 0.5) 53.5%, transparent 58%);
+  -webkit-mask-size: 200% 100%;
+  mask-size: 200% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: boot-loader-sweep 5.4s ease-in-out 0.3s both;
+}
+@keyframes boot-loader-sweep {
+  from {
+    -webkit-mask-position: 150% 0;
+    mask-position: 150% 0;
+  }
+  to {
+    -webkit-mask-position: -50% 0;
+    mask-position: -50% 0;
+  }
+}
+@keyframes boot-loader-fallback {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot-loader-core {
+    display: none;
+  }
+  .boot-loader-logo {
+    animation: none;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }

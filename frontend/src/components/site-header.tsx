@@ -431,6 +431,7 @@ export function SiteFooter() {
             ["/fleet", "Browse the fleet"],
             ["/verify", "Check a booking"],
             ["/membership", "Membership"],
+            ["/about", "About us"],
           ]}
         />
         <FooterLinks

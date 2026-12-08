@@ -108,7 +108,7 @@ export default function HomePage() {
       {/* ------------------------------------------------------------ hero: a private jet under the night sky */}
       <section className="relative -mt-19 overflow-hidden bg-[#0a1329] text-white" aria-labelledby="hero-title">
         {/* On wide screens the picture sits to the right, so the jet stays clear of the headline; its night sky fades into the navy. */}
-        <div className="absolute inset-0 lg:left-[40%]">
+        <div className="hero-photo absolute inset-0 lg:left-[40%]">
           <Image src={HERO_PHOTO.src} alt="" fill priority placeholder="blur" sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover object-[50%_80%]" />
           <div aria-hidden className="absolute inset-y-0 left-0 hidden w-2/5 bg-linear-to-r from-[#0a1329] to-transparent lg:block" />
         </div>
@@ -119,11 +119,11 @@ export default function HomePage() {
           <h1 id="hero-title" className="display-xl rise-in max-w-[12ch]">
             Rent a private jet or helicopter by the hour.
           </h1>
-          <p className="rise-in mt-6 max-w-136 text-[1.0625rem] leading-relaxed text-white/80" style={delay(120)}>
+          <p className="rise-in mt-6 max-w-136 text-[1.0625rem] leading-relaxed text-white/80" style={delay(160)}>
             The whole aircraft and its crew are yours for the trip. Leave when you want, from {s ? `${s.airports} airports and ${s.heliports} city heliports` : "airports and city heliports"}{" "}
             across the Philippines, and see the full price before you pay.
           </p>
-          <div className="rise-in mt-8 flex flex-wrap gap-3" style={delay(200)}>
+          <div className="rise-in mt-8 flex flex-wrap gap-3" style={delay(300)}>
             <ButtonLink icon="plane" href="/search" size="lg">
               Plan a charter
             </ButtonLink>
@@ -132,7 +132,7 @@ export default function HomePage() {
               <AnimatedIcon name="arrow-right" className="size-[1.125rem]" />
             </Link>
           </div>
-          <TrustedBy style={delay(280)} />
+          <TrustedBy style={delay(440)} />
         </div>
         <ScrollCue />
         <HeroCredit />
@@ -491,7 +491,7 @@ function ScrollCue() {
         "fade-in absolute bottom-5 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1.5 rounded-full px-2 py-1 text-white/60 transition-opacity duration-300 hover:text-white focus-visible:outline-2 focus-visible:outline-white/70",
         hidden && "pointer-events-none opacity-0!",
       )}
-      style={{ animationDelay: "600ms" }}
+      style={{ animationDelay: "900ms" }}
     >
       <span aria-hidden className="flex h-8 w-5 justify-center rounded-full border-[1.5px] border-current pt-1.5">
         <span className="scroll-cue-dot block size-1 rounded-full bg-current" />

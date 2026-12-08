@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Mona_Sans } from "next/font/google";
+import { BootLoader } from "@/components/boot-loader";
 import { Providers } from "./providers";
 import "./globals.css";
 
@@ -30,7 +31,7 @@ export const viewport: Viewport = {
 };
 
 // Applies the saved theme before the first paint so the page never flashes the wrong one.
-const themeScript = `(function(){try{var t=localStorage.getItem("flynx-theme");if(t==="system"||!t){t=t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"}document.documentElement.dataset.theme=t==="night"?"night":"day"}catch(e){}})();`;
+const themeScript = `(function(){try{var t=localStorage.getItem("flynx-theme");if(t==="system"||!t){t=t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"}document.documentElement.dataset.theme=t==="night"?"night":"day";document.documentElement.dataset.js=""}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
+        <BootLoader />
         <Providers>{children}</Providers>
       </body>
     </html>
